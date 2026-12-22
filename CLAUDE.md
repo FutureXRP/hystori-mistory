@@ -54,6 +54,13 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
 - After posting, set the row to `Posted` in `queue.csv` and commit.
 
 ## Standing rules
+- **Never break a platform's rules.** Matt's first priority is keeping all five accounts in good standing. Before any
+  kind of action that is new for a platform (posting method, replying to comments, editing, labelling), check that
+  platform's current official rules. If the rules prohibit it, or you cannot tell, do not do it: report it to Matt.
+  No spam, no repeated or templated replies, no engagement bait, no follow/like schemes, no misleading titles or
+  thumbnails, no reposting other people's footage, music or images, and no evading a limit or a block. If a
+  platform shows a warning, restriction, strike or verification challenge, stop all activity on that platform and
+  tell Matt.
 - Disclose AI narration and music wherever a platform offers a label, and in descriptions.
 - Do not delete posts, change bios, banners or links, reply to comments, boost posts or spend money unless asked.
 - Workspace network access is limited to an allowlist. If a download is refused, say so; do not route around it.
