@@ -265,10 +265,35 @@ def el_height(e, th):
     if k == "motif": return e["h"]
     raise ValueError(k)
 
+# ------------------------------------------------------------------ image scenes
+IMG_OVER = 1.2  # images are prepared 20% larger than the frame so they can drift and zoom
+
+def prep_image(path):
+    im = cv2.imread(path, cv2.IMREAD_COLOR)
+    if im is None: raise FileNotFoundError(path)
+    im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB); h, w = im.shape[:2]
+    bw, bh = int(W * IMG_OVER), int(H * IMG_OVER); k = max(bw / w, bh / h)
+    im = cv2.resize(im, (int(w * k + 0.5), int(h * k + 0.5)), interpolation=cv2.INTER_LANCZOS4 if k > 1 else cv2.INTER_AREA)
+    y0, x0 = (im.shape[0] - bh) // 2, (im.shape[1] - bw) // 2
+    im = im[y0:y0 + bh, x0:x0 + bw]
+    if k > 1.05: im = cv2.addWeighted(im, 1.35, cv2.GaussianBlur(im, (0, 0), 1.6), -0.35, 0)  # recover edge after upscaling
+    return np.ascontiguousarray(im)
+
+def make_scrim(bottom, dim, bright=0.96):
+    """Brightness map: `dim` behind the header and the text stack, easing up to `bright` below it, with a soft vignette."""
+    yy = np.arange(H, dtype=np.float32)[:, None]; xx = np.linspace(-1, 1, W, dtype=np.float32)[None, :]
+    k = np.clip((yy - bottom) / 340.0, 0, 1); k = k * k * (3 - 2 * k)
+    b = dim + (bright - dim) * k
+    b = np.minimum(b, 0.42 + 0.58 * np.clip((yy - 250) / 170.0, 0, 1))  # keep the header readable
+    b = b * (1 - 0.20 * xx ** 2) * (1 - 0.30 * np.clip((yy - (H - 420)) / 420.0, 0, 1) ** 2)
+    m = np.clip(b * 255, 0, 255).astype(np.uint8)
+    return cv2.merge([m, m, m])
+
 class Episode:
     def __init__(self, ep, times, dur):
         self.ep = ep; self.th = dict(THEMES[ep["theme"]]); self.dur = dur
-        self.bg = make_bg(self.th)
+        self.bg = make_bg(self.th); self.root = os.path.dirname(os.path.abspath(__file__))
+        self.th["carve"] = (52, 36, 24)
         self.scenes = []; i = 0
         for sc in ep["scenes"]:
             n = len(sc["say"]); tt = times[i:i + n]; i += n
@@ -284,6 +309,11 @@ class Episode:
                 if "out" in e: e["_out"] = self.when(s, *e["out"])
                 if "ev" in e: e["_ev"] = [self.when(s, *x) for x in e["ev"]]
             s["bottom"] = y
+            sp = s["spec"]
+            if sp.get("img"):
+                path = sp["img"] if os.path.isabs(sp["img"]) else os.path.join(self.root, sp["img"])
+                s["img"] = prep_image(path)
+                s["scrim"] = make_scrim(sp.get("img_bottom", y), sp.get("img_dim", 0.40))
 
     @staticmethod
     def when(s, si, at):
@@ -320,7 +350,8 @@ class Episode:
                 size = int(e.get("size", 120) * ds); lh = int(size * 1.16)
                 for i, ln in enumerate(e["t"].split("\n")):
                     img = T(ln, size, col(e), th["display"], th.get("track", 0) + e.get("track", 3))
-                    self.place(fr, img, y + i * lh, k, rise)
+                    if "cx" in e: blit(fr, img, e["cx"] - img.shape[1] / 2, y + i * lh + rise, k * e.get("op", 1.0))
+                    else: self.place(fr, img, y + i * lh, k, rise)
                     if "_strike" in e:
                         ks = ease((t - e["_strike"]) / 0.4)
                         if ks > 0:
@@ -363,11 +394,22 @@ class Episode:
         if left and shown_bottom:
             top = s["spec"].get("top", 380); line(fr, (X0 - 46, top + 8), (X0 - 46, shown_bottom - 14), th["accent"], 6)
 
+    def base(self, s, t):
+        if "img" not in s: return self.bg.copy()
+        z0, z1, dx, dy = s["spec"].get("img_move", (1.00, 1.10, 0.0, -0.3))
+        p = clamp((t - s["a"]) / (s["b"] - s["a"])); z = z0 + (z1 - z0) * p
+        sc = IMG_OVER / (z * 1.02) ; sc = min(sc, IMG_OVER)          # source pixels per output pixel
+        bh, bw = s["img"].shape[:2]; free_x, free_y = bw - W * sc, bh - H * sc
+        ox = free_x / 2 + dx * (p - 0.5) * free_x; oy = free_y / 2 + dy * (p - 0.5) * free_y
+        M = np.float32([[sc, 0, ox], [0, sc, oy]])
+        fr = cv2.warpAffine(s["img"], M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+        return cv2.multiply(fr, s["scrim"], scale=1 / 255.0)
+
     def frame(self, t):
         t = min(t, self.dur - 1e-3)
         for s in self.scenes:
             if s["a"] <= t < s["b"]:
-                fr = self.bg.copy(); self.draw(fr, s, t)
+                fr = self.base(s, t); self.draw(fr, s, t)
                 k = min(clamp((t - s["a"]) / 0.22) if s["a"] > 0 else 1.0, clamp((s["b"] - t) / 0.22) if s["b"] < self.dur else 1.0)
                 if k < 1: fr = cv2.addWeighted(fr, k, self.bg, 1 - k, 0)
                 z = 1.0 + 0.035 * (t - s["a"]) / (s["b"] - s["a"])
