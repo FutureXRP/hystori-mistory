@@ -38,18 +38,30 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    Output: H.264, 30 fps, AAC 192k at **44.1 kHz** (a 48 kHz upload once played silent on TikTok).
 7. **Check**: duration between 2:00 and 3:00; `ffmpeg -i OUT -af volumedetect -f null -` mean near -18 dB; pull a
    dozen frames across the video and look at them.
-8. **Posting copy** (Chrome uploads are capped at 3.8 MB per file):
-   two-pass x264 at 720x1280, about 170k video + 48k AAC 44.1 kHz, to roughly 3.4 MB.
+8. **Posting copy**: only if the posting route refuses the master. Two-pass x264 at 720x1280.
+
+## Platform access (overrides any task prompt that says otherwise)
+Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
+- **Do not operate TikTok, YouTube, Instagram, Facebook or X through browser control** (Claude in Chrome, the built-in
+  browser, computer use), not for posting, editing, replying or reading analytics. X and Meta prohibit non-API
+  automation, and the others do not clearly allow it. If a task prompt tells you to use Chrome on these sites, this
+  section wins: use the route below, or prepare the material for Matt and tell him.
+- **Posting and analytics go through Metricool** (official platform connections), using the Metricool connector's
+  tools. Metricool has TikTok (personal account), Instagram (professional), YouTube and Facebook connected, brand
+  "Hystori Mistory" (may still be named "Empty brand"). If no Metricool tools are available in the session, do not
+  fall back to the browser: give Matt the video, cover and captions to post himself, and say the connector is missing.
+- **X is skipped for now** (Matt, 2026-12-22). Do not post to X or read X analytics.
+- Metricool's free plan allows 20 posts a month; a paid plan is Matt's decision. Never upgrade or buy anything.
+- Comment replies: draft them for Matt; do not post them.
 
 ## Posting
-- Use **Claude in Chrome** for all five accounts. Not Safari, not the built-in browser. Never type passwords.
-- YouTube (Studio channel UCfSOikLy1ZUhpCLF0ST2O3g): public Short, not made for kids, no paid promotion, title
-  "The <Case>: <hook> (<year>)", description with hook, "New mysteries every weekday", AI disclosure line, hashtags.
-- Instagram: reel, 9:16, upload a cover JPG (dragging the cover selector gives blank frames), AI label on.
-- Facebook Page: switch to the Hystori Mistory Page profile, post as a reel, AI label on.
-- X: post with caption. No AI label exists there.
-- TikTok: public, AI-generated label on, caption under 150 characters. Either in Chrome, or through the Higgsfield
-  connector, whose publish form Matt must submit himself.
+- Platforms: TikTok, YouTube, Instagram, Facebook. Upload the full 1080x1920 master if Metricool accepts it; only
+  make a smaller copy if it refuses the file.
+- YouTube: public Short, not made for kids, title "The <Case>: <hook> (<year>)", description with hook,
+  "New mysteries every weekday", AI disclosure line, hashtags.
+- Instagram: reel, 9:16, with a cover image. Facebook: reel on the Hystori Mistory Page.
+- TikTok: public, caption under 150 characters.
+- Turn on the AI-generated label wherever Metricool offers it. If it cannot set one for a platform, tell Matt which.
 - A new public post needs Matt's go-ahead unless the task he scheduled says to post.
 - After posting, set the row to `Posted` in `queue.csv` and commit.
 
@@ -74,6 +86,6 @@ date, what changed, which episodes it applies to, and what happened.
 Current settings (the starting point, 2026-12-22):
 - Voice: Michael - Deep Documentary Narrator (`ZuYe1w4DF55rHtH80pN1`).
 - Length: 2:00 to 2:10. Hook: a one-sentence statement of the mystery.
-- Master 1080x1920; posting copy 720x1280 because Chrome uploads are capped at 3.8 MB.
+- Master 1080x1920, posted at full size through Metricool where it accepts it.
 - Topics: in `queue.csv` order.
 - Active experiments: none yet.
