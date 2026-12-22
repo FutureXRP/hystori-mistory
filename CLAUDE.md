@@ -50,6 +50,12 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   tools. Metricool has TikTok (personal account), Instagram (professional), YouTube and Facebook connected, brand
   "Hystori Mistory" (may still be named "Empty brand"). If no Metricool tools are available in the session, do not
   fall back to the browser: give Matt the video, cover and captions to post himself, and say the connector is missing.
+- Metricool details (connector verified 2026-12-22): brand/blog id `9170809`, timezone `America/Chicago`. Schedule
+  with `createScheduledPost`; set `isAigc` (TikTok) and `isAiGenerated` (Instagram) to true; YouTube `type` "short",
+  `madeForKids` false, category EDUCATION. Media must be a **public URL** to the video file: Metricool fetches it,
+  so a local file cannot be sent directly. Analytics: `getAnalyticsAvailableMetrics` then `getAnalyticsDataByMetrics`
+  (TikTok video metrics are TKPO07 views, TKPO08 likes, TKPO09 comments, TKPO10 shares, TKPO13 completion rate).
+  A newly connected account returns no rows until Metricool has synced.
 - **X is skipped for now** (Matt, 2026-12-22). Do not post to X or read X analytics.
 - Metricool's free plan allows 20 posts a month; a paid plan is Matt's decision. Never upgrade or buy anything.
 - Comment replies: draft them for Matt; do not post them.
