@@ -1,6 +1,6 @@
 """Episode 2: The Lost Colony of Roanoke. Sources: National Park Service (Fort Raleigh), National Geographic, History.com."""
 EP = dict(
-    number=2, theme="timber", title="The Lost Colony of Roanoke",
+    number=2, theme="timber", header="HYSTORI MISTORY", title="The Lost Colony of Roanoke",
     scenes=[
         dict(say=["August eighteenth, fifteen ninety.",
                   "Governor John White wades ashore on Roanoke Island.",
