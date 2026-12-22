@@ -8,7 +8,7 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
 - `engine.py`: the episode engine. An episode is data; the engine aligns it to the voice track and renders it.
 - `episodes/epNN_slug.py`: one file per episode. `ep02_roanoke.py` is the template to copy.
 - `queue.csv`: the 30-topic queue (no, post date, mystery, year, status, look, hook). Update `status` as episodes move
-  Queued -> Ready -> Posted. Mirror of the Sheet at https://claude.ai/artifact/5tQchSMDmUCxFgSVDCubRp.
+  Queued -> Ready -> Scheduled -> Posted. Mirror of the Sheet at https://claude.ai/artifact/5tQchSMDmUCxFgSVDCubRp.
 - `audio/bed_cello.mp3`: the approved music bed (Matt: "perfect"). Use it for every episode unless he says otherwise.
 - `audio/epNN_voice.mp3`: narration takes. Commit each one, since regenerating costs credits.
 - `fonts/`: all typefaces the engine uses (open licences, files alongside).
@@ -17,7 +17,7 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
 - `out/`: rendered videos. Not committed.
 
 ## Making an episode
-1. **Pick** the next `Queued` row in `queue.csv`. Use its `look` as the theme (atlantic, timber, ember, frost, sepia).
+1. **Pick** the first row in `queue.csv` whose status is `Queued` or `Ready`. Use its `look` as the theme (atlantic, timber, ember, frost, sepia).
    Consecutive episodes must not share a theme: Matt wants graphics and colours to vary.
 2. **Research** the case from reputable sources (museums, national archives, park services, established history
    outlets). Verify every date, number and name in at least two sources. Where sources disagree, say so in the script
@@ -56,6 +56,16 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   so a local file cannot be sent directly. Analytics: `getAnalyticsAvailableMetrics` then `getAnalyticsDataByMetrics`
   (TikTok video metrics are TKPO07 views, TKPO08 likes, TKPO09 comments, TKPO10 shares, TKPO13 completion rate).
   A newly connected account returns no rows until Metricool has synced.
+- **Public video links:** finished videos go in the public repo `FutureXRP/hystori-mistory-media` as
+  `epNN/hystori-mistory-epNN-slug.mp4` plus `epNN/hystori-mistory-epNN-cover.jpg`, pushed to `main`. The public URL
+  is `https://raw.githubusercontent.com/FutureXRP/hystori-mistory-media/main/epNN/<file>`; check it returns 200
+  before scheduling. Only finished episodes and covers go there, nothing else.
+- **Scheduling pattern** (worked for episode 2): three `createScheduledPost` calls for the row's post date at
+  18:00 America/Chicago: (1) tiktok, with `tiktokData.title` set (required) and `isAigc` true; (2) youtube;
+  (3) instagram + facebook together as REELs with `videoThumbnailUrl` set to the cover and Instagram
+  `isAiGenerated` true. Metricool has no AI label field for Facebook: the caption carries the disclosure line.
+  After scheduling, set the row to `Scheduled`; the next day's run sets rows whose date has passed to `Posted`
+  after confirming with `getScheduledPosts` that nothing is still pending or failed.
 - **X is skipped for now** (Matt, 2026-12-22). Do not post to X or read X analytics.
 - Metricool's free plan allows 20 posts a month; a paid plan is Matt's decision. Never upgrade or buy anything.
 - Comment replies: draft them for Matt; do not post them.
