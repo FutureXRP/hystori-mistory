@@ -78,7 +78,8 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
 - Instagram: reel, 9:16, with a cover image. Facebook: reel on the Hystori Mistory Page.
 - TikTok: public, caption under 150 characters.
 - Turn on the AI-generated label wherever Metricool offers it. If it cannot set one for a platform, tell Matt which.
-- A new public post needs Matt's go-ahead unless the task he scheduled says to post.
+- Matt's decision (2026-12-22): the scheduled daily task builds and schedules each episode without his approval.
+  In any other session, a new public post still needs his go-ahead.
 - After posting, set the row to `Posted` in `queue.csv` and commit.
 
 ## Standing rules
