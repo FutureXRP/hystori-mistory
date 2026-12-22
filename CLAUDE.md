@@ -57,3 +57,16 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
 - Disclose AI narration and music wherever a platform offers a label, and in descriptions.
 - Do not delete posts, change bios, banners or links, reply to comments, boost posts or spend money unless asked.
 - Workspace network access is limited to an allowlist. If a download is refused, say so; do not route around it.
+
+## Growth playbook
+The weekly growth review owns this section and `growth/log.md`. The daily production task must read this section
+first and follow it; where it conflicts with the defaults above, this section wins (except the standing rules).
+Change one variable at a time so its effect can be measured, and record each experiment in `growth/log.md` with the
+date, what changed, which episodes it applies to, and what happened.
+
+Current settings (the starting point, 2026-12-22):
+- Voice: Michael - Deep Documentary Narrator (`ZuYe1w4DF55rHtH80pN1`).
+- Length: 2:00 to 2:10. Hook: a one-sentence statement of the mystery.
+- Master 1080x1920; posting copy 720x1280 because Chrome uploads are capped at 3.8 MB.
+- Topics: in `queue.csv` order.
+- Active experiments: none yet.
