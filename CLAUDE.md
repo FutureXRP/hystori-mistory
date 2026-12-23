@@ -43,7 +43,9 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    as one of that episode's three.
    - **Real images first.** Use an image only when its own file page states it is public domain or CC0, and it
      comes from the holding institution or Wikimedia Commons (hosts: `upload.wikimedia.org`,
-     `commons.wikimedia.org`, `www.loc.gov`, `tile.loc.gov`). No "all rights reserved", no CC BY or BY-SA (credit
+     `commons.wikimedia.org`, `www.loc.gov`, `tile.loc.gov`), or the Met's open-access collection
+     (`collectionapi.metmuseum.org` with `isPublicDomain=true`, files on `images.metmuseum.org`; tested working
+     2026-12-22, and every object marked public domain there is CC0). No "all rights reserved", no CC BY or BY-SA (credit
      on video is not set up), no press, agency or stock photos, no film or TV stills, no photos of living people,
      nothing taken from another creator's video. If the licence is unclear, do not use it. At least 1400 px on the
      long side. Crop, never stretch. Save as `images/epNN/<name>.jpg` and record in `episodes/epNN_sources.md`:
