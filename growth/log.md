@@ -109,3 +109,11 @@ and wrote ten craft rules at the top of the runbook. What the sources said:
 - 1080 instead of 4K is Matt's decision of this date. It saves render time, not money: nothing in the pipeline is
   billed by resolution.
 - Applies from episode 3. Episode 2 goes out on 2026-12-23 as already rendered (11 shots, 4K to YouTube).
+
+## 2026-12-23: episode 2 recut to the craft rules before posting
+Matt: "Yes recut episode 2. I don't love the first image of just a beach and ocean. Again, either professional grade or not at all".
+Same narration (0 credits). 24 shots instead of 11 (19 on pictures, 5 graphic), longest hold 8.1 s, no CRAFT warnings,
+0 images reused. Opens on sails and rigging with the case name on the first frame. One return (the candle).
+One archive image (the Met's Raleigh engraving). Unsplash: 10 searches. No Jamestown photo existed on Unsplash, so that
+beat uses a lone hut in a meadow. Short shots: 4 (2.8 s) and 7 (3.1 s) are under the 4 s aim because the sentences are short.
+Episode 2 is therefore the first episode cut this way; compare it with episode 1 (13 shots) when numbers are in.

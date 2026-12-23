@@ -1,41 +1,172 @@
-"""Episode 2: The Lost Colony of Roanoke, photo version (2026-12-22). Same narration and text as ep02_roanoke.py.
+"""Episode 2: The Lost Colony of Roanoke, recut to the craft rules on 2026-12-23 (24 shots, same narration:
+audio/ep02_voice.mp3, the 39 sentences of ep02_roanoke.py in the same order).
 Image origins and licences: episodes/ep02_sources.md. The photographs are illustrative: none was taken at Roanoke
-and none shows anything from 1590."""
-import copy, importlib.util, os
-_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ep02_roanoke.py")
-_s = importlib.util.spec_from_file_location("ep02", _p); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
-EP = copy.deepcopy(_m.EP)
-S = EP["scenes"]
-def drop(scene, name): scene["els"] = [e for e in scene["els"] if not (e["k"] == "motif" and e.get("name") == name)]
-
-# 0  White wades ashore
-S[0].update(img="images/ep02/beach.jpg", img_move=(1.00, 1.10, 0.2, 0.4), sat=0.5, gain=1.2, img_dim=0.50)
-# 2  three years earlier: the ship home
-drop(S[2], "ship"); S[2].update(img="images/ep02/tallship.jpg", img_move=(1.00, 1.10, 0.0, 0.5), sat=0.6, gain=1.25, img_dim=0.42)
-# 3  the silent settlement, behind its fence of logs
-drop(S[3], "houses"); S[3].update(img="images/ep02/palisade.jpg", img_move=(1.00, 1.12, -0.3, 0.3), sat=0.5, gain=1.05, img_dim=0.42)
-# 4  the tree: the three letters set over the bark, in the episode's own lettering (a reconstruction, not a photo of the carving)
-S[4]["els"] = [dict(k="label", t="CARVED INTO A TREE", s=0, at=0.0, c="ink"),
-               dict(k="italic", t="Three letters.", s=0, at=0.45),
-               dict(k="gap", h=150),
-               dict(k="big", t="C", s=0, at=0.62, size=230, cx=540, op=0.92, fade=0.5),
-               dict(k="big", t="R", s=0, at=0.72, size=230, cx=540, op=0.92, fade=0.5),
-               dict(k="big", t="O", s=0, at=0.82, size=230, cx=540, op=0.92, fade=0.5)]
-S[4].update(img="images/ep02/bark.jpg", img_move=(1.0, 1.08, 0.0, 0.2), sat=0.6, gain=0.8, img_dim=0.6, img_bottom=700)
-# 5  the word on the post
-S[5]["els"] = [dict(k="label", t="ON A POST OF THE FENCE", s=0, at=0.0),
-               dict(k="italic", t="A single word.", s=0, at=0.55),
-               dict(k="gap", h=40),
-               dict(k="big", t="CROATOAN", s=1, at=0.35, size=128, c="accent")]
-S[5].update(img="images/ep02/palisade.jpg", img_move=(1.16, 1.28, 0.5, -0.6), sat=0.5, gain=1.0, img_dim=0.42)
-# 7  the storm that turned him back
-drop(S[7], "ship"); S[7].update(img="images/ep02/storm.jpg", img_move=(1.00, 1.12, 0.0, 0.5), sat=0.45, cold=True, gain=0.85, img_dim=0.40)
-# 9  the clues: tree rings
-drop(S[9], "pines"); S[9].update(img="images/ep02/rings.jpg", img_move=(1.00, 1.10, 0.0, 0.5), sat=0.6, gain=1.05, img_dim=0.44)
-# 10 the ending
-S[10].update(img="images/ep02/forest.jpg", img_move=(1.10, 1.00, 0.0, 0.3), sat=0.7, gain=1.9, img_dim=0.42)
-# ending (runbook 3b): the question in bright text as the last word lands, and room under it for the follow prompt
-_last = S[10]["els"]
-_last[-1] = dict(k="italic", t="What do you think happened?", s=2, at=1.04, c="ink", size=72)
-for _e in _last:
-    if _e["k"] == "gap": _e["h"] = max(10, _e["h"] - 22)
+and none shows anything from 1590. The one archive image is the Met's engraving of Sir Walter Raleigh (scene 18)."""
+I = "images/ep02/"
+EP = dict(
+    number=2, theme="timber", header="HYSTORI MISTORY", title="The Lost Colony of Roanoke",
+    scenes=[
+        # 1 close: sails and rigging (the hull, with its modern fittings, is cropped out)
+        dict(say=["August eighteenth, fifteen ninety.",
+                  "Governor John White wades ashore on Roanoke Island."],
+             img=I + "shipsea.jpg", win=((1500, 2010, 1090), (1480, 1960, 1010)), sat=0.45, gain=0.78, img_dim=0.42,
+             els=[dict(k="label", t="ROANOKE ISLAND, 1590", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="THE LOST\nCOLONY", s=0, at=0.0, size=124),
+                  dict(k="gap", h=14),
+                  dict(k="italic", t="115 settlers. One word left behind.", s=0, at=0.0)]),
+        # 2 wide, from above: the shore
+        dict(say=["He has been gone for three years.",
+                  "He left behind one hundred and fifteen people."],
+             img=I + "surf.jpg", img_move=(1.12, 1.00, 0.0, 0.3), sat=0.4, gain=0.95, img_dim=0.42,
+             els=[dict(k="big", t="3 YEARS GONE", s=0, at=0.3, size=96, c="accent"),
+                  dict(k="gap", h=20),
+                  dict(k="big", t="115", s=1, at=0.3, size=260),
+                  dict(k="label", t="PEOPLE LEFT BEHIND", s=1, at=0.5, c="ink")]),
+        # 3 graphic
+        dict(say=["Among them, his daughter, and his newborn granddaughter, Virginia Dare.",
+                  "She was the first English child born in America."],
+             els=[dict(k="label", t="AMONG THE 115", s=0, at=0.0),
+                  dict(k="dots", n=115, s=0, at=0.0),
+                  dict(k="gap", h=20),
+                  dict(k="italic", t="his daughter, and his granddaughter", s=0, at=0.15, c="dim", size=50),
+                  dict(k="big", t="VIRGINIA DARE", s=0, at=0.6, size=100),
+                  dict(k="gap", h=10),
+                  dict(k="italic", t="the first English child\nborn in America", s=1, at=0.2)]),
+        # 4 close: one candle
+        dict(say=["Today would be her third birthday."],
+             img=I + "candle.jpg", win=((1650, 2000, 2200), (1650, 1900, 1850)), sat=0.75, gain=1.1, img_dim=0.5,
+             els=[dict(k="label", t="AUGUST 18, 1590", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="HER 3RD BIRTHDAY", s=0, at=0.3, size=78, c="accent")]),
+        # 5 medium: the ship home
+        dict(say=["White had sailed home for supplies, promising a quick return."],
+             img=I + "tallship.jpg", img_move=(1.00, 1.10, 0.0, 0.5), sat=0.6, gain=1.25, img_dim=0.42,
+             els=[dict(k="label", t="THREE YEARS EARLIER", s=0, at=0.0, c="ink"),
+                  dict(k="italic", t="He sailed home for supplies,\npromising a quick return.", s=0, at=0.1)]),
+        # 6 medium: a gun on a rampart
+        dict(say=["Then England went to war with Spain.",
+                  "Every ship was needed for the fight."],
+             img=I + "cannon.jpg", win=((1500, 2250, 1900), (1520, 2330, 1560)), sat=0.3, gain=0.85, img_dim=0.45,
+             els=[dict(k="label", t="1588", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="WAR WITH SPAIN", s=0, at=0.3, size=92, c="accent"),
+                  dict(k="italic", t="Every ship was needed.", s=1, at=0.1)]),
+        # 7 graphic
+        dict(say=["For three years, no one came back."],
+             els=[dict(k="label", t="NO ONE CAME BACK", s=0, at=0.0),
+                  dict(k="count", a=1587, b=1590, s=0, at=0.1, dur=1.8, size=260)]),
+        # 8 wide: an empty clearing
+        dict(say=["Now the settlement is silent.",
+                  "The houses have been taken down."],
+             img=I + "clearing.jpg", win=((1420, 2812, 1050), (1560, 2812, 1050)), sat=0.5, gain=1.15, img_dim=0.42,
+             els=[dict(k="label", t="THE SETTLEMENT", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="SILENT.", s=0, at=0.5, size=170),
+                  dict(k="italic", t="The houses have been taken down.", s=1, at=0.3)]),
+        # 9 medium: the fence of logs
+        dict(say=["A tall fence of logs surrounds the site, built after White left."],
+             img=I + "palisade.jpg", img_move=(1.00, 1.12, -0.3, 0.3), sat=0.5, gain=1.05, img_dim=0.42,
+             els=[dict(k="italic", t="A tall fence of logs,\nbuilt after White left.", s=0, at=0.15)]),
+        # 10 graphic
+        dict(say=["There are no bodies.", "No bones.", "No signs of a fight."],
+             els=[dict(k="label", t="WHAT HE DID NOT FIND", s=0, at=0.0),
+                  dict(k="gap", h=30),
+                  dict(k="big", t="NO BODIES", s=0, at=0.1, size=110),
+                  dict(k="big", t="NO BONES", s=1, at=0.1, size=110),
+                  dict(k="big", t="NO SIGNS\nOF A FIGHT", s=2, at=0.1, size=110, c="accent")]),
+        # 11 close: bark, with the letters set over it in the episode's own lettering (a reconstruction)
+        dict(say=["Carved into a tree are three letters: C, R, O."],
+             img=I + "bark.jpg", img_move=(1.0, 1.08, 0.0, 0.2), sat=0.6, gain=0.8, img_dim=0.6, img_bottom=700,
+             els=[dict(k="label", t="CARVED INTO A TREE", s=0, at=0.0, c="ink"),
+                  dict(k="gap", h=230),
+                  dict(k="big", t="C", s=0, at=0.62, size=230, cx=540, op=0.92, fade=0.5),
+                  dict(k="big", t="R", s=0, at=0.72, size=230, cx=540, op=0.92, fade=0.5),
+                  dict(k="big", t="O", s=0, at=0.82, size=230, cx=540, op=0.92, fade=0.5)]),
+        # 12 medium, against the sky: a post
+        dict(say=["And on a post of the fence, a single word.", "Croatoan."],
+             img=I + "post.jpg", win=((1250, 2100, 2000), (1100, 1900, 1650)), sat=0.4, gain=0.8, img_dim=0.42,
+             els=[dict(k="label", t="ON A POST OF THE FENCE", s=0, at=0.0, c="ink"),
+                  dict(k="italic", t="A single word.", s=0, at=0.55),
+                  dict(k="gap", h=40),
+                  dict(k="big", t="CROATOAN", s=1, at=0.2, size=128, c="accent")]),
+        # 13 wide: the shore he left from
+        dict(say=["Before he left, White and the colonists had agreed on a code."],
+             img=I + "beach.jpg", img_move=(1.10, 1.00, 0.2, 0.4), sat=0.5, gain=1.2, img_dim=0.46,
+             els=[dict(k="label", t="BEFORE HE LEFT", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="A CODE", s=0, at=0.55, size=150)]),
+        # 14 graphic
+        dict(say=["If they moved, they would carve the name of the place.",
+                  "If they were in danger, they would add a cross.",
+                  "There is no cross."],
+             els=[dict(k="label", t="THE CODE", s=0, at=0.0),
+                  dict(k="gap", h=20),
+                  dict(k="item", t="IF THEY MOVED", sub="CARVE THE NAME OF THE PLACE", s=0, at=0.05, mark="check", size=84),
+                  dict(k="item", t="IF IN DANGER", sub="ADD A CROSS", s=1, at=0.05, mark="none", size=84),
+                  dict(k="motif", name="cross", h=300, s=1, at=0.55, ev=[(2, 0.3)]),
+                  dict(k="gap", h=30),
+                  dict(k="big", t="THERE IS NO CROSS.", s=2, at=0.2, size=78, c="accent")]),
+        # 15 wide, from above: an island shore
+        dict(say=["Croatoan was an island to the south, home of their ally, Manteo."],
+             img=I + "island.jpg", img_move=(1.00, 1.12, 0.3, 0.0), sat=0.45, gain=1.0, img_dim=0.44,
+             els=[dict(k="label", t="AN ISLAND TO THE SOUTH", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="CROATOAN", s=0, at=0.05, size=120),
+                  dict(k="italic", t="home of their ally, Manteo", s=0, at=0.6)]),
+        # 16 wide: weather coming in
+        dict(say=["White set sail to find them.",
+                  "But a storm drove his ships back out to sea."],
+             img=I + "storm.jpg", img_move=(1.00, 1.12, 0.0, 0.5), sat=0.4, gain=0.85, img_dim=0.40,
+             els=[dict(k="italic", t="White set sail to find them.", s=0, at=0.1),
+                  dict(k="gap", h=20),
+                  dict(k="big", t="A STORM", s=1, at=0.2, size=130, c="accent")]),
+        # 17 close: the candle again, further off (the episode's one return)
+        dict(say=["He never reached the island.",
+                  "He never saw his family again."],
+             img=I + "candle.jpg", win=((1650, 1960, 1500), (1650, 2000, 2150)), sat=0.55, gain=0.9, img_dim=0.5,
+             els=[dict(k="italic", t="He never reached the island.", s=0, at=0.1),
+                  dict(k="gap", h=16),
+                  dict(k="big", t="HE NEVER SAW HIS\nFAMILY AGAIN.", s=1, at=0.1, size=80)]),
+        # 18 the real thing: engraving of Raleigh by James Posselwhite, 1813-26 (The Met, public domain)
+        dict(say=["The colony's sponsor, Sir Walter Raleigh, lost interest."],
+             img=I + "raleigh.jpg", win=((1100, 1170, 1300), (1100, 1215, 1180)), sat=0.25, gain=0.62, img_dim=0.5,
+             img_bottom=560, top=330,
+             els=[dict(k="label", t="THE COLONY'S SPONSOR", s=0, at=0.0, c="ink"),
+                  dict(k="italic", t="Sir Walter Raleigh lost interest.", s=0, at=0.4)]),
+        # 19 graphic: the map
+        dict(say=["So where did they go?",
+                  "Some believe they went to Croatoan, and were absorbed into the tribe."],
+             els=[dict(k="label", t="THE THEORIES", s=0, at=0.0),
+                  dict(k="big", t="WHERE DID\nTHEY GO?", s=0, at=0.2, size=124),
+                  dict(k="motif", name="paths", h=640, s=0, at=0.6, origin="ROANOKE", ev=[(1, 0.2), (1, 0.92)],
+                       routes=[("CROATOAN", -62), ("CHESAPEAKE BAY", 118)]),
+                  dict(k="italic", t="absorbed into the tribe?", s=1, at=0.55)]),
+        # 20 wide: marsh country
+        dict(say=["Others think they moved inland, toward the Chesapeake Bay."],
+             img=I + "marsh.jpg", img_move=(1.00, 1.10, -0.3, 0.4), sat=0.5, gain=0.8, img_dim=0.46,
+             els=[dict(k="label", t="OR", s=0, at=0.0, c="ink"),
+                  dict(k="italic", t="they moved inland, toward\nthe Chesapeake Bay?", s=0, at=0.2)]),
+        # 21 wide, pushing in to a lone house
+        dict(say=["Years later, the settlers of Jamestown heard stories of people who dressed and built houses like the English."],
+             img=I + "cabin.jpg", win=((1500, 2640, 2050), (1500, 2700, 1450)), sat=0.5, gain=1.0, img_dim=0.44,
+             els=[dict(k="label", t="YEARS LATER", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="JAMESTOWN", s=0, at=0.2, size=120),
+                  dict(k="italic", t="heard stories of people who built\nhouses like the English", s=0, at=0.5)]),
+        # 22 close: tree rings
+        dict(say=["And tree rings show the colony was founded during a severe drought.",
+                  "Hunger may have forced them to scatter."],
+             img=I + "rings.jpg", img_move=(1.10, 1.00, 0.0, 0.5), sat=0.6, gain=1.05, img_dim=0.44,
+             els=[dict(k="big", t="TREE RINGS", s=0, at=0.1, size=120),
+                  dict(k="italic", t="a severe drought, 1587 to 1589", s=0, at=0.55),
+                  dict(k="gap", h=20),
+                  dict(k="big", t="HUNGER?", s=1, at=0.1, size=110, c="accent")]),
+        # 23 medium: the search goes on (a modern spade belongs here: this is today)
+        dict(say=["More than four hundred years later, no one has found them."],
+             img=I + "dig.jpg", img_move=(1.00, 1.10, 0.3, 0.3), sat=0.4, gain=0.8, img_dim=0.46,
+             els=[dict(k="label", t="400 YEARS LATER", s=0, at=0.0, c="ink"),
+                  dict(k="italic", t="No one has found them.", s=0, at=0.5)]),
+        # 24 the ending: the question, then the follow prompt under it (runbook 3b)
+        dict(say=["One hundred and fifteen people left one word behind.",
+                  "Was it a destination, or a goodbye?"],
+             img=I + "forest.jpg", img_move=(1.10, 1.00, 0.0, 0.3), sat=0.6, gain=1.9, img_dim=0.42,
+             els=[dict(k="big", t="ONE WORD", s=0, at=0.6, size=150, c="accent"),
+                  dict(k="gap", h=24),
+                  dict(k="italic", t="A destination, or a goodbye?", s=1, at=0.15),
+                  dict(k="gap", h=44),
+                  dict(k="italic", t="What do you think\nhappened?", s=1, at=1.04, c="ink", size=72)]),
+    ])
