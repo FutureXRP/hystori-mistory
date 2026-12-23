@@ -45,7 +45,9 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
      comes from the holding institution or Wikimedia Commons (hosts: `upload.wikimedia.org`,
      `commons.wikimedia.org`, `www.loc.gov`, `tile.loc.gov`), or the Met's open-access collection
      (search `collectionapi.metmuseum.org/public/collection/v1.1/search?q=...&hasImages=true&limit=10`, then
-     `/v1/objects/<id>`; files on `images.metmuseum.org`; tested 2026-12-22). The search's public-domain filter
+     `/v1/objects/<id>`; search and records tested 2026-12-22). The image files redirect from
+     `images.metmuseum.org` to `images2.metmuseum.org`, which was still blocked that evening: no Met file has
+     been downloaded yet. The search's public-domain filter
      lets non-public-domain objects through: use an object only when its own record says `isPublicDomain: true`
      (the Met releases those as CC0). Pause two seconds between requests; an empty answer means slow down. No "all rights reserved", no CC BY or BY-SA (credit
      on video is not set up), no press, agency or stock photos, no film or TV stills, no photos of living people,
