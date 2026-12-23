@@ -173,7 +173,7 @@ date, what changed, which episodes it applies to, and what happened.
 
 Current settings (the starting point, 2026-12-22):
 - Voice: Michael - Deep Documentary Narrator (`ZuYe1w4DF55rHtH80pN1`).
-- Length: 2:00 to 2:10. Hook: a one-sentence statement of the mystery.
+- Length: 2:05 to 2:20 including the 7-second ending. Hook: a one-sentence statement of the mystery.
 - Master 1080x1920, posted at full size through Metricool where it accepts it.
 - Visuals: image scenes (5 to 7 per episode), real public-domain images first, up to 3 AI illustrations at 2K.
   Adopted 2026-12-22. Episode 1 is graphics only. Episode 2 was posted as the image version
