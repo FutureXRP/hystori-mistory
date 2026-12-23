@@ -289,8 +289,10 @@ def make_scrim(bottom, dim, bright=0.96):
     m = np.clip(b * 255, 0, 255).astype(np.uint8)
     return cv2.merge([m, m, m])
 
-FOLLOW_TAIL = 3.8   # seconds after the last word when the follow card is on (2.4 without it)
+CARD_HOLD = 2.8     # the closing scene, with its question, stays this long after the last word before the card
+FOLLOW_TAIL = CARD_HOLD + 3.6   # seconds after the last word when the follow card is on (2.4 without it)
 FOLLOW_LINE = "A new mystery every weekday"
+QUESTION = "What do you think happened?"   # stays as the headline of the card; EP["question"] overrides it
 
 def pill(w, h, fill, edge, label, lab_color, fname, check=False):
     """Rounded button sprite (RGBA), drawn at 3x and reduced."""
@@ -309,7 +311,7 @@ class Episode:
         self.ep = ep; self.th = dict(THEMES[ep["theme"]]); self.dur = dur
         self.bg = make_bg(self.th); self.root = os.path.dirname(os.path.abspath(__file__))
         self.th["carve"] = (52, 36, 24)
-        self.follow = ep.get("follow", True); self.card_t = times[-1][1] + 0.45
+        self.follow = ep.get("follow", True); self.card_t = times[-1][1] + (CARD_HOLD if self.follow else 0)
         if self.follow:
             th = self.th
             self.pill_a = pill(440, 124, th["accent"] + (255,), th["accent"], "FOLLOW", th["bot"], th["mono_b"])
@@ -427,12 +429,14 @@ class Episode:
 
     def card(self, t):
         """End card: channel name, the reason to follow, and a button that pops in and is pressed."""
-        th = self.th; u = t - self.card_t - 0.3; fr = self.bg.copy()   # 0.3 s for the scene to clear first
-        k1 = ease(u / 0.5); name = T(self.ep.get("header", "HYSTORI MISTORY"), int(104 * th.get("dscale", 1.0)), th["ink"], th["display"], th.get("track", 0), 860)
-        blit(fr, name, CX - name.shape[1] / 2, 690 + 26 * (1 - k1), k1)
-        k2 = ease((u - 0.2) / 0.5); line(fr, (CX - 150 * k2, 858), (CX + 150 * k2, 858), th["accent"], 3, k2)
-        sub = T(FOLLOW_LINE, int(54 * th.get("iscale", 1.0)), th["dim"], th["italic"], 0, 860)
-        blit(fr, sub, CX - sub.shape[1] / 2, 888 + 20 * (1 - k2), k2)
+        th = self.th; u = t - self.card_t - 0.45; fr = self.bg.copy()   # 0.45 s for the scene to clear first
+        k1 = ease(u / 0.6); q = T(self.ep.get("question", QUESTION), int(78 * th.get("iscale", 1.0)), th["ink"], th["italic"], 0, 900)
+        blit(fr, q, CX - q.shape[1] / 2, 640 + 26 * (1 - k1), k1)                # the question leads the card
+        k2 = ease((u - 0.25) / 0.5); line(fr, (CX - 150 * k2, 800), (CX + 150 * k2, 800), th["accent"], 3, k2)
+        name = T(self.ep.get("header", "HYSTORI MISTORY"), int(60 * th.get("dscale", 1.0)), th["dim"], th["display"], th.get("track", 0) + 2, 860)
+        blit(fr, name, CX - name.shape[1] / 2, 846 + 18 * (1 - k2), k2)
+        sub = T(FOLLOW_LINE, int(46 * th.get("iscale", 1.0)), th["dim"], th["italic"], 0, 860)
+        blit(fr, sub, CX - sub.shape[1] / 2, 938 + 18 * (1 - k2), k2)
         k3 = clamp((u - 0.45) / 0.35)
         if k3 > 0:
             pressed = u >= 1.55; sp = self.pill_b if pressed else self.pill_a
@@ -440,7 +444,7 @@ class Episode:
             dip = 1 - 0.07 * np.sin(np.pi * clamp((u - 1.40) / 0.30))                  # the press
             z = (0.6 + 0.4 * ease(k3)) * pop * dip
             im = cv2.resize(sp, (max(2, int(sp.shape[1] * z)), max(2, int(sp.shape[0] * z))), interpolation=cv2.INTER_AREA if z < 1 else cv2.INTER_LINEAR)
-            blit(fr, im, CX - im.shape[1] / 2, 1100 - im.shape[0] / 2, ease(k3))
+            blit(fr, im, CX - im.shape[1] / 2, 1130 - im.shape[0] / 2, ease(k3))
         return fr
 
     def frame(self, t):
@@ -453,7 +457,7 @@ class Episode:
                 z = 1.0 + 0.035 * (t - s["a"]) / (s["b"] - s["a"])
                 fr = cv2.warpAffine(fr, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
                 if self.follow and t > self.card_t:
-                    kc = clamp((t - self.card_t) / 0.4); fr = cv2.addWeighted(fr, 1 - kc, self.card(t), kc, 0)
+                    kc = clamp((t - self.card_t) / 0.7); fr = cv2.addWeighted(fr, 1 - kc, self.card(t), kc, 0)
                 self.chrome(fr, t)
                 if t > self.dur - 0.7: fr = cv2.addWeighted(fr, clamp((self.dur - t) / 0.7), np.zeros_like(fr), 0, 0)
                 return fr
@@ -515,7 +519,7 @@ if __name__ == "__main__":
     if mode == "stills":
         out = sys.argv[3]; os.makedirs(out, exist_ok=True); times, dur = estimate(ep); E = Episode(ep, times, dur)
         shots = [Image.fromarray(E.frame((min(s["b"], E.card_t) if E.follow else s["b"]) - 0.35)).resize((360, 640), Image.LANCZOS) for s in E.scenes]
-        if E.follow: shots += [Image.fromarray(E.frame(E.card_t + u)).resize((360, 640), Image.LANCZOS) for u in (1.5, 2.4)]
+        if E.follow: shots += [Image.fromarray(E.frame(E.card_t + u)).resize((360, 640), Image.LANCZOS) for u in (1.6, 2.6)]
         for n in range(0, len(shots), 6):
             g = shots[n:n + 6]; im = Image.new("RGB", (360 * len(g), 640))
             for i, f in enumerate(g): im.paste(f, (360 * i, 0))
