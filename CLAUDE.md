@@ -31,6 +31,17 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    Element kinds: label, big, italic, rule, gap, item, count, dots, motif. Motifs: ship, pines, palisade, tree,
    houses, cross, paths. Add a new motif function to `MOTIFS` in `engine.py` when a case needs its own picture.
    `header` is optional; without it the header reads "UNSOLVED".
+3-open. **The opening** (from the 2026-12-22 research in `growth/log.md`: every platform decides in the first seconds
+   whether to keep showing a video, and TikTok search reads spoken words, on-screen text and the caption).
+   - The first sentence states the mystery and names the case, in 14 words or fewer, and it is true as written:
+     "In 1900, three keepers vanished from the Flannan Isles lighthouse." Not a date alone, not scene-setting, not
+     a tease that hides what the video is about. The scene-setting comes second.
+   - The narration starts at 0:00. No title card, logo or music-only lead-in before the first word.
+   - Scene 1 is an image scene. Its first elements (`s=0`, `at=0.0`) are the case name as a `big` element of size
+     100 or more and one short line of the mystery; the engine shows them on the very first frame.
+   - Around the middle, one sentence re-opens the question ("But one detail does not fit.") before the theories.
+   - None of this may cost accuracy or the mystery: no exaggeration, no invented stakes, no "you won't believe".
+     If a strong opening needs a claim the sources do not support, write a plainer opening.
 3a. **Images** (Matt, 2026-12-22, after the Roanoke sample: "this is a better direction for sure. The more real
    images we use the better."). Put 5 to 7 of the scenes on a full-frame image; leave the rest in the graphic style
    (counts, dots, lists, maps) so the episode alternates. Never two episodes with no images unless the credit guard
@@ -146,6 +157,9 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   "New mysteries every weekday", AI disclosure line, hashtags.
 - Instagram: reel, 9:16, with a cover image. Facebook: reel on the Hystori Mistory Page.
 - TikTok: public, caption under 150 characters.
+- Every caption and title starts with the case name as people would search it ("The Lost Colony of Roanoke"),
+  then the hook. The same name is spoken in the first sentence and shown on screen in the first scene.
+  Three to five specific hashtags (the case, the place, #history, #unsolvedmysteries); no long hashtag strings.
 - Turn on the AI-generated label wherever Metricool offers it. If it cannot set one for a platform, tell Matt which.
 - Matt's decision (2026-12-22): the scheduled daily task builds and schedules each episode without his approval.
   In any other session, a new public post still needs his go-ahead.
@@ -180,4 +194,9 @@ Current settings (the starting point, 2026-12-22):
   (`episodes/samples/ep02_roanoke_images.py`); Matt approved the swap.
 - Topics: in `queue.csv` order.
 - Ending: follow prompt under the closing question from episode 2 on (episode 1 has none).
+- Opening: case name and mystery in the first sentence and on the first frame, from episode 3 (step 3-open).
+- What to watch each week, by platform (what each one says it ranks on): TikTok completion rate and average watch
+  time; YouTube Shorts "viewed vs swiped away" and average percentage viewed (Matt can read these in YouTube
+  Studio if Metricool does not return them); Instagram and Facebook average watch time and sends per reach.
+- Length stays 2 to 3 minutes (Matt). A shorter cut is an experiment only the weekly review may propose to him.
 - Active experiments: none yet.

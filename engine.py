@@ -359,6 +359,7 @@ class Episode:
         shown_bottom = None
         for e in s["spec"]["els"]:
             k = ease((t - e["_t"]) / e.get("fade", 0.45)); rise = (1 - k) * 30; y = e["_y"]; kind = e["k"]
+            if s is self.scenes[0] and e["_t"] < 0.35 and kind != "motif": k, rise = 1.0, 0   # the opening text is on the very first frame
             if kind == "motif":
                 if t >= e["_t"] - 0.01:
                     MOTIFS[e["name"]](fr, t, y, e["h"], dict(th=th, on=e["_t"], ev=e.get("_ev", []), opts=e))
