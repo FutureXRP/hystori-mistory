@@ -74,3 +74,11 @@ found our sweet spot." Make every 2 to 3 minute episode this way from now on.
   limit around 2026-12-28 or 29; the Starter plan is Matt's decision.
 - Open: the Unsplash connector was added to the account after the daily task was created, and a task's connectors
   are fixed when it is created.
+- Result of the episode 1 re-post (22:25): TikTok, Instagram and Facebook published. YouTube failed with Metricool's
+  error "Quota exceeded for quota metric 'Video Uploads' ... per day" (the quota belongs to Metricool's connection
+  to YouTube, not to the channel). The post was moved once to 2026-12-23 09:00 Central. Watch whether the 18:00
+  YouTube posts hit the same error; if they do, an earlier YouTube time is the fix to propose to Matt.
+- The daily task was replaced by "Hystori Mistory daily episode (photo format)" (same weekday 1:17 PM start), which
+  has the Unsplash connector. The old task is switched off, not deleted.
+- Matt asked whether to render at 1080 only. Recommended yes for the daily episodes (only YouTube shows more than
+  1080, render drops from about 20 minutes to about 5); waiting for his answer. Until then the engine renders both.

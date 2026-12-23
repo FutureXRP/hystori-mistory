@@ -181,6 +181,9 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   `isAiGenerated` true. Metricool has no AI label field for Facebook: the caption carries the disclosure line.
   After scheduling, set the row to `Scheduled`; the next day's run sets rows whose date has passed to `Posted`
   after confirming with `getScheduledPosts` that nothing is still pending or failed.
+- If a post fails with a quota or rate-limit error from the platform side (seen 2026-12-22: YouTube "Video Uploads per
+  day" on Metricool's connection), do not retry it the same day: move that one post to 09:00 Central the next morning
+  with `updateScheduledPost`, once, and report it.
 - **X is skipped for now** (Matt, 2026-12-22). Do not post to X or read X analytics.
 - Metricool's free plan allows 20 posts a month; a paid plan is Matt's decision. Never upgrade or buy anything.
 - Comment replies: draft them for Matt; do not post them.
