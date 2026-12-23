@@ -15,7 +15,7 @@ One dated section per weekly review: numbers per platform, findings, changes mad
 - 2026-12-22 18:23: episode 2's three scheduled Metricool posts (TikTok, YouTube, Instagram+Facebook, 2026-12-23 18:00) were updated to the image version and a new cover, at Matt's request. Disclosure line now names illustrations; YouTube AI flag on.
 
 ## 2026-12-22: follow card (Matt's decision)
-- What changed: a 3-second animated follow card at the end of every episode, from episode 3 on. No like/share asks.
+- What changed: a follow line and animated button under the closing question, on the closing scene itself, from episode 3 on (two earlier card designs were rejected the same evening). No like/share asks.
 - Note for analysis: this starts on the same episode as image scenes, so the two effects cannot be separated by
   comparing episode 2 with episode 3. Follow rate per view (episode 3 onward against 1 and 2) is the number to watch;
   to isolate the card later, turn it off (`follow=False`) for a defined run of episodes.

@@ -77,16 +77,18 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    - Captions and descriptions: when an episode uses AI illustrations the disclosure line reads "Narration, music
      and illustrations are AI-generated." Platform AI labels stay on as before, and YouTube
      `isAiGeneratedContent` is set true for these episodes (over-disclosing is the safe side).
-3b. **The ending: the question first, then the follow card** (Matt, 2026-12-22: "Don't sacrifice that question to
-   jump to like and follow"). The closing question is the point of the ending. In the last scene, make
-   "What do you think happened?" its own element that appears as the last word lands, in the `ink` colour and
-   at least size 72, never `dim`:
+3b. **The ending: the question, then a follow prompt under it** (Matt, 2026-12-22: "Don't sacrifice that question
+   to jump to like and follow"; he rejected a separate end card and a card that repeated the question). The closing
+   scene stays on screen to the end. In it, make "What do you think happened?" its own element that appears as
+   the last word lands, in the `ink` colour and at least size 72, never `dim`:
    `dict(k="italic", t="What do you think happened?", s=<last sentence>, at=1.04, c="ink", size=72)`.
-   The engine then holds that scene for 2.8 seconds after the last word (`CARD_HOLD`) before the follow card
-   fades in, and the card itself keeps the question as its headline, above the channel name, "A new mystery
-   every weekday" and a follow button that pops in and is pressed. `question="..."` in `EP` changes the card's
-   headline; `follow=False` turns the card off. The ending adds about 4 seconds. Do not shorten the hold.
-   Keep the card's wording as it is: a reason to follow, nothing else. Do not add requests for likes, shares, tags
+   The engine then adds, 1.3 seconds after the last word and directly under that question, the line "A new mystery
+   every weekday" and a follow button that pops in and is pressed, over a soft dark band so it reads on an image.
+   The scene holds 4.8 seconds after the last word in all (about 2.4 seconds longer than without the prompt).
+   Keep the last scene's text ending above y=1400 so the prompt fits (the stills command warns when it does not).
+   `follow=False` in `EP` turns the prompt off. Do not replace the closing scene with a card, and do not move the
+   prompt ahead of the question.
+   Keep the prompt's wording as it is: a reason to follow, nothing else. Do not add requests for likes, shares, tags
    or comments, on screen, in narration or in captions (Meta's engagement-bait guideline covers explicit requests
    for those, and TikTok makes content ineligible for the For You feed if it tries to trick or manipulate people
    into following or liking).
@@ -176,5 +178,5 @@ Current settings (the starting point, 2026-12-22):
   Adopted 2026-12-22. Episode 1 is graphics only. Episode 2 was posted as the image version
   (`episodes/samples/ep02_roanoke_images.py`); Matt approved the swap.
 - Topics: in `queue.csv` order.
-- End card: follow card on from episode 3 (episodes 1 and 2 have none).
+- Ending: follow prompt under the closing question from episode 3 (episodes 1 and 2 have none).
 - Active experiments: none yet.

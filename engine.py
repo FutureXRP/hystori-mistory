@@ -289,10 +289,9 @@ def make_scrim(bottom, dim, bright=0.96):
     m = np.clip(b * 255, 0, 255).astype(np.uint8)
     return cv2.merge([m, m, m])
 
-CARD_HOLD = 2.8     # the closing scene, with its question, stays this long after the last word before the card
-FOLLOW_TAIL = CARD_HOLD + 3.6   # seconds after the last word when the follow card is on (2.4 without it)
+FOLLOW_TAIL = 4.8   # seconds the closing scene stays after the last word when the follow prompt is on (2.4 without it)
+FOLLOW_AT = 1.3     # the prompt appears this long after the last word, once the closing question has been read
 FOLLOW_LINE = "A new mystery every weekday"
-QUESTION = "What do you think happened?"   # stays as the headline of the card; EP["question"] overrides it
 
 def pill(w, h, fill, edge, label, lab_color, fname, check=False):
     """Rounded button sprite (RGBA), drawn at 3x and reduced."""
@@ -311,11 +310,11 @@ class Episode:
         self.ep = ep; self.th = dict(THEMES[ep["theme"]]); self.dur = dur
         self.bg = make_bg(self.th); self.root = os.path.dirname(os.path.abspath(__file__))
         self.th["carve"] = (52, 36, 24)
-        self.follow = ep.get("follow", True); self.card_t = times[-1][1] + (CARD_HOLD if self.follow else 0)
+        self.follow = ep.get("follow", True); self.card_t = times[-1][1] + FOLLOW_AT
         if self.follow:
             th = self.th
-            self.pill_a = pill(440, 124, th["accent"] + (255,), th["accent"], "FOLLOW", th["bot"], th["mono_b"])
-            self.pill_b = pill(440, 124, th["bot"] + (255,), th["accent"], "FOLLOWING", th["accent"], th["mono_b"], check=True)
+            self.pill_a = pill(380, 104, th["accent"] + (255,), th["accent"], "FOLLOW", th["bot"], th["mono_b"])
+            self.pill_b = pill(380, 104, th["bot"] + (255,), th["accent"], "FOLLOWING", th["accent"], th["mono_b"], check=True)
         self.scenes = []; i = 0
         for sc in ep["scenes"]:
             n = len(sc["say"]); tt = times[i:i + n]; i += n
@@ -427,25 +426,26 @@ class Episode:
         fr = cv2.warpAffine(s["img"], M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
         return cv2.multiply(fr, s["scrim"], scale=1 / 255.0)
 
-    def card(self, t):
-        """End card: channel name, the reason to follow, and a button that pops in and is pressed."""
-        th = self.th; u = t - self.card_t - 0.45; fr = self.bg.copy()   # 0.45 s for the scene to clear first
-        k1 = ease(u / 0.6); q = T(self.ep.get("question", QUESTION), int(78 * th.get("iscale", 1.0)), th["ink"], th["italic"], 0, 900)
-        blit(fr, q, CX - q.shape[1] / 2, 640 + 26 * (1 - k1), k1)                # the question leads the card
-        k2 = ease((u - 0.25) / 0.5); line(fr, (CX - 150 * k2, 800), (CX + 150 * k2, 800), th["accent"], 3, k2)
-        name = T(self.ep.get("header", "HYSTORI MISTORY"), int(60 * th.get("dscale", 1.0)), th["dim"], th["display"], th.get("track", 0) + 2, 860)
-        blit(fr, name, CX - name.shape[1] / 2, 846 + 18 * (1 - k2), k2)
-        sub = T(FOLLOW_LINE, int(46 * th.get("iscale", 1.0)), th["dim"], th["italic"], 0, 860)
-        blit(fr, sub, CX - sub.shape[1] / 2, 938 + 18 * (1 - k2), k2)
-        k3 = clamp((u - 0.45) / 0.35)
+    def follow_prompt(self, fr, s, t):
+        """Follow line and button under the closing question, on the closing scene itself (no separate card)."""
+        th = self.th; u = t - self.card_t
+        if u <= 0: return
+        top = int(min(max(s["bottom"] + 56, 1180), 1452)); k = ease(u / 0.6)
+        y0, y1 = max(top - 90, 0), min(top + 290, H)                       # soft dark band so it reads over an image
+        yy = np.arange(y0, y1, dtype=np.float32); edge = np.minimum((yy - y0) / 90.0, (y1 - yy) / 90.0).clip(0, 1)
+        fr[y0:y1] = (fr[y0:y1] * (1 - 0.62 * k * edge)[:, None, None]).astype(np.uint8)
+        left = th["align"] == "left"
+        sub = T(FOLLOW_LINE, int(46 * th.get("iscale", 1.0)), th["ink"], th["italic"], 0, 860)
+        blit(fr, sub, X0 if left else CX - sub.shape[1] / 2, top + 16 * (1 - k), k)
+        k3 = clamp((u - 0.35) / 0.35)
         if k3 > 0:
-            pressed = u >= 1.55; sp = self.pill_b if pressed else self.pill_a
+            sp = self.pill_b if u >= 2.05 else self.pill_a
             pop = 1 + 0.10 * np.sin(np.pi * k3) if k3 < 1 else 1.0                      # overshoot on entry
-            dip = 1 - 0.07 * np.sin(np.pi * clamp((u - 1.40) / 0.30))                  # the press
+            dip = 1 - 0.07 * np.sin(np.pi * clamp((u - 1.90) / 0.30))                  # the press
             z = (0.6 + 0.4 * ease(k3)) * pop * dip
             im = cv2.resize(sp, (max(2, int(sp.shape[1] * z)), max(2, int(sp.shape[0] * z))), interpolation=cv2.INTER_AREA if z < 1 else cv2.INTER_LINEAR)
-            blit(fr, im, CX - im.shape[1] / 2, 1130 - im.shape[0] / 2, ease(k3))
-        return fr
+            cx = X0 + sp.shape[1] / 2 if left else CX
+            blit(fr, im, cx - im.shape[1] / 2, top + 84 + sp.shape[0] / 2 - im.shape[0] / 2, ease(k3))
 
     def frame(self, t):
         t = min(t, self.dur - 1e-3)
@@ -456,8 +456,7 @@ class Episode:
                 if k < 1: fr = cv2.addWeighted(fr, k, self.bg, 1 - k, 0)
                 z = 1.0 + 0.035 * (t - s["a"]) / (s["b"] - s["a"])
                 fr = cv2.warpAffine(fr, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-                if self.follow and t > self.card_t:
-                    kc = clamp((t - self.card_t) / 0.7); fr = cv2.addWeighted(fr, 1 - kc, self.card(t), kc, 0)
+                if self.follow and s is self.scenes[-1]: self.follow_prompt(fr, s, t)
                 self.chrome(fr, t)
                 if t > self.dur - 0.7: fr = cv2.addWeighted(fr, clamp((self.dur - t) / 0.7), np.zeros_like(fr), 0, 0)
                 return fr
@@ -518,13 +517,13 @@ if __name__ == "__main__":
     mode, epfile = sys.argv[1], sys.argv[2]; ep = load(epfile)
     if mode == "stills":
         out = sys.argv[3]; os.makedirs(out, exist_ok=True); times, dur = estimate(ep); E = Episode(ep, times, dur)
-        shots = [Image.fromarray(E.frame((min(s["b"], E.card_t) if E.follow else s["b"]) - 0.35)).resize((360, 640), Image.LANCZOS) for s in E.scenes]
-        if E.follow: shots += [Image.fromarray(E.frame(E.card_t + u)).resize((360, 640), Image.LANCZOS) for u in (1.6, 2.6)]
+        shots = [Image.fromarray(E.frame(s["b"] - 0.9)).resize((360, 640), Image.LANCZOS) for s in E.scenes]
         for n in range(0, len(shots), 6):
             g = shots[n:n + 6]; im = Image.new("RGB", (360 * len(g), 640))
             for i, f in enumerate(g): im.paste(f, (360 * i, 0))
             im.save(f"{out}/sheet{n // 6 + 1}.jpg", quality=86)
         print(len(shots), "scenes; overflow:", [(i, s["bottom"]) for i, s in enumerate(E.scenes) if s["bottom"] > 1640])
+        if E.follow and E.scenes[-1]["bottom"] > 1400: print("last scene ends at", E.scenes[-1]["bottom"], "- keep it above 1400 so the follow prompt fits under the question")
         print("words:", sum(len(x.split()) for x in sentences(ep)))
     else:
         voice, music, out = sys.argv[3], sys.argv[4], sys.argv[5]
