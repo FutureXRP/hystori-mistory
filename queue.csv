@@ -10,9 +10,9 @@ no,post_date,mystery,year,status,look,hook
 9,2027-01-01,Amelia Earhart,1937,Queued,atlantic,The world's most famous pilot vanishes over the Pacific.
 10,2027-01-04,The Dyatlov Pass,1959,Queued,frost,Nine hikers flee their tent into the snow.
 11,2027-01-05,The Green Children of Woolpit,1100s,Queued,timber,Two green-skinned children appear in an English village.
-12,2027-01-06,The Oak Island Money Pit,1795,Queued,timber,A shaft that has swallowed two centuries of treasure hunters.
+12,2027-01-06,The Oak Island Money Pit,1795,Queued,sepia,A shaft that has swallowed two centuries of treasure hunters.
 13,2027-01-07,The Man in the Iron Mask,1703,Queued,ember,A prisoner whose face no one was allowed to see.
-14,2027-01-08,The Tunguska event,1908,Queued,ember,An explosion flattens a Siberian forest and leaves no crater.
+14,2027-01-08,The Tunguska event,1908,Queued,frost,An explosion flattens a Siberian forest and leaves no crater.
 15,2027-01-11,Flight 19,1945,Queued,atlantic,Five Navy bombers vanish on a training flight.
 16,2027-01-12,Kaspar Hauser,1828,Queued,sepia,A boy walks into Nuremberg claiming he grew up in a cell.
 17,2027-01-13,The Lost Ninth Legion,about 120,Queued,ember,Thousands of Roman soldiers drop out of the record.
@@ -22,10 +22,80 @@ no,post_date,mystery,year,status,look,hook
 21,2027-01-19,The Beale Ciphers,1885,Queued,sepia,Three coded pages said to point to buried gold.
 22,2027-01-20,The Amber Room,1945,Queued,ember,A room of amber and gold lost in the last days of the war.
 23,2027-01-21,The Lost Dutchman's Mine,1890s,Queued,sepia,A gold mine in Arizona that searchers keep dying to find.
-24,2027-01-22,The disappearance of Agatha Christie,1926,Queued,frost,The mystery writer vanishes for eleven days.
+24,2027-01-22,The disappearance of Agatha Christie,1926,Queued,atlantic,The mystery writer vanishes for eleven days.
 25,2027-01-25,The Wow! signal,1977,Queued,frost,A 72-second radio burst from space that never repeated.
 26,2027-01-26,Jimmy Hoffa,1975,Queued,atlantic,A union boss goes to a lunch meeting and is never seen again.
 27,2027-01-27,The Copper Scroll,found 1952,Queued,sepia,A metal scroll listing hidden treasure no one has found.
 28,2027-01-28,Ambrose Bierce,1913,Queued,ember,A famous writer rides into Mexico and disappears.
 29,2027-01-29,The Lost Army of Cambyses,about 524 BC,Queued,sepia,A Persian army marches into the desert and is swallowed by sand.
 30,2027-02-01,The Somerton Man,1948,Queued,frost,An unidentified man on a beach with a code in his pocket.
+31,2027-02-02,The SS Waratah,1909,Queued,atlantic,A new liner with 211 aboard vanishes off South Africa.
+32,2027-02-03,Percy Fawcett,1925,Queued,timber,An explorer walks into the Amazon looking for a lost city.
+33,2027-02-04,The Phaistos Disc,found 1908,Queued,ember,A clay disc stamped with symbols no one can read.
+34,2027-02-05,Mallory and Irvine,1924,Queued,frost,Two climbers vanish near the top of Everest. Did they make it?
+35,2027-02-08,Louis Le Prince,1890,Queued,sepia,A film pioneer boards a train and is never seen again.
+36,2027-02-09,The Carroll A. Deering,1921,Queued,atlantic,A five-masted schooner runs aground with no crew aboard.
+37,2027-02-10,The Beast of Gevaudan,1764,Queued,timber,An unknown animal terrorizes a French province for three years.
+38,2027-02-11,The Sea Peoples,about 1200 BC,Queued,ember,Raiders from the sea appear as the Bronze Age world collapses.
+39,2027-02-12,The Devil's Footprints,1855,Queued,frost,Hoof-shaped tracks cross miles of snow in a single night.
+40,2027-02-15,Judge Crater,1930,Queued,sepia,A New York judge leaves a restaurant and vanishes.
+41,2027-02-16,Glenn Miller,1944,Queued,atlantic,A bandleader's plane takes off for Paris and never arrives.
+42,2027-02-17,The Pied Piper of Hamelin,1284,Queued,timber,A town record says 130 children were led away and lost.
+43,2027-02-18,The Gardner Museum heist,1990,Queued,ember,Thirteen artworks stolen in one night and never recovered.
+44,2027-02-19,The Greenland Norse,1400s,Queued,frost,A colony that lasted centuries fades out without a word.
+45,2027-02-22,The Dorabella Cipher,1897,Queued,sepia,A coded note from Edward Elgar that no one has convincingly solved.
+46,2027-02-23,The MV Joyita,1955,Queued,atlantic,A ship found drifting and half-sunk with all 25 aboard gone.
+47,2027-02-24,Cahokia,about 1350,Queued,timber,North America's largest ancient city empties out.
+48,2027-02-25,The Roman dodecahedra,found from 1739,Queued,ember,Bronze twelve-sided objects with no known purpose.
+49,2027-02-26,The Andree balloon expedition,1897,Queued,frost,Three men fly a balloon toward the North Pole and vanish for 33 years.
+50,2027-03-01,The last days of Edgar Allan Poe,1849,Queued,sepia,A writer is found delirious in another man's clothes and dies days later.
+51,2027-03-02,The H. L. Hunley,1864,Queued,atlantic,The first submarine to sink a warship never comes home.
+52,2027-03-03,Rongorongo,found 1860s,Queued,timber,Carved tablets from Easter Island in a script no one can read.
+53,2027-03-04,Greek fire,about 672,Queued,ember,"A weapon that burned on water, and a recipe lost for good."
+54,2027-03-05,The Isdal Woman,1970,Queued,frost,An unidentified woman with false names and coded notes.
+55,2027-03-08,Benjamin Bathurst,1809,Queued,sepia,A British envoy steps out to his carriage and is never seen again.
+56,2027-03-09,Theodosia Burr,1813,Queued,atlantic,A vice president's daughter sails from South Carolina and is lost.
+57,2027-03-10,Owain Glyndwr,about 1415,Queued,timber,A Welsh rebel prince who was never captured and never found.
+58,2027-03-11,The cliff dwellers of Mesa Verde,late 1200s,Queued,ember,"Cliff cities built with great labor, then left behind."
+59,2027-03-12,Henry Hudson,1611,Queued,frost,An explorer set adrift by his own crew in a frozen bay.
+60,2027-03-15,The tomb of Alexander the Great,lost by about 400,Queued,sepia,"The most visited tomb of the ancient world, now lost."
+61,2027-03-16,L'Oiseau Blanc,1927,Queued,atlantic,Two French airmen try to cross the Atlantic just before Lindbergh.
+62,2027-03-17,The Confederate gold,1865,Queued,timber,A treasury leaves Richmond by train and part of it is never accounted for.
+63,2027-03-18,The Nuremberg sky,1561,Queued,ember,Townspeople report a battle of shapes in the dawn sky.
+64,2027-03-19,Star Dust and STENDEC,1947,Queued,frost,An airliner's last Morse message is a word no one understands.
+65,2027-03-22,The Shugborough inscription,1700s,Queued,sepia,A row of letters carved on a monument that no one has explained.
+66,2027-03-23,King John's lost treasure,1216,Queued,atlantic,A king's baggage train is lost to the tide.
+67,2027-03-24,The stone spheres of Costa Rica,found 1930s,Queued,timber,Hundreds of near-perfect stone balls with no recorded purpose.
+68,2027-03-25,The Mad Gasser of Mattoon,1944,Queued,ember,A town reports a prowler spraying gas through windows.
+69,2027-03-26,The SS Baychimo,1931,Queued,frost,An abandoned cargo ship drifts the Arctic for decades.
+70,2027-03-29,The Count of St. Germain,1700s,Queued,sepia,A man at Europe's courts whose origins no one could establish.
+71,2027-03-30,Rudolf Diesel,1913,Queued,atlantic,The engine's inventor disappears from a ship crossing the Channel.
+72,2027-03-31,Dighton Rock,recorded 1680,Queued,timber,A boulder covered in carvings no one can attribute.
+73,2027-04-01,The Lead Masks case,1966,Queued,ember,Two men found on a hilltop wearing lead eye masks.
+74,2027-04-02,The tomb of Genghis Khan,1227,Queued,frost,"The burial place of a conqueror, kept secret ever since."
+75,2027-04-05,Linear A,found 1900,Queued,sepia,"The writing of Minoan Crete, still unread."
+76,2027-04-06,The Merchant Royal,1641,Queued,atlantic,A ship carrying a fortune in gold and silver sinks off Cornwall and is never found.
+77,2027-04-07,Ludwig Leichhardt,1848,Queued,timber,An explorer sets out to cross Australia and disappears.
+78,2027-04-08,The lost Faberge eggs,1917,Queued,ember,Imperial Easter eggs that went missing after the revolution.
+79,2027-04-09,The sweating sickness,1485,Queued,frost,"A fast-killing disease strikes England five times, then disappears."
+80,2027-04-12,Jerome of Sandy Cove,1863,Queued,sepia,A man with no legs is found on a beach and never says who he is.
+81,2027-04-13,The Treasure of Lima,1820,Queued,atlantic,A city's treasure is loaded on a ship for safety and stolen.
+82,2027-04-14,The Honjo Masamune,1945,Queued,timber,Japan's most famous sword is handed over and vanishes.
+83,2027-04-15,Kolchak's gold,1919,Queued,ember,Imperial gold crosses Siberia by train and part of it is never accounted for.
+84,2027-04-16,The Irish Crown Jewels,1907,Queued,frost,State jewels vanish from a safe in Dublin Castle.
+85,2027-04-19,Star Tiger,1948,Queued,sepia,An airliner vanishes near Bermuda after a routine radio call.
+86,2027-04-20,The Plain of Jars,Iron Age,Queued,atlantic,Thousands of giant stone jars scattered across the hills of Laos.
+87,2027-04-21,The Indus script,about 2600 BC,Queued,timber,A civilization's writing that no one has deciphered.
+88,2027-04-22,The Vela incident,1979,Queued,ember,A satellite records a double flash over the ocean that no one claims.
+89,2027-04-23,Spring-heeled Jack,1837,Queued,frost,A leaping figure terrorizes Victorian London.
+90,2027-04-26,The Flor de la Mar,1511,Queued,sepia,A treasure-laden Portuguese ship sinks off Sumatra.
+91,2027-04-27,Solomon Northup,after 1857,Queued,atlantic,The author of Twelve Years a Slave drops out of the record.
+92,2027-04-28,The vanished Norfolks,1915,Queued,timber,A battalion advances into smoke at Gallipoli and is not seen again.
+93,2027-04-29,The sleeping sickness,1917,Queued,ember,"A sleeping sickness sweeps the world, then vanishes."
+94,2027-04-30,The Just Judges,1934,Queued,frost,A panel of the Ghent Altarpiece is stolen and never returned.
+95,2027-05-03,Charles Kingsford Smith,1935,Queued,sepia,A record-setting aviator disappears off the coast of Burma.
+96,2027-05-04,The Hanging Gardens of Babylon,about 600 BC,Queued,atlantic,A wonder of the world that no one has ever located.
+97,2027-05-05,The Tanganyika laughter epidemic,1962,Queued,timber,Laughter spreads through a school and shuts it down.
+98,2027-05-06,The Max Headroom broadcast,1987,Queued,ember,Someone hijacks two Chicago TV stations and is never identified.
+99,2027-05-07,The Peking Man fossils,1941,Queued,frost,Priceless fossils are packed for safety and disappear.
+100,2027-05-10,The USS Scorpion,1968,Queued,sepia,"A nuclear submarine is lost with 99 aboard, and the cause is still argued."
