@@ -293,19 +293,21 @@ def make_scrim(bottom, dim, bright=0.96):
 OW, OH = 2 * W, 2 * H
 _G = {}; _PHOTOS = {}
 
-def _grids():
-    """Pixel grids for the full-size frame and an eighth-size grid for the water ripple, built once."""
-    if not _G:
-        _G["xn"] = np.tile((np.arange(OW, dtype=np.float32) + 0.5 - OW / 2)[None, :], (OH, 1))
-        _G["yn"] = np.tile((np.arange(OH, dtype=np.float32) + 0.5 - OH / 2)[:, None], (1, OW))
-        sw, sh = OW // 8, OH // 8
-        _G["xs"] = np.tile(((np.arange(sw, dtype=np.float32) + 0.5) * 8 - OW / 2)[None, :], (sh, 1))
-        _G["ys"] = np.tile(((np.arange(sh, dtype=np.float32) + 0.5) * 8 - OH / 2)[:, None], (1, sw))
-        r = np.random.default_rng(11)
-        _G["n1"] = cv2.GaussianBlur(r.normal(0, 1, (sh, sw)).astype(np.float32), (0, 0), 9) * 9
-        _G["n2"] = cv2.GaussianBlur(r.normal(0, 1, (sh, sw)).astype(np.float32), (0, 0), 5) * 6
-        _G["mx"] = np.empty((OH, OW), np.float32); _G["my"] = np.empty((OH, OW), np.float32)
-    return _G
+def _grids(ow, oh):
+    """Pixel grids for one output size and an eighth-size grid for the water ripple, built once per size."""
+    if (ow, oh) not in _G:
+        g = {}
+        g["xn"] = np.tile((np.arange(ow, dtype=np.float32) + 0.5 - ow / 2)[None, :], (oh, 1))
+        g["yn"] = np.tile((np.arange(oh, dtype=np.float32) + 0.5 - oh / 2)[:, None], (1, ow))
+        sw, sh = ow // 8, oh // 8
+        g["xs"] = np.tile(((np.arange(sw, dtype=np.float32) + 0.5) * 8 - ow / 2)[None, :], (sh, 1))
+        g["ys"] = np.tile(((np.arange(sh, dtype=np.float32) + 0.5) * 8 - oh / 2)[:, None], (1, sw))
+        r = np.random.default_rng(11); f = ow / OW
+        g["n1"] = cv2.GaussianBlur(r.normal(0, 1, (sh, sw)).astype(np.float32), (0, 0), 9 * f) * 9
+        g["n2"] = cv2.GaussianBlur(r.normal(0, 1, (sh, sw)).astype(np.float32), (0, 0), 5 * f) * 6
+        g["mx"] = np.empty((oh, ow), np.float32); g["my"] = np.empty((oh, ow), np.float32)
+        _G[(ow, oh)] = g
+    return _G[(ow, oh)]
 
 def _sstep(x, a, b):
     k = np.clip((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k)
@@ -454,12 +456,12 @@ class Episode:
 
     def base(self, s, t):
         if "img" not in s: return self.bg.copy()
-        return cv2.resize(self.back4(s, t), (W, H), interpolation=cv2.INTER_AREA)
+        return self.back(s, t, W, H)
 
-    def back4(self, s, t):
-        """An image scene's picture at 2160x3840 for time t: the camera window moves across the full-size file, the sea
+    def back(self, s, t, ow, oh):
+        """An image scene's picture at ow x oh for time t: the camera window moves across the full-size file, the sea
         ripples where the scene has `sea`, and the scrim dims it behind the text."""
-        sp = s["spec"]; g = _grids(); im = load_photo(s["img"], sp.get("sat", 1.0), sp.get("gain"), sp.get("cold", False))
+        sp = s["spec"]; g = _grids(ow, oh); im = load_photo(s["img"], sp.get("sat", 1.0), sp.get("gain"), sp.get("cold", False))
         ih, iw = im.shape[:2]; u = clamp((t - s["a"]) / (s["b"] - s["a"]))
         if "win" in sp:
             (x0, y0, w0), (x1, y1, w1) = sp["win"]; cx = x0 + (x1 - x0) * u; cy = y0 + (y1 - y0) * u; w = w0 + (w1 - w0) * u
@@ -467,7 +469,7 @@ class Episode:
             z0, z1, dx, dy = sp.get("img_move", (1.00, 1.10, 0.0, -0.3)); wmax = min(iw, ih * W / H) * 0.985
             w = wmax / max(1.0, z0 + (z1 - z0) * u); fx, fy = iw - w, ih - w * H / W
             cx = iw / 2 + dx * (u - 0.5) * fx; cy = ih / 2 + dy * (u - 0.5) * fy
-        k = w / OW; mx, my = g["mx"], g["my"]
+        k = w / ow; mx, my = g["mx"], g["my"]
         np.multiply(g["xn"], k, out=mx); mx += cx; np.multiply(g["yn"], k, out=my); my += cy
         sea = sp.get("sea")
         if sea:
@@ -477,17 +479,17 @@ class Episode:
                 hx0, hx1, hy = sea["hull"]; m = m * (1 - _sstep(sx, hx0 - 50, hx0) * (1 - _sstep(sx, hx1, hx1 + 50)) * (1 - _sstep(sy, hy - 30, hy + 30)))
             p1 = 6.2832 * (sy / 74.0 - 0.34 * tt) + g["n1"]; p2 = 6.2832 * (sy / 43.0 + sx / 270.0 + 0.47 * tt) + g["n2"]
             dy_ = m * (np.sin(p1) + 0.6 * np.sin(p2)); dx_ = 0.6 * m * (np.cos(p1 * 0.8 + 1.0) + 0.5 * np.cos(p2)) + sea.get("par", 44) * (u - 0.5) * near
-            mx += cv2.resize(dx_.astype(np.float32), (OW, OH), interpolation=cv2.INTER_LINEAR)
-            my += cv2.resize(dy_.astype(np.float32), (OW, OH), interpolation=cv2.INTER_LINEAR)
+            mx += cv2.resize(dx_.astype(np.float32), (ow, oh), interpolation=cv2.INTER_LINEAR)
+            my += cv2.resize(dy_.astype(np.float32), (ow, oh), interpolation=cv2.INTER_LINEAR)
         fr = cv2.remap(im, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
-        return cv2.multiply(fr, s["scrim4"], scale=1 / 255.0)
+        return cv2.multiply(fr, s["scrim4"] if ow == OW else s["scrim"], scale=1 / 255.0)
 
     def frame4(self, t):
         """The frame at 2160x3840. Pictures are drawn at full size; the lettering is the 1080 layer enlarged and laid over them."""
         t = min(t, self.dur - 1e-3); s = next((x for x in self.scenes if x["a"] <= t < x["b"]), None)
         if s is None or "img" not in s: return cv2.resize(self.frame(t), (OW, OH), interpolation=cv2.INTER_CUBIC)
         if not hasattr(self, "bg4"): self.bg4 = cv2.resize(self.bg, (OW, OH), interpolation=cv2.INTER_CUBIC)
-        b4 = self.back4(s, t); ref = cv2.resize(b4, (W, H), interpolation=cv2.INTER_AREA); fr = ref.copy(); self.draw(fr, s, t)
+        b4 = self.back(s, t, OW, OH); ref = cv2.resize(b4, (W, H), interpolation=cv2.INTER_AREA); fr = ref.copy(); self.draw(fr, s, t)
         k = min(clamp((t - s["a"]) / 0.22) if s["a"] > 0 else 1.0, clamp((s["b"] - t) / 0.22) if s["b"] < self.dur else 1.0)
         if k < 1:
             fr = cv2.addWeighted(fr, k, self.bg, 1 - k, 0); ref = cv2.addWeighted(ref, k, self.bg, 1 - k, 0); b4 = cv2.addWeighted(b4, k, self.bg4, 1 - k, 0)
@@ -525,15 +527,23 @@ class Episode:
             cx = X0 + sp.shape[1] / 2 if left else CX
             blit(fr, im, cx - im.shape[1] / 2, top + 84 + sp.shape[0] / 2 - im.shape[0] / 2, ease(k3))
 
+    DISSOLVE = 0.20   # seconds either side of a scene change over which the two scenes cross-dissolve
+
+    def scene_frame(self, j, t):
+        """Scene j complete (picture, lettering, slow push) at time t, which may run a moment past either end."""
+        s = self.scenes[j]; fr = self.base(s, t); self.draw(fr, s, t)
+        z = 1.0 + 0.035 * clamp((t - s["a"]) / (s["b"] - s["a"]), -0.1, 1.1)
+        return cv2.warpAffine(fr, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
     def frame(self, t):
         t = min(t, self.dur - 1e-3)
-        for s in self.scenes:
+        for j, s in enumerate(self.scenes):
             if s["a"] <= t < s["b"]:
-                fr = self.base(s, t); self.draw(fr, s, t)
-                k = min(clamp((t - s["a"]) / 0.22) if s["a"] > 0 else 1.0, clamp((s["b"] - t) / 0.22) if s["b"] < self.dur else 1.0)
-                if k < 1: fr = cv2.addWeighted(fr, k, self.bg, 1 - k, 0)
-                z = 1.0 + 0.035 * (t - s["a"]) / (s["b"] - s["a"])
-                fr = cv2.warpAffine(fr, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                fr = self.scene_frame(j, t); D = self.DISSOLVE
+                if j > 0 and t - s["a"] < D:
+                    k = 0.5 + 0.5 * (t - s["a"]) / D; fr = cv2.addWeighted(fr, k, self.scene_frame(j - 1, t), 1 - k, 0)
+                elif j < len(self.scenes) - 1 and s["b"] - t < D:
+                    k = 0.5 + 0.5 * (s["b"] - t) / D; fr = cv2.addWeighted(fr, k, self.scene_frame(j + 1, t), 1 - k, 0)
                 if self.follow and s is self.scenes[-1]: self.follow_prompt(fr, s, t)
                 self.chrome(fr, t)
                 if t > self.dur - 0.7: fr = cv2.addWeighted(fr, clamp((self.dur - t) / 0.7), np.zeros_like(fr), 0, 0)
@@ -603,18 +613,31 @@ if __name__ == "__main__":
         print(len(shots), "scenes; overflow:", [(i, s["bottom"]) for i, s in enumerate(E.scenes) if s["bottom"] > 1640])
         if E.follow and E.scenes[-1]["bottom"] > 1400: print("last scene ends at", E.scenes[-1]["bottom"], "- keep it above 1400 so the follow prompt fits under the question")
         print("words:", sum(len(x.split()) for x in sentences(ep)))
+        # craft checks (runbook "Craft rules"): pacing, sparse lettering, one picture per scene
+        last = len(E.scenes) - 1; imgs = [s["spec"].get("img") for s in E.scenes]
+        for i, s in enumerate(E.scenes):
+            hold = (s["times"][-1][1] - s["times"][0][0]) if i == last else s["b"] - s["a"]
+            lines = sum(len(e.get("t", "x").split("\n")) for e in s["spec"]["els"] if e["k"] in ("label", "big", "italic", "item", "count"))
+            if hold > 9.0: print(f"CRAFT: scene {i + 1} holds one picture for about {hold:.0f} s; split it (aim for 4 to 8 s)")
+            if s["spec"].get("img") and lines > 4: print(f"CRAFT: scene {i + 1} has {lines} lines of lettering over a photo; keep it to 4 or fewer")
+        rep = sorted({x for x in imgs if x and imgs.count(x) > 1})
+        if len(rep) > 1 or any(imgs.count(x) > 2 for x in rep): print("CRAFT: pictures used more than once:", rep, "- one deliberate return per episode at most")
+        print(f"shots: {len(E.scenes)} ({sum(1 for x in imgs if x)} on pictures); aim for 18 to 24")
     else:
         voice, music, out = sys.argv[3], sys.argv[4], sys.argv[5]
         total = duration(voice); dur = round(total + (FOLLOW_TAIL if ep.get("follow", True) else 2.4), 2); times = align(sentences(ep), silences(voice), total)
         for (a, b), sx in zip(times, sentences(ep)): print(f"{a:7.2f}-{b:7.2f} {len(sx) / (b - a):5.1f}c/s  {sx[:64]}")
         json.dump(dict(dur=dur, times=times), open(out.replace(".mp4", ".timing.json"), "w"))
         E = Episode(ep, times, dur); silent = out.replace(".mp4", ".silent.part.mp4")
-        # 2160x3840 master. The bitrate cap keeps the file under 90 MB (GitHub refuses files over 100 MB).
-        cap = int(min(9000, 88 * 8000 / dur - 200)); n = int(dur * FPS)
-        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS), "-i", "-",
-                              "-c:v", "libx264", "-crf", "20", "-maxrate", f"{cap}k", "-bufsize", f"{2 * cap}k", "-preset", "veryfast", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+        # 1080x1920 is the standard (Matt, 2026-12-22). "4k" as a sixth argument also writes a 2160x3840 file.
+        big = len(sys.argv) > 6 and sys.argv[6] == "4k"; n = int(dur * FPS)
+        cap = int(min(9000, 88 * 8000 / dur - 200)) if big else int(min(6000, 60 * 8000 / dur - 200))
+        size = f"{OW}x{OH}" if big else f"{W}x{H}"
+        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", size, "-r", str(FPS), "-i", "-",
+                              "-c:v", "libx264", "-crf", "19", "-maxrate", f"{cap}k", "-bufsize", f"{2 * cap}k", "-preset", "veryfast" if big else "medium",
+                              "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
         for i in range(n):
-            p.stdin.write(E.frame4(i / FPS).tobytes())
+            p.stdin.write((E.frame4(i / FPS) if big else E.frame(i / FPS)).tobytes())
             if i % 300 == 0: print(f"frame {i}/{n}", flush=True)
         p.stdin.close()
         if p.wait() != 0: sys.exit("video encode failed")
@@ -628,10 +651,12 @@ if __name__ == "__main__":
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", voice, "-i", music, "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
                             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", "-shortest", tmp])
         if r.returncode != 0: sys.exit("mix failed")
-        os.replace(tmp, out); os.remove(silent)
-        # 1080x1920 copy for the platforms that show nothing larger (TikTok, Instagram, Facebook)
-        hd = out.replace(".mp4", ".1080.mp4"); tmp = hd.replace(".mp4", ".part.mp4")
-        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-crf", "21", "-maxrate", f"{int(cap * 0.7)}k", "-bufsize", f"{cap}k", "-preset", "medium",
-                            "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp])
-        if r.returncode != 0: sys.exit("1080 copy failed")
-        os.replace(tmp, hd); print("done", out, hd, dur)
+        if big:
+            m4 = out.replace(".mp4", ".4k.mp4"); os.replace(tmp, m4); os.remove(silent)
+            tmp = out.replace(".mp4", ".part.mp4")
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", m4, "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-crf", "21", "-maxrate", "3700k", "-bufsize", "7400k",
+                                "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp])
+            if r.returncode != 0: sys.exit("1080 copy failed")
+            os.replace(tmp, out); print("done", out, m4, dur)
+        else:
+            os.replace(tmp, out); os.remove(silent); print("done", out, dur)

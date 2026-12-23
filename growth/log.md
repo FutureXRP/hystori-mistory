@@ -85,3 +85,27 @@ found our sweet spot." Make every 2 to 3 minute episode this way from now on.
 - Rule added 2026-12-22 (Matt): no picture twice within 120 days. Episodes 1 and 2 had both used the same wave
   photo (I copied the file across). Episode 2's storm scene now uses a different photo and the episode was rendered
   again before its 18:00 slot. `images/registry.csv` and `tools/check_images.py` enforce the rule from here on.
+
+## 2026-12-22 (late): craft rules and 1080
+
+Matt: "I just want a very professionally done 2-3 minute video ... Getting them right is better than just getting
+them done." Researched what professional editing of still-image documentaries and of short-form video looks like,
+and wrote ten craft rules at the top of the runbook. What the sources said:
+- Stills in long documentaries are held long: one timing of Ken Burns' The Civil War found an average of 11.9 s per
+  still, shortest 6 s, longest 19 s (charlienelsonmedia.blogspot.com/2020/02/how-long-should-picture-be-held-in.html).
+  Burns treats a photograph as a master shot holding a long, a medium and a close shot, a pan and a tilt
+  (masterclass.com, Ken Burns, "Visual Storytelling: Cinematic Techniques"; poynter.org, "Meaning in Motion").
+- Short-form guidance is much faster: a visual change every 2 to 4 seconds is the common advice (opus.pro,
+  strategia-x, impactplus.com); one guide puts a new element every 8 to 12 seconds (gofaceless.ai). These are
+  marketing blogs, not studies, and their retention numbers are unverified. The rule adopted sits between the two
+  traditions: a new picture every 4 to 8 s, and something on screen changing every 2 to 3 s.
+- Safe zones for lettering: TikTok 108 px top, 320 bottom, 60 left, 120 right
+  (ignitesocialmedia.com); a cross-platform box of 900x1400 centred in 1080x1920 (blitzcutai.com).
+- Sound: music roughly 18 to 24 dB under narration (overseeros.com, pixflow.net); YouTube levels to about -14 LUFS
+  (sweetwater.com). The engine's mix is already inside those ranges; nothing changed.
+- Engine: scenes now cross-dissolve (0.4 s) instead of dipping to the background; photo scenes draw natively at
+  1080; `render` writes one 1080x1920 file in about 7 minutes (was about 20 for 4K); the preview prints `CRAFT:`
+  warnings. Not done: ambient sound (no approved source), a 4K path with the new transitions.
+- 1080 instead of 4K is Matt's decision of this date. It saves render time, not money: nothing in the pipeline is
+  billed by resolution.
+- Applies from episode 3. Episode 2 goes out on 2026-12-23 as already rendered (11 shots, 4K to YouTube).

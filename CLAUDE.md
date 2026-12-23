@@ -2,7 +2,7 @@
 
 Hystori Mistory is Matt's history-mysteries short-video channel. One unsolved historical case per episode,
 2 to 3 minutes, vertical, AI narration over a quiet music bed, real photographs moved in software (slow camera, rippling water)
-behind typographic motion graphics. Master 2160x3840 for YouTube, with a 1080x1920 copy for the other platforms.
+behind typographic motion graphics, cut to the craft rules below. One 1080x1920 file goes to every platform.
 Format adopted by Matt on 2026-12-22 after the animated-photo test ("I think we may have found our sweet spot").
 Handle on every platform: **hystorimistory**. Schedule: one episode every weekday, early evening US Central.
 
@@ -25,6 +25,40 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
 - `legacy/ep01/`: the hand-built renderer for episode 1 (absolute paths; kept for reference only).
 - `out/`: rendered videos. Not committed.
 
+## Craft rules: what a professionally made episode looks like
+Matt, 2026-12-22: "I just want a very professionally done 2-3 minute video. One that looks like a real professional
+made it, edited it, and published it ... Getting them right is better than just getting them done." These rules come
+from that night's research (sources in `growth/log.md`) and they outrank speed: if an episode cannot meet them in
+time for its slot, report it and let the slot slip rather than post a weak one.
+1. **Pacing.** 18 to 24 shots in an episode. A shot is one scene: one picture (or one graphic) with one to three
+   sentences. Hold a picture 4 to 8 seconds; never more than 9 (the closing scene's hold for the follow prompt
+   does not count). Documentary stills are traditionally held longer, but short-form viewers leave when the frame
+   stops changing, so something on screen changes every 2 to 3 seconds: a new line of lettering arriving, or the cut.
+2. **Every shot earns its place.** The picture shows what the sentence is about, at the moment it is said. No
+   filler pictures, no picture that only matches a single word. If no honest picture exists for a beat, make it a
+   graphic scene (a number, a list, a map) instead of reaching for a loose match.
+3. **Shot variety.** Alternate wide, medium and close: an establishing view, then an object, then a detail. Never
+   three similar frames in a row (three seascapes, three close-ups of wood). Vary the camera too: push in, pull
+   back, drift left, drift right; never the same move on consecutive shots. Moves are slow and end on the subject.
+4. **No repeats.** One picture per scene, one deliberate return per episode at most, no picture shared with another
+   episode within 120 days, no near-twin of a recent picture (rules and the checker are in step 3a).
+5. **One look per episode.** Grade every picture in an episode toward the same palette (similar `sat`, the theme's
+   warmth or `cold`), so twenty pictures from twenty photographers read as one film. A single colourful picture in
+   a muted episode looks like a mistake.
+6. **Lettering is sparse and safe.** On a photo scene, at most 4 lines of lettering, each short enough to read in
+   the time it is up; the narration carries the detail, the lettering carries the one fact to remember. Keep all
+   lettering inside x 90 to 960 and y 260 to 1500 of the 1080x1920 frame: TikTok covers the right 120 px and the
+   bottom 320 px with its own buttons and caption, and Reels and Shorts cover more of the bottom.
+7. **Cuts.** Scenes cross-dissolve over 0.4 seconds (the engine does this). Cut on the narration: a new picture
+   arrives with the sentence it belongs to, not in the middle of one.
+8. **Sound.** Voice clear and forward, music well under it (the engine mixes the bed about 17 dB below the voice and
+   levels the whole to about -15 LUFS). No sound effects until Matt approves a source for them.
+9. **Accuracy is part of the craft.** Period-correct and place-correct pictures beat prettier ones. A modern object in
+   a period story (a plastic buoy, a steel rail, an electric lamp) is cropped out or the picture is not used.
+10. **Look before you publish.** The preview prints `CRAFT:` warnings for long holds, crowded lettering and repeated
+    pictures; clear every one, or say in the report which one stands and why. Then watch the contact sheets as a
+    viewer would: would you believe an editor made this?
+
 ## Making an episode
 1. **Pick** the first row in `queue.csv` whose status is `Queued` or `Ready`. Use its `look` as the theme (atlantic, timber, ember, frost, sepia).
    Consecutive episodes must not share a theme: Matt wants graphics and colours to vary.
@@ -32,7 +66,7 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    outlets). Verify every date, number and name in at least two sources. Where sources disagree, say so in the script
    or avoid the detail. State what is known, the main theories, and stop where the record stops. No invented facts.
 3. **Write** the script as `episodes/epNN_slug.py`: about 300 to 330 words, 36 to 42 short sentences, grouped into
-   10 to 12 scenes. First sentence is the hook. Last scene asks the viewer what they think happened.
+   18 to 24 scenes of one to three sentences each (craft rule 1). First sentence is the hook. Last scene asks the viewer what they think happened.
    `EP = dict(number=N, theme="...", title="...", header="HYSTORI MISTORY", scenes=[dict(say=[...], els=[...]), ...])`.
    Element kinds: label, big, italic, rule, gap, item, count, dots, motif. Motifs: ship, pines, palisade, tree,
    houses, cross, paths. Add a new motif function to `MOTIFS` in `engine.py` when a case needs its own picture.
@@ -49,9 +83,9 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    - None of this may cost accuracy or the mystery: no exaggeration, no invented stakes, no "you won't believe".
      If a strong opening needs a claim the sources do not support, write a plainer opening.
 3a. **Photographs** (Matt, 2026-12-22: "The more real images we use the better", then, after the animated-photo
-   test, "This is great actually ... update our plan/schedule/workflow"). Put 8 or more of the scenes on a full-frame
-   photograph; keep the graphic style (counts, dots, lists, maps) for the two to four scenes where numbers or a list
-   carry the point, so the episode still alternates. One picture per scene (see the rules on repeats below). Text sits in the upper part of the frame, so the subject belongs in the lower two thirds.
+   test, "This is great actually ... update our plan/schedule/workflow"). Put 14 or more of the 18 to 24 scenes on a
+   full-frame photograph; keep the graphic style (counts, dots, lists, maps) for the three to five scenes where numbers
+   or a list carry the point, so the episode still alternates. One picture per scene (see the rules on repeats below). Text sits in the upper part of the frame, so the subject belongs in the lower two thirds.
    - **Scene keys.** `img` (path from the repo root). The camera: either `img_move=(zoom0, zoom1, dx, dy)` for a slow
      push and drift over the whole picture, or `win=((cx, cy, width), (cx, cy, width))`, the camera window in the
      photo's own pixels at the start and end of the scene, when the framing must be exact. Grade: `sat` (0 to 1,
@@ -65,7 +99,8 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
         These are the most accurate and always come first when one exists and is 1400 px or more on the long side.
         Hosts and method are below under "Archive hosts".
      2. *Unsplash photographs*, through the Unsplash connector: `search_photos` (orientation portrait, `plus` "none",
-        `per_page` 3: each result is long, so search narrowly and at most 10 times an episode), then `download_asset`
+        `per_page` 4: each result is long, so search narrowly, at most 14 times an episode, and take up to two
+        different-looking photos from one search when both fit), then `download_asset`
         with the photo's id (this records the download, which Unsplash asks for), then fetch the URL it returns with
         `&w=3000` added, from `images.unsplash.com` (allowed since 2026-12-22). To choose between candidates, fetch
         `https://images.unsplash.com/photo-<id part of the url>?w=400&q=70&fm=jpg` and look at them on one sheet.
@@ -155,14 +190,14 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    credits per episode. Never repeat a generation call to retry. Save as `audio/epNN_voice.mp3`.
    The narration must run 120 to 180 seconds. Matt rejected Suno narration as choppy; do not use it.
 6. **Render**: `python3 engine.py render episodes/epNN_slug.py audio/epNN_voice.mp3 audio/bed_cello.mp3 "out/Title - Episode N.mp4"`.
-   It writes two files: the 2160x3840 master (`out/Title - Episode N.mp4`, bitrate capped so it stays under 90 MB)
-   and a 1080x1920 copy (`... Episode N.1080.mp4`). Both H.264, 30 fps, AAC 192k at **44.1 kHz** (a 48 kHz upload
-   once played silent on TikTok). A full episode takes 15 to 25 minutes on this workspace: run it in the background
-   and wait for "done"; do not start a second render beside it.
-7. **Check**: duration between 2:00 and 3:00; `ffmpeg -i OUT -af volumedetect -f null -` mean near -18 dB; pull a
-   dozen frames across the master and look at them, including one at full size on a photo scene.
-8. **Which file goes where**: YouTube gets the 2160x3840 master. TikTok, Instagram and Facebook get the 1080x1920
-   copy (none of the three plays back above 1080p, and a 2160-wide upload risks being refused or badly recompressed).
+   Output: 1080x1920, H.264, 30 fps, AAC 192k at **44.1 kHz** (a 48 kHz upload once played silent on TikTok), about
+   55 MB. Takes about 7 minutes on this workspace: run it in the background and wait for "done"; do not start a
+   second render beside it. Matt chose 1080 over 4K on 2026-12-22 (only YouTube shows more than 1080, and 4K tripled
+   the render time). Adding `4k` as a sixth argument also writes `... Episode N.4k.mp4`; that path still uses the older
+   dip-to-dark scene changes, so bring it up to date before using it, and only if Matt asks for 4K again.
+7. **Check**: duration between 2:00 and 3:00; `ffmpeg -i OUT -af volumedetect -f null -` mean near -18 dB; pull
+   two dozen frames across the video (one from every shot) and look at them against the craft rules.
+8. **One file goes everywhere**: the same 1080x1920 file is used for TikTok, YouTube, Instagram and Facebook.
 
 ## Platform access (overrides any task prompt that says otherwise)
 Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
@@ -181,16 +216,15 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   (TikTok video metrics are TKPO07 views, TKPO08 likes, TKPO09 comments, TKPO10 shares, TKPO13 completion rate).
   A newly connected account returns no rows until Metricool has synced.
 - **Public video links:** finished videos go in the public repo `FutureXRP/hystori-mistory-media` as
-  `epNN/hystori-mistory-epNN-slug.mp4` (the 1080x1920 copy), `epNN/hystori-mistory-epNN-slug-4k.mp4` (the master) and
-  `epNN/hystori-mistory-epNN-cover.jpg`, pushed to `main`. The public URL
+  `epNN/hystori-mistory-epNN-slug.mp4` and `epNN/hystori-mistory-epNN-cover.jpg`, pushed to `main`. The public URL
   is `https://raw.githubusercontent.com/FutureXRP/hystori-mistory-media/main/epNN/<file>`; check it returns 200
   before scheduling. Only finished episodes and covers go there, nothing else.
   When a file is replaced, give Metricool the commit-pinned URL (`.../hystori-mistory-media/<commit sha>/epNN/<file>`):
   the `main` URL is cached for a few minutes and can serve the old file. Image episodes run about 60 MB; GitHub
   refuses files over 100 MB, so re-encode at a higher crf if a master passes 90 MB.
 - **Scheduling pattern** (worked for episode 2): three `createScheduledPost` calls for the row's post date at
-  18:00 America/Chicago: (1) tiktok, 1080 copy, with `tiktokData.title` set (required) and `isAigc` true; (2) youtube,
-  the 4K master; (3) instagram + facebook together as REELs, 1080 copy, with `videoThumbnailUrl` set to the cover and Instagram
+  18:00 America/Chicago: (1) tiktok, with `tiktokData.title` set (required) and `isAigc` true; (2) youtube;
+  (3) instagram + facebook together as REELs, with `videoThumbnailUrl` set to the cover and Instagram
   `isAiGenerated` true. Metricool has no AI label field for Facebook: the caption carries the disclosure line.
   After scheduling, set the row to `Scheduled`; the next day's run sets rows whose date has passed to `Posted`
   after confirming with `getScheduledPosts` that nothing is still pending or failed.
@@ -202,8 +236,7 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
 - Comment replies: draft them for Matt; do not post them.
 
 ## Posting
-- Platforms: TikTok, YouTube, Instagram, Facebook. YouTube gets the 2160x3840 master; the others the 1080x1920 copy.
-  If Metricool refuses the master for YouTube, send YouTube the 1080 copy and say so in the report.
+- Platforms: TikTok, YouTube, Instagram, Facebook, all from the same 1080x1920 file.
 - YouTube: public Short, not made for kids, title "The <Case>: <hook> (<year>)", description with hook,
   "New mysteries every weekday", AI disclosure line, hashtags.
 - Instagram: reel, 9:16, with a cover image. Facebook: reel on the Hystori Mistory Page.
@@ -240,8 +273,11 @@ date, what changed, which episodes it applies to, and what happened.
 Current settings (the starting point, 2026-12-22):
 - Voice: Michael - Deep Documentary Narrator (`ZuYe1w4DF55rHtH80pN1`).
 - Length: 2:05 to 2:20 including the 7-second ending. Hook: a one-sentence statement of the mystery.
-- Master 2160x3840 to YouTube; 1080x1920 copy to TikTok, Instagram and Facebook.
-- Visuals: animated photographs (8 or more photo scenes per episode; archive images of the real thing first, then
+- One 1080x1920 file for every platform (episodes 1 and 2 went to YouTube in 4K; from episode 3 on, 1080).
+- Editing: the craft rules at the top of this file, from episode 3 on: 18 to 24 shots, 4 to 8 seconds each, at most 4
+  lines of lettering over a photo, cross-dissolves, one picture per scene. Episodes 1 and 2 predate them (11 to 13
+  shots, holds up to 18 seconds), which makes episode 3 against episodes 1 and 2 the first comparison to read.
+- Visuals: animated photographs (14 or more photo scenes per episode; archive images of the real thing first, then
   Unsplash, then up to 3 AI illustrations), adopted 2026-12-22 from episode 1's re-post and episode 2 onward.
   Episode 1 was first posted on 2026-12-22 as graphics only and re-posted that night in this format; the first
   post was left up. Compare the two when their numbers are in.
