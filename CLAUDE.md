@@ -1,7 +1,7 @@
 # Hystori Mistory: production runbook
 
 Hystori Mistory is Matt's history-mysteries short-video channel. One unsolved historical case per episode,
-2 to 3 minutes, vertical 1080x1920, AI narration over a quiet music bed, typographic motion graphics.
+2 to 3 minutes, vertical 1080x1920, AI narration over a quiet music bed, full-frame images behind typographic motion graphics.
 Handle on every platform: **hystorimistory**. Schedule: one episode every weekday, early evening US Central.
 
 ## Layout
@@ -11,6 +11,9 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
   Queued -> Ready -> Scheduled -> Posted. Mirror of the Sheet at https://claude.ai/artifact/5tQchSMDmUCxFgSVDCubRp.
 - `audio/bed_cello.mp3`: the approved music bed (Matt: "perfect"). Use it for every episode unless he says otherwise.
 - `audio/epNN_voice.mp3`: narration takes. Commit each one, since regenerating costs credits.
+- `images/epNN/`: the images an episode uses (real public-domain images and AI illustrations). Commit them.
+- `episodes/epNN_sources.md`: sources for every fact, and for every image its origin and licence.
+- `episodes/samples/ep02_roanoke_images.py`: worked example of image scenes (the sample Matt approved).
 - `fonts/`: all typefaces the engine uses (open licences, files alongside).
 - `brand/`: logo, video watermark, banners and the banner generator.
 - `legacy/ep01/`: the hand-built renderer for episode 1 (absolute paths; kept for reference only).
@@ -28,8 +31,43 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    Element kinds: label, big, italic, rule, gap, item, count, dots, motif. Motifs: ship, pines, palisade, tree,
    houses, cross, paths. Add a new motif function to `MOTIFS` in `engine.py` when a case needs its own picture.
    `header` is optional; without it the header reads "UNSOLVED".
-4. **Preview** before spending credits: `python3 engine.py stills episodes/epNN_slug.py work/stills` and look at
-   the contact sheets for overlaps, clipped text and empty scenes.
+3a. **Images** (Matt, 2026-12-22, after the Roanoke sample: "this is a better direction for sure. The more real
+   images we use the better."). Put 5 to 7 of the scenes on a full-frame image; leave the rest in the graphic style
+   (counts, dots, lists, maps) so the episode alternates. Never two episodes with no images unless the credit guard
+   below forces it. Scene keys: `img` (path from the repo root), `img_move=(zoom0, zoom1, dx, dy)` for the slow
+   pan and zoom, `img_dim` (0.30 to 0.45 normally; higher when the picture itself is the point), `img_bottom`.
+   Text sits in the upper part of the frame, so the subject of an image belongs in the lower two thirds.
+   One image may back two scenes with different moves.
+   While only illustrations are available (3 per episode), that means 3 images over 4 to 6 scenes.
+   Already made for episode 3 (Flannan Isles): `images/ep03/lighthouse.jpg`, an AI illustration at 2K; it counts
+   as one of that episode's three.
+   - **Real images first.** Use an image only when its own file page states it is public domain or CC0, and it
+     comes from the holding institution or Wikimedia Commons (hosts: `upload.wikimedia.org`,
+     `commons.wikimedia.org`, `www.loc.gov`, `tile.loc.gov`). No "all rights reserved", no CC BY or BY-SA (credit
+     on video is not set up), no press, agency or stock photos, no film or TV stills, no photos of living people,
+     nothing taken from another creator's video. If the licence is unclear, do not use it. At least 1400 px on the
+     long side. Crop, never stretch. Save as `images/epNN/<name>.jpg` and record in `episodes/epNN_sources.md`:
+     title, creator, date, institution, file page URL, licence as stated.
+     As of 2026-12-22 these hosts are blocked from the workspace (Matt has been asked to allow them). If a
+     download is refused, do not route around it: use illustrations and say so in the report.
+   - **AI illustrations fill the gaps:** at most 3 new ones per episode. ElevenLabs `creative_generate_image`,
+     model `gpt-image-2.5-sunburst`, `model_parameters` `{"aspect_ratio": "9:16", "resolution": "2K"}`, one
+     generation each (2K costs about 138 credits while the launch discount lasts, 275 after). Style: a period
+     engraving or etching that suits the case's era, in one ink colour that suits the episode theme, subject in the
+     lower two thirds, upper third plain and dark, "no text, no lettering, no border, no signature". They must read
+     as illustrations: never photo-realistic, never imitating a real photograph, document, map or named artwork,
+     no recognisable faces of real people. Never label or caption one as an archival record. Look at each result;
+     if it is wrong (garbled lettering, wrong era, anatomy errors), drop that scene back to the graphic style
+     instead of generating again.
+   - **Credit guard: narration comes first.** Before generating images call `account_get_usage`. Remaining =
+     `character_limit` - `character_count`. Reserve 900 credits for each weekday episode from today to the reset
+     date (today's included). Generate only the images the rest pays for, possibly none. Never buy credits or
+     change the plan; say in the report when the guard cut images.
+   - Captions and descriptions: when an episode uses AI illustrations the disclosure line reads "Narration, music
+     and illustrations are AI-generated." Platform AI labels stay on as before.
+4. **Preview** before spending narration credits: `python3 engine.py stills episodes/epNN_slug.py work/stills` and look at
+   the contact sheets for overlaps, clipped text and empty scenes, and on image scenes that the header and every
+   line of text stay readable over the picture (raise `img_dim` or move the text if not).
 5. **Narrate** with ElevenLabs: voice "Michael - Deep Documentary Narrator", voice_id `ZuYe1w4DF55rHtH80pN1`,
    model `eleven_v4`, one take (generations_count 1). The text is every `say` sentence joined in order. About 870
    credits per episode. Never repeat a generation call to retry. Save as `audio/epNN_voice.mp3`.
@@ -90,7 +128,9 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   thumbnails, no reposting other people's footage, music or images, and no evading a limit or a block. If a
   platform shows a warning, restriction, strike or verification challenge, stop all activity on that platform and
   tell Matt.
-- Disclose AI narration and music wherever a platform offers a label, and in descriptions.
+- Images: only what the Images step allows. Using someone else's photo or artwork without a clear public-domain
+  or CC0 statement is a rule break, the same as reposting footage.
+- Disclose AI narration, music and illustrations wherever a platform offers a label, and in descriptions.
 - Do not delete posts, change bios, banners or links, reply to comments, boost posts or spend money unless asked.
 - Workspace network access is limited to an allowlist. If a download is refused, say so; do not route around it.
 
@@ -104,5 +144,7 @@ Current settings (the starting point, 2026-12-22):
 - Voice: Michael - Deep Documentary Narrator (`ZuYe1w4DF55rHtH80pN1`).
 - Length: 2:00 to 2:10. Hook: a one-sentence statement of the mystery.
 - Master 1080x1920, posted at full size through Metricool where it accepts it.
+- Visuals: image scenes (5 to 7 per episode), real public-domain images first, up to 3 AI illustrations at 2K.
+  Adopted 2026-12-22 from episode 3 on; episodes 1 and 2 are graphics only.
 - Topics: in `queue.csv` order.
 - Active experiments: none yet.
