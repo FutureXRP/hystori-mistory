@@ -117,3 +117,9 @@ Same narration (0 credits). 24 shots instead of 11 (19 on pictures, 5 graphic), 
 One archive image (the Met's Raleigh engraving). Unsplash: 10 searches. No Jamestown photo existed on Unsplash, so that
 beat uses a lone hut in a meadow. Short shots: 4 (2.8 s) and 7 (3.1 s) are under the 4 s aim because the sentences are short.
 Episode 2 is therefore the first episode cut this way; compare it with episode 1 (13 shots) when numbers are in.
+
+## 2026-12-23: format left open by Matt
+"I'm not opposed to going back to the first format of all animation and no real images. Just whatever works best ...
+Just make it successful." Photo stays the default. Format test added to the playbook: one graphics-only episode a week
+from the week of 2026-12-28 (Wednesdays), decided after four. Existing comparison to read first: episode 1 graphics-only
+(posted 2026-12-22 afternoon) against its photo re-post the same night.

@@ -288,4 +288,13 @@ Current settings (the starting point, 2026-12-22):
   time; YouTube Shorts "viewed vs swiped away" and average percentage viewed (Matt can read these in YouTube
   Studio if Metricool does not return them); Instagram and Facebook average watch time and sends per reach.
 - Length stays 2 to 3 minutes (Matt). A shorter cut is an experiment only the weekly review may propose to him.
-- Active experiments: none yet.
+- Format is open (Matt, 2026-12-23: "I'm not opposed to going back to the first format of all animation and no real
+  images. Just whatever works best. If you want to try some with hi res images and some with just animation, go for
+  it."). The photo format stays the default; the weekly review may schedule graphics-only episodes as a test and may
+  change the default on the numbers, without asking him. The craft rules apply to both formats.
+- Active experiments:
+  1. Format test, planned from the week of 2026-12-28: one graphics-only episode a week (the Wednesday episode), the
+     rest photo. Not before then, so that episodes 2 to 4 give a clean read of the craft rules on their own. A
+     graphics-only episode still has 18 to 24 shots and follows every other rule; it skips step 3a. Compare TikTok
+     completion rate and average watch time, and YouTube viewed-vs-swiped, against the photo episodes either side.
+     Decide after four test episodes. Record each one in `growth/log.md`.
