@@ -69,7 +69,8 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
      date (today's included). Generate only the images the rest pays for, possibly none. Never buy credits or
      change the plan; say in the report when the guard cut images.
    - Captions and descriptions: when an episode uses AI illustrations the disclosure line reads "Narration, music
-     and illustrations are AI-generated." Platform AI labels stay on as before.
+     and illustrations are AI-generated." Platform AI labels stay on as before, and YouTube
+     `isAiGeneratedContent` is set true for these episodes (over-disclosing is the safe side).
 4. **Preview** before spending narration credits: `python3 engine.py stills episodes/epNN_slug.py work/stills` and look at
    the contact sheets for overlaps, clipped text and empty scenes, and on image scenes that the header and every
    line of text stay readable over the picture (raise `img_dim` or move the text if not).
@@ -103,6 +104,9 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   `epNN/hystori-mistory-epNN-slug.mp4` plus `epNN/hystori-mistory-epNN-cover.jpg`, pushed to `main`. The public URL
   is `https://raw.githubusercontent.com/FutureXRP/hystori-mistory-media/main/epNN/<file>`; check it returns 200
   before scheduling. Only finished episodes and covers go there, nothing else.
+  When a file is replaced, give Metricool the commit-pinned URL (`.../hystori-mistory-media/<commit sha>/epNN/<file>`):
+  the `main` URL is cached for a few minutes and can serve the old file. Image episodes run about 60 MB; GitHub
+  refuses files over 100 MB, so re-encode at a higher crf if a master passes 90 MB.
 - **Scheduling pattern** (worked for episode 2): three `createScheduledPost` calls for the row's post date at
   18:00 America/Chicago: (1) tiktok, with `tiktokData.title` set (required) and `isAigc` true; (2) youtube;
   (3) instagram + facebook together as REELs with `videoThumbnailUrl` set to the cover and Instagram
@@ -150,6 +154,7 @@ Current settings (the starting point, 2026-12-22):
 - Length: 2:00 to 2:10. Hook: a one-sentence statement of the mystery.
 - Master 1080x1920, posted at full size through Metricool where it accepts it.
 - Visuals: image scenes (5 to 7 per episode), real public-domain images first, up to 3 AI illustrations at 2K.
-  Adopted 2026-12-22 from episode 3 on; episodes 1 and 2 are graphics only.
+  Adopted 2026-12-22. Episode 1 is graphics only. Episode 2 was posted as the image version
+  (`episodes/samples/ep02_roanoke_images.py`); Matt approved the swap.
 - Topics: in `queue.csv` order.
 - Active experiments: none yet.

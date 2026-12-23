@@ -12,3 +12,4 @@ One dated section per weekly review: numbers per platform, findings, changes mad
 - To watch: completion rate and average watch time for episode 3 onward against episodes 1 and 2.
 - images/ep03/lighthouse.jpg prompt: late-Victorian steel engraving, cold blue-grey ink, lighthouse on a treeless
   rock island seen from the sea, storm swell, subject in lower two thirds, upper third plain dark sky, no text.
+- 2026-12-22 18:23: episode 2's three scheduled Metricool posts (TikTok, YouTube, Instagram+Facebook, 2026-12-23 18:00) were updated to the image version and a new cover, at Matt's request. Disclosure line now names illustrations; YouTube AI flag on.
