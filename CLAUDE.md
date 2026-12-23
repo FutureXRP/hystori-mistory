@@ -7,7 +7,7 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
 ## Layout
 - `engine.py`: the episode engine. An episode is data; the engine aligns it to the voice track and renders it.
 - `episodes/epNN_slug.py`: one file per episode. `ep02_roanoke.py` is the template to copy.
-- `queue.csv`: the 30-topic queue (no, post date, mystery, year, status, look, hook). Update `status` as episodes move
+- `queue.csv`: the 100-topic queue (through 2027-05-10) (no, post date, mystery, year, status, look, hook). Update `status` as episodes move
   Queued -> Ready -> Scheduled -> Posted. Mirror of the Sheet at https://claude.ai/artifact/5tQchSMDmUCxFgSVDCubRp.
 - `audio/bed_cello.mp3`: the approved music bed (Matt: "perfect"). Use it for every episode unless he says otherwise.
 - `audio/epNN_voice.mp3`: narration takes. Commit each one, since regenerating costs credits.
