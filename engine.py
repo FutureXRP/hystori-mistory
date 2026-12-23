@@ -289,8 +289,8 @@ def make_scrim(bottom, dim, bright=0.96):
     m = np.clip(b * 255, 0, 255).astype(np.uint8)
     return cv2.merge([m, m, m])
 
-FOLLOW_TAIL = 4.8   # seconds the closing scene stays after the last word when the follow prompt is on (2.4 without it)
-FOLLOW_AT = 1.3     # the prompt appears this long after the last word, once the closing question has been read
+FOLLOW_AT = 3.8     # the prompt appears this long after the last word, once the closing question has had the screen to itself
+FOLLOW_TAIL = FOLLOW_AT + 3.5   # seconds the closing scene stays after the last word when the follow prompt is on (2.4 without it)
 FOLLOW_LINE = "A new mystery every weekday"
 
 def pill(w, h, fill, edge, label, lab_color, fname, check=False):

@@ -82,9 +82,10 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    scene stays on screen to the end. In it, make "What do you think happened?" its own element that appears as
    the last word lands, in the `ink` colour and at least size 72, never `dim`:
    `dict(k="italic", t="What do you think happened?", s=<last sentence>, at=1.04, c="ink", size=72)`.
-   The engine then adds, 1.3 seconds after the last word and directly under that question, the line "A new mystery
+   The engine then adds, 3.8 seconds after the last word (Matt asked for a few seconds between the two; do not
+   shorten it) and directly under that question, the line "A new mystery
    every weekday" and a follow button that pops in and is pressed, over a soft dark band so it reads on an image.
-   The scene holds 4.8 seconds after the last word in all (about 2.4 seconds longer than without the prompt).
+   The scene holds 7.3 seconds after the last word in all (about 5 seconds longer than without the prompt).
    Keep the last scene's text ending above y=1400 so the prompt fits (the stills command warns when it does not).
    `follow=False` in `EP` turns the prompt off. Do not replace the closing scene with a card, and do not move the
    prompt ahead of the question.
