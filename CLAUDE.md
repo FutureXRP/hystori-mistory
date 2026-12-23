@@ -51,8 +51,7 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
 3a. **Photographs** (Matt, 2026-12-22: "The more real images we use the better", then, after the animated-photo
    test, "This is great actually ... update our plan/schedule/workflow"). Put 8 or more of the scenes on a full-frame
    photograph; keep the graphic style (counts, dots, lists, maps) for the two to four scenes where numbers or a list
-   carry the point, so the episode still alternates. One photograph may back two scenes with different moves; never
-   more than three. Text sits in the upper part of the frame, so the subject belongs in the lower two thirds.
+   carry the point, so the episode still alternates. One picture per scene (see the rules on repeats below). Text sits in the upper part of the frame, so the subject belongs in the lower two thirds.
    - **Scene keys.** `img` (path from the repo root). The camera: either `img_move=(zoom0, zoom1, dx, dy)` for a slow
      push and drift over the whole picture, or `win=((cx, cy, width), (cx, cy, width))`, the camera window in the
      photo's own pixels at the start and end of the scene, when the framing must be exact. Grade: `sat` (0 to 1,
@@ -86,8 +85,11 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
      different photo. Never copy a file from another episode's folder. Also avoid a look-alike of a recent picture:
      read the `what` column for the last two weeks of episodes and do not use a near-twin (another lone wave on a
      dark sea the day after one) even when it is a different photo. Add a row for every image, then run
-     `python3 tools/check_images.py N`; it must report 0 reused before you render. Within one episode a photo may
-     still back two scenes.
+     `python3 tools/check_images.py N`; it must report 0 reused before you render.
+   - **Inside an episode, every scene gets its own picture**, as an editor would cut it (Matt, 2026-12-22: "One that
+     looks like a real professional made it"). The one exception is a deliberate return: the closing scene may come
+     back to the opening picture, or a scene may come back to an object the story returns to (the fence in episode
+     2). At most one such return per episode, with a clearly different framing.
    - **Honesty about what a photograph is.** A stock photograph stands in as atmosphere. Never caption, label or
      describe one as a photograph of the event, the ship, the people or the original document; on-screen text states
      facts from the script, not what the picture is. Lettering laid over a photo (the letters on the tree in episode
