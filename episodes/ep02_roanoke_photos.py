@@ -29,8 +29,7 @@ S[5]["els"] = [dict(k="label", t="ON A POST OF THE FENCE", s=0, at=0.0),
                dict(k="big", t="CROATOAN", s=1, at=0.35, size=128, c="accent")]
 S[5].update(img="images/ep02/palisade.jpg", img_move=(1.16, 1.28, 0.5, -0.6), sat=0.5, gain=1.0, img_dim=0.42)
 # 7  the storm that turned him back
-drop(S[7], "ship"); S[7].update(img="images/ep02/storm.jpg", img_move=(1.00, 1.14, 0.0, 0.4), sea=dict(horizon=600, amp=3.6, par=36, depth=3500),
-                                 sat=0.5, cold=True, gain=1.7, img_dim=0.36)
+drop(S[7], "ship"); S[7].update(img="images/ep02/storm.jpg", img_move=(1.00, 1.12, 0.0, 0.5), sat=0.45, cold=True, gain=0.85, img_dim=0.40)
 # 9  the clues: tree rings
 drop(S[9], "pines"); S[9].update(img="images/ep02/rings.jpg", img_move=(1.00, 1.10, 0.0, 0.5), sat=0.6, gain=1.05, img_dim=0.44)
 # 10 the ending

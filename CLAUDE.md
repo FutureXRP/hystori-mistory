@@ -18,6 +18,8 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
 - `episodes/epNN_sources.md`: sources for every fact, and for every image its origin and licence.
 - `episodes/samples/ep02_roanoke_images.py`: the earlier illustrated version of episode 2 (superseded; kept for reference).
 - `beta/`: the two 30-second tests of 2026-12-22 (AI video, animated photos). Reference only; nothing in production uses it.
+- `images/registry.csv` and `tools/check_images.py`: the record of every image used and the check that none repeats
+  within 120 days.
 - `fonts/`: all typefaces the engine uses (open licences, files alongside).
 - `brand/`: logo, video watermark, banners and the banner generator.
 - `legacy/ep01/`: the hand-built renderer for episode 1 (absolute paths; kept for reference only).
@@ -77,6 +79,15 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
      3. *AI illustrations* fill what is left: at most 3 new ones per episode, rules below.
      If the Unsplash connector is not available in the session, do not fetch Unsplash any other way: use archive
      images and AI illustrations, and say so in the report.
+   - **No picture twice within 120 days** (Matt, 2026-12-22, after episodes 1 and 2 both used the same wave photo:
+     "we cannot reuse images from previous posts unless they are months apart"). `images/registry.csv` lists every
+     image ever used (source, id, episode, post date, file, what it shows). Before `download_asset`, run
+     `python3 tools/check_images.py find <id>`; if the id was used by another episode in the last 120 days, pick a
+     different photo. Never copy a file from another episode's folder. Also avoid a look-alike of a recent picture:
+     read the `what` column for the last two weeks of episodes and do not use a near-twin (another lone wave on a
+     dark sea the day after one) even when it is a different photo. Add a row for every image, then run
+     `python3 tools/check_images.py N`; it must report 0 reused before you render. Within one episode a photo may
+     still back two scenes.
    - **Honesty about what a photograph is.** A stock photograph stands in as atmosphere. Never caption, label or
      describe one as a photograph of the event, the ship, the people or the original document; on-screen text states
      facts from the script, not what the picture is. Lettering laid over a photo (the letters on the tree in episode

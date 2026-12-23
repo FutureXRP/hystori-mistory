@@ -82,3 +82,6 @@ found our sweet spot." Make every 2 to 3 minute episode this way from now on.
   has the Unsplash connector. The old task is switched off, not deleted.
 - Matt asked whether to render at 1080 only. Recommended yes for the daily episodes (only YouTube shows more than
   1080, render drops from about 20 minutes to about 5); waiting for his answer. Until then the engine renders both.
+- Rule added 2026-12-22 (Matt): no picture twice within 120 days. Episodes 1 and 2 had both used the same wave
+  photo (I copied the file across). Episode 2's storm scene now uses a different photo and the episode was rendered
+  again before its 18:00 slot. `images/registry.csv` and `tools/check_images.py` enforce the rule from here on.
