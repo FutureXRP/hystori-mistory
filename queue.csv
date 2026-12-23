@@ -75,27 +75,27 @@ no,post_date,mystery,year,status,look,hook
 74,2027-04-02,The tomb of Genghis Khan,1227,Queued,frost,"The burial place of a conqueror, kept secret ever since."
 75,2027-04-05,Linear A,found 1900,Queued,sepia,"The writing of Minoan Crete, still unread."
 76,2027-04-06,The Merchant Royal,1641,Queued,atlantic,A ship carrying a fortune in gold and silver sinks off Cornwall and is never found.
-77,2027-04-07,Ludwig Leichhardt,1848,Queued,timber,An explorer sets out to cross Australia and disappears.
-78,2027-04-08,The lost Faberge eggs,1917,Queued,ember,Imperial Easter eggs that went missing after the revolution.
-79,2027-04-09,The sweating sickness,1485,Queued,frost,"A fast-killing disease strikes England five times, then disappears."
-80,2027-04-12,Jerome of Sandy Cove,1863,Queued,sepia,A man with no legs is found on a beach and never says who he is.
-81,2027-04-13,The Treasure of Lima,1820,Queued,atlantic,A city's treasure is loaded on a ship for safety and stolen.
-82,2027-04-14,The Honjo Masamune,1945,Queued,timber,Japan's most famous sword is handed over and vanishes.
-83,2027-04-15,Kolchak's gold,1919,Queued,ember,Imperial gold crosses Siberia by train and part of it is never accounted for.
-84,2027-04-16,The Irish Crown Jewels,1907,Queued,frost,State jewels vanish from a safe in Dublin Castle.
-85,2027-04-19,Star Tiger,1948,Queued,sepia,An airliner vanishes near Bermuda after a routine radio call.
-86,2027-04-20,The Plain of Jars,Iron Age,Queued,atlantic,Thousands of giant stone jars scattered across the hills of Laos.
-87,2027-04-21,The Indus script,about 2600 BC,Queued,timber,A civilization's writing that no one has deciphered.
-88,2027-04-22,The Vela incident,1979,Queued,ember,A satellite records a double flash over the ocean that no one claims.
-89,2027-04-23,Spring-heeled Jack,1837,Queued,frost,A leaping figure terrorizes Victorian London.
-90,2027-04-26,The Flor de la Mar,1511,Queued,sepia,A treasure-laden Portuguese ship sinks off Sumatra.
-91,2027-04-27,Solomon Northup,after 1857,Queued,atlantic,The author of Twelve Years a Slave drops out of the record.
-92,2027-04-28,The vanished Norfolks,1915,Queued,timber,A battalion advances into smoke at Gallipoli and is not seen again.
-93,2027-04-29,The sleeping sickness,1917,Queued,ember,"A sleeping sickness sweeps the world, then vanishes."
-94,2027-04-30,The Just Judges,1934,Queued,frost,A panel of the Ghent Altarpiece is stolen and never returned.
-95,2027-05-03,Charles Kingsford Smith,1935,Queued,sepia,A record-setting aviator disappears off the coast of Burma.
-96,2027-05-04,The Hanging Gardens of Babylon,about 600 BC,Queued,atlantic,A wonder of the world that no one has ever located.
-97,2027-05-05,The Tanganyika laughter epidemic,1962,Queued,timber,Laughter spreads through a school and shuts it down.
-98,2027-05-06,The Max Headroom broadcast,1987,Queued,ember,Someone hijacks two Chicago TV stations and is never identified.
-99,2027-05-07,The Peking Man fossils,1941,Queued,frost,Priceless fossils are packed for safety and disappear.
-100,2027-05-10,The USS Scorpion,1968,Queued,sepia,"A nuclear submarine is lost with 99 aboard, and the cause is still argued."
+77,2027-04-07,Ludwig Leichhardt,1848,Queued,ember,An explorer sets out to cross Australia and disappears.
+78,2027-04-08,The lost Faberge eggs,1917,Queued,frost,Imperial Easter eggs that went missing after the revolution.
+79,2027-04-09,The sweating sickness,1485,Queued,sepia,"A fast-killing disease strikes England five times, then disappears."
+80,2027-04-12,Jerome of Sandy Cove,1863,Queued,atlantic,A man with no legs is found on a beach and never says who he is.
+81,2027-04-13,The Treasure of Lima,1820,Queued,timber,A city's treasure is loaded on a ship for safety and stolen.
+82,2027-04-14,The Honjo Masamune,1945,Queued,ember,Japan's most famous sword is handed over and vanishes.
+83,2027-04-15,Kolchak's gold,1919,Queued,frost,Imperial gold crosses Siberia by train and part of it is never accounted for.
+84,2027-04-16,The Irish Crown Jewels,1907,Queued,sepia,State jewels vanish from a safe in Dublin Castle.
+85,2027-04-19,Star Tiger,1948,Queued,atlantic,An airliner vanishes near Bermuda after a routine radio call.
+86,2027-04-20,The Plain of Jars,Iron Age,Queued,timber,Thousands of giant stone jars scattered across the hills of Laos.
+87,2027-04-21,The Indus script,about 2600 BC,Queued,ember,A civilization's writing that no one has deciphered.
+88,2027-04-22,The Vela incident,1979,Queued,frost,A satellite records a double flash over the ocean that no one claims.
+89,2027-04-23,Spring-heeled Jack,1837,Queued,sepia,A leaping figure terrorizes Victorian London.
+90,2027-04-26,The Flor de la Mar,1511,Queued,atlantic,A treasure-laden Portuguese ship sinks off Sumatra.
+91,2027-04-27,Solomon Northup,after 1857,Queued,timber,The author of Twelve Years a Slave drops out of the record.
+92,2027-04-28,The vanished Norfolks,1915,Queued,ember,A battalion advances into smoke at Gallipoli and is not seen again.
+93,2027-04-29,The sleeping sickness,1917,Queued,frost,"A sleeping sickness sweeps the world, then vanishes."
+94,2027-04-30,The Just Judges,1934,Queued,sepia,A panel of the Ghent Altarpiece is stolen and never returned.
+95,2027-05-03,Charles Kingsford Smith,1935,Queued,atlantic,A record-setting aviator disappears off the coast of Burma.
+96,2027-05-04,The Hanging Gardens of Babylon,about 600 BC,Queued,timber,A wonder of the world that no one has ever located.
+97,2027-05-05,The Tanganyika laughter epidemic,1962,Queued,ember,Laughter spreads through a school and shuts it down.
+98,2027-05-06,The Max Headroom broadcast,1987,Queued,frost,Someone hijacks two Chicago TV stations and is never identified.
+99,2027-05-07,The Peking Man fossils,1941,Queued,sepia,Priceless fossils are packed for safety and disappear.
+100,2027-05-10,The USS Scorpion,1968,Queued,atlantic,"A nuclear submarine is lost with 99 aboard, and the cause is still argued."
