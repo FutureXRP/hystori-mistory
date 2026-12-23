@@ -25,3 +25,8 @@ S[4].update(img="images/ep02/tree.png", img_move=(1.0, 1.04, 0.0, 0.0), img_dim=
 drop(S[7], "ship"); S[7].update(img="images/ep02/path.png", img_move=(1.00, 1.12, 0.0, -0.5), img_dim=0.36)
 # 10 the ending
 S[10].update(img="images/ep02/fort.png", img_move=(1.12, 1.00, 0.3, -0.3), img_dim=0.30)
+# ending (runbook 3b): the question in bright text as the last word lands, and room under it for the follow prompt
+_last = S[10]["els"]
+_last[-1] = dict(k="italic", t="What do you think happened?", s=2, at=1.04, c="ink", size=72)
+for _e in _last:
+    if _e["k"] == "gap": _e["h"] = max(10, _e["h"] - 22)

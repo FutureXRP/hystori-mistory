@@ -179,5 +179,5 @@ Current settings (the starting point, 2026-12-22):
   Adopted 2026-12-22. Episode 1 is graphics only. Episode 2 was posted as the image version
   (`episodes/samples/ep02_roanoke_images.py`); Matt approved the swap.
 - Topics: in `queue.csv` order.
-- Ending: follow prompt under the closing question from episode 3 (episodes 1 and 2 have none).
+- Ending: follow prompt under the closing question from episode 2 on (episode 1 has none).
 - Active experiments: none yet.

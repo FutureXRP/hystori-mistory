@@ -19,3 +19,4 @@ One dated section per weekly review: numbers per platform, findings, changes mad
 - Note for analysis: this starts on the same episode as image scenes, so the two effects cannot be separated by
   comparing episode 2 with episode 3. Follow rate per view (episode 3 onward against 1 and 2) is the number to watch;
   to isolate the card later, turn it off (`follow=False`) for a defined run of episodes.
+- 2026-12-22 20:02: episode 2's scheduled posts updated again to the final render with the approved ending (question, 3.8 s pause, follow prompt). 2:10, 67.9 MB.
