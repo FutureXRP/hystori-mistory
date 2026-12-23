@@ -289,6 +289,41 @@ def make_scrim(bottom, dim, bright=0.96):
     m = np.clip(b * 255, 0, 255).astype(np.uint8)
     return cv2.merge([m, m, m])
 
+# ------------------------------------------------------------------ photo scenes at full size (2160x3840)
+OW, OH = 2 * W, 2 * H
+_G = {}; _PHOTOS = {}
+
+def _grids():
+    """Pixel grids for the full-size frame and an eighth-size grid for the water ripple, built once."""
+    if not _G:
+        _G["xn"] = np.tile((np.arange(OW, dtype=np.float32) + 0.5 - OW / 2)[None, :], (OH, 1))
+        _G["yn"] = np.tile((np.arange(OH, dtype=np.float32) + 0.5 - OH / 2)[:, None], (1, OW))
+        sw, sh = OW // 8, OH // 8
+        _G["xs"] = np.tile(((np.arange(sw, dtype=np.float32) + 0.5) * 8 - OW / 2)[None, :], (sh, 1))
+        _G["ys"] = np.tile(((np.arange(sh, dtype=np.float32) + 0.5) * 8 - OH / 2)[:, None], (1, sw))
+        r = np.random.default_rng(11)
+        _G["n1"] = cv2.GaussianBlur(r.normal(0, 1, (sh, sw)).astype(np.float32), (0, 0), 9) * 9
+        _G["n2"] = cv2.GaussianBlur(r.normal(0, 1, (sh, sw)).astype(np.float32), (0, 0), 5) * 6
+        _G["mx"] = np.empty((OH, OW), np.float32); _G["my"] = np.empty((OH, OW), np.float32)
+    return _G
+
+def _sstep(x, a, b):
+    k = np.clip((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k)
+
+def load_photo(path, sat=1.0, gain=None, cold=False):
+    """The image at its own size, graded once: `sat` 0..1 pulls it toward black and white, `gain` darkens, `cold` adds a blue cast."""
+    key = (path, sat, gain, cold)
+    if key not in _PHOTOS:
+        im = cv2.imread(path, cv2.IMREAD_COLOR)
+        if im is None: raise FileNotFoundError(path)
+        im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+        if sat < 1.0:
+            g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY); im = cv2.addWeighted(im, sat, cv2.merge([g, g, g]), 1 - sat, 0)
+        if cold: im = cv2.transform(im, np.float32([[0.95, 0, 0], [0, 0.99, 0], [0, 0, 1.05]]))
+        if gain: im = cv2.convertScaleAbs(im, alpha=gain)
+        _PHOTOS[key] = np.ascontiguousarray(im)
+    return _PHOTOS[key]
+
 FOLLOW_AT = 3.8     # the prompt appears this long after the last word, once the closing question has had the screen to itself
 FOLLOW_TAIL = FOLLOW_AT + 3.5   # seconds the closing scene stays after the last word when the follow prompt is on (2.4 without it)
 FOLLOW_LINE = "A new mystery every weekday"
@@ -333,8 +368,9 @@ class Episode:
             sp = s["spec"]
             if sp.get("img"):
                 path = sp["img"] if os.path.isabs(sp["img"]) else os.path.join(self.root, sp["img"])
-                s["img"] = prep_image(path)
+                s["img"] = path
                 s["scrim"] = make_scrim(sp.get("img_bottom", y), sp.get("img_dim", 0.40))
+                s["scrim4"] = cv2.resize(s["scrim"], (OW, OH), interpolation=cv2.INTER_LINEAR)
 
     @staticmethod
     def when(s, si, at):
@@ -418,14 +454,55 @@ class Episode:
 
     def base(self, s, t):
         if "img" not in s: return self.bg.copy()
-        z0, z1, dx, dy = s["spec"].get("img_move", (1.00, 1.10, 0.0, -0.3))
-        p = clamp((t - s["a"]) / (s["b"] - s["a"])); z = z0 + (z1 - z0) * p
-        sc = IMG_OVER / (z * 1.02) ; sc = min(sc, IMG_OVER)          # source pixels per output pixel
-        bh, bw = s["img"].shape[:2]; free_x, free_y = bw - W * sc, bh - H * sc
-        ox = free_x / 2 + dx * (p - 0.5) * free_x; oy = free_y / 2 + dy * (p - 0.5) * free_y
-        M = np.float32([[sc, 0, ox], [0, sc, oy]])
-        fr = cv2.warpAffine(s["img"], M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
-        return cv2.multiply(fr, s["scrim"], scale=1 / 255.0)
+        return cv2.resize(self.back4(s, t), (W, H), interpolation=cv2.INTER_AREA)
+
+    def back4(self, s, t):
+        """An image scene's picture at 2160x3840 for time t: the camera window moves across the full-size file, the sea
+        ripples where the scene has `sea`, and the scrim dims it behind the text."""
+        sp = s["spec"]; g = _grids(); im = load_photo(s["img"], sp.get("sat", 1.0), sp.get("gain"), sp.get("cold", False))
+        ih, iw = im.shape[:2]; u = clamp((t - s["a"]) / (s["b"] - s["a"]))
+        if "win" in sp:
+            (x0, y0, w0), (x1, y1, w1) = sp["win"]; cx = x0 + (x1 - x0) * u; cy = y0 + (y1 - y0) * u; w = w0 + (w1 - w0) * u
+        else:
+            z0, z1, dx, dy = sp.get("img_move", (1.00, 1.10, 0.0, -0.3)); wmax = min(iw, ih * W / H) * 0.985
+            w = wmax / max(1.0, z0 + (z1 - z0) * u); fx, fy = iw - w, ih - w * H / W
+            cx = iw / 2 + dx * (u - 0.5) * fx; cy = ih / 2 + dy * (u - 0.5) * fy
+        k = w / OW; mx, my = g["mx"], g["my"]
+        np.multiply(g["xn"], k, out=mx); mx += cx; np.multiply(g["yn"], k, out=my); my += cy
+        sea = sp.get("sea")
+        if sea:
+            sx = g["xs"] * k + cx; sy = g["ys"] * k + cy; tt = t - s["a"]; hz = sea["horizon"]
+            near = np.clip((sy - hz) / sea.get("depth", 1500.0), 0, 1); m = _sstep(sy, hz + 4, hz + 70) * (0.30 + 0.70 * near) * sea.get("amp", 3.4)
+            if "hull" in sea:   # (left, right, bottom) of a boat sitting on the water: leave it still
+                hx0, hx1, hy = sea["hull"]; m = m * (1 - _sstep(sx, hx0 - 50, hx0) * (1 - _sstep(sx, hx1, hx1 + 50)) * (1 - _sstep(sy, hy - 30, hy + 30)))
+            p1 = 6.2832 * (sy / 74.0 - 0.34 * tt) + g["n1"]; p2 = 6.2832 * (sy / 43.0 + sx / 270.0 + 0.47 * tt) + g["n2"]
+            dy_ = m * (np.sin(p1) + 0.6 * np.sin(p2)); dx_ = 0.6 * m * (np.cos(p1 * 0.8 + 1.0) + 0.5 * np.cos(p2)) + sea.get("par", 44) * (u - 0.5) * near
+            mx += cv2.resize(dx_.astype(np.float32), (OW, OH), interpolation=cv2.INTER_LINEAR)
+            my += cv2.resize(dy_.astype(np.float32), (OW, OH), interpolation=cv2.INTER_LINEAR)
+        fr = cv2.remap(im, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
+        return cv2.multiply(fr, s["scrim4"], scale=1 / 255.0)
+
+    def frame4(self, t):
+        """The frame at 2160x3840. Pictures are drawn at full size; the lettering is the 1080 layer enlarged and laid over them."""
+        t = min(t, self.dur - 1e-3); s = next((x for x in self.scenes if x["a"] <= t < x["b"]), None)
+        if s is None or "img" not in s: return cv2.resize(self.frame(t), (OW, OH), interpolation=cv2.INTER_CUBIC)
+        if not hasattr(self, "bg4"): self.bg4 = cv2.resize(self.bg, (OW, OH), interpolation=cv2.INTER_CUBIC)
+        b4 = self.back4(s, t); ref = cv2.resize(b4, (W, H), interpolation=cv2.INTER_AREA); fr = ref.copy(); self.draw(fr, s, t)
+        k = min(clamp((t - s["a"]) / 0.22) if s["a"] > 0 else 1.0, clamp((s["b"] - t) / 0.22) if s["b"] < self.dur else 1.0)
+        if k < 1:
+            fr = cv2.addWeighted(fr, k, self.bg, 1 - k, 0); ref = cv2.addWeighted(ref, k, self.bg, 1 - k, 0); b4 = cv2.addWeighted(b4, k, self.bg4, 1 - k, 0)
+        z = 1.0 + 0.035 * (t - s["a"]) / (s["b"] - s["a"])
+        A = lambda w, h: np.float32([[z, 0, (1 - z) * w / 2], [0, z, (1 - z) * h / 2]])
+        fr = cv2.warpAffine(fr, A(W, H), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        ref = cv2.warpAffine(ref, A(W, H), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        b4 = cv2.warpAffine(b4, A(OW, OH), (OW, OH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        if self.follow and s is self.scenes[-1]: self.follow_prompt(fr, s, t)
+        self.chrome(fr, t)
+        if t > self.dur - 0.7: fr = cv2.addWeighted(fr, clamp((self.dur - t) / 0.7), np.zeros_like(fr), 0, 0)
+        d = cv2.absdiff(fr, ref).max(axis=2); m = cv2.dilate((d > 4).astype(np.uint8) * 255, np.ones((9, 9), np.uint8)); m = cv2.GaussianBlur(m, (0, 0), 3)
+        m4 = cv2.resize(m, (OW, OH), interpolation=cv2.INTER_LINEAR); m4 = cv2.merge([m4, m4, m4])
+        up = cv2.resize(fr, (OW, OH), interpolation=cv2.INTER_CUBIC)
+        return cv2.add(cv2.multiply(up, m4, scale=1 / 255.0), cv2.multiply(b4, cv2.bitwise_not(m4), scale=1 / 255.0))
 
     def follow_prompt(self, fr, s, t):
         """Follow line and button under the closing question, on the closing scene itself (no separate card)."""
@@ -532,9 +609,13 @@ if __name__ == "__main__":
         for (a, b), sx in zip(times, sentences(ep)): print(f"{a:7.2f}-{b:7.2f} {len(sx) / (b - a):5.1f}c/s  {sx[:64]}")
         json.dump(dict(dur=dur, times=times), open(out.replace(".mp4", ".timing.json"), "w"))
         E = Episode(ep, times, dur); silent = out.replace(".mp4", ".silent.part.mp4")
-        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                              "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
-        for i in range(int(dur * FPS)): p.stdin.write(E.frame(i / FPS).tobytes())
+        # 2160x3840 master. The bitrate cap keeps the file under 90 MB (GitHub refuses files over 100 MB).
+        cap = int(min(9000, 88 * 8000 / dur - 200)); n = int(dur * FPS)
+        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS), "-i", "-",
+                              "-c:v", "libx264", "-crf", "20", "-maxrate", f"{cap}k", "-bufsize", f"{2 * cap}k", "-preset", "veryfast", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+        for i in range(n):
+            p.stdin.write(E.frame4(i / FPS).tobytes())
+            if i % 300 == 0: print(f"frame {i}/{n}", flush=True)
         p.stdin.close()
         if p.wait() != 0: sys.exit("video encode failed")
         # music bed: loop with a crossfade when the episode outlasts it, then duck under the voice
@@ -547,4 +628,10 @@ if __name__ == "__main__":
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", voice, "-i", music, "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
                             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", "-shortest", tmp])
         if r.returncode != 0: sys.exit("mix failed")
-        os.replace(tmp, out); os.remove(silent); print("done", out, dur)
+        os.replace(tmp, out); os.remove(silent)
+        # 1080x1920 copy for the platforms that show nothing larger (TikTok, Instagram, Facebook)
+        hd = out.replace(".mp4", ".1080.mp4"); tmp = hd.replace(".mp4", ".part.mp4")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-crf", "21", "-maxrate", f"{int(cap * 0.7)}k", "-bufsize", f"{cap}k", "-preset", "medium",
+                            "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp])
+        if r.returncode != 0: sys.exit("1080 copy failed")
+        os.replace(tmp, hd); print("done", out, hd, dur)

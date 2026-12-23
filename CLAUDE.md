@@ -1,19 +1,23 @@
 # Hystori Mistory: production runbook
 
 Hystori Mistory is Matt's history-mysteries short-video channel. One unsolved historical case per episode,
-2 to 3 minutes, vertical 1080x1920, AI narration over a quiet music bed, full-frame images behind typographic motion graphics.
+2 to 3 minutes, vertical, AI narration over a quiet music bed, real photographs moved in software (slow camera, rippling water)
+behind typographic motion graphics. Master 2160x3840 for YouTube, with a 1080x1920 copy for the other platforms.
+Format adopted by Matt on 2026-12-22 after the animated-photo test ("I think we may have found our sweet spot").
 Handle on every platform: **hystorimistory**. Schedule: one episode every weekday, early evening US Central.
 
 ## Layout
 - `engine.py`: the episode engine. An episode is data; the engine aligns it to the voice track and renders it.
-- `episodes/epNN_slug.py`: one file per episode. `ep02_roanoke.py` is the template to copy.
+- `episodes/epNN_slug.py`: one file per episode. `ep01_mary_celeste.py` is the template to copy
+  (photo scenes, a sea scene, two graphic scenes, the ending). `ep02_roanoke_photos.py` is episode 2 as posted.
 - `queue.csv`: the 100-topic queue (through 2027-05-10) (no, post date, mystery, year, status, look, hook). Update `status` as episodes move
   Queued -> Ready -> Scheduled -> Posted. Mirror of the Sheet at https://claude.ai/artifact/5tQchSMDmUCxFgSVDCubRp.
 - `audio/bed_cello.mp3`: the approved music bed (Matt: "perfect"). Use it for every episode unless he says otherwise.
 - `audio/epNN_voice.mp3`: narration takes. Commit each one, since regenerating costs credits.
-- `images/epNN/`: the images an episode uses (real public-domain images and AI illustrations). Commit them.
+- `images/epNN/`: the images an episode uses (photographs, public-domain archive images, AI illustrations). Commit them.
 - `episodes/epNN_sources.md`: sources for every fact, and for every image its origin and licence.
-- `episodes/samples/ep02_roanoke_images.py`: worked example of image scenes (the sample Matt approved).
+- `episodes/samples/ep02_roanoke_images.py`: the earlier illustrated version of episode 2 (superseded; kept for reference).
+- `beta/`: the two 30-second tests of 2026-12-22 (AI video, animated photos). Reference only; nothing in production uses it.
 - `fonts/`: all typefaces the engine uses (open licences, files alongside).
 - `brand/`: logo, video watermark, banners and the banner generator.
 - `legacy/ep01/`: the hand-built renderer for episode 1 (absolute paths; kept for reference only).
@@ -42,37 +46,62 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    - Around the middle, one sentence re-opens the question ("But one detail does not fit.") before the theories.
    - None of this may cost accuracy or the mystery: no exaggeration, no invented stakes, no "you won't believe".
      If a strong opening needs a claim the sources do not support, write a plainer opening.
-3a. **Images** (Matt, 2026-12-22, after the Roanoke sample: "this is a better direction for sure. The more real
-   images we use the better."). Put 5 to 7 of the scenes on a full-frame image; leave the rest in the graphic style
-   (counts, dots, lists, maps) so the episode alternates. Never two episodes with no images unless the credit guard
-   below forces it. Scene keys: `img` (path from the repo root), `img_move=(zoom0, zoom1, dx, dy)` for the slow
-   pan and zoom, `img_dim` (0.30 to 0.45 normally; higher when the picture itself is the point), `img_bottom`.
-   Text sits in the upper part of the frame, so the subject of an image belongs in the lower two thirds.
-   One image may back two scenes with different moves.
-   While only illustrations are available (3 per episode), that means 3 images over 4 to 6 scenes.
-   Already made for episode 3 (Flannan Isles): `images/ep03/lighthouse.jpg`, an AI illustration at 2K; it counts
-   as one of that episode's three.
-   - **Real images first.** Use an image only when its own file page states it is public domain or CC0, and it
+3a. **Photographs** (Matt, 2026-12-22: "The more real images we use the better", then, after the animated-photo
+   test, "This is great actually ... update our plan/schedule/workflow"). Put 8 or more of the scenes on a full-frame
+   photograph; keep the graphic style (counts, dots, lists, maps) for the two to four scenes where numbers or a list
+   carry the point, so the episode still alternates. One photograph may back two scenes with different moves; never
+   more than three. Text sits in the upper part of the frame, so the subject belongs in the lower two thirds.
+   - **Scene keys.** `img` (path from the repo root). The camera: either `img_move=(zoom0, zoom1, dx, dy)` for a slow
+     push and drift over the whole picture, or `win=((cx, cy, width), (cx, cy, width))`, the camera window in the
+     photo's own pixels at the start and end of the scene, when the framing must be exact. Grade: `sat` (0 to 1,
+     toward black and white; 0.3 to 0.7 suits most), `gain` (darker below 1, brighter above), `cold=True` (blue cast,
+     for sea and winter). `img_dim` (0.28 to 0.45; higher when the text stack is tall or the picture is the point)
+     and `img_bottom`. Water: `sea=dict(horizon=<y of the horizon in the photo's pixels>, amp=3.4, par=40,
+     depth=1500, hull=(left, right, bottom))` makes the water below the horizon ripple and slide; `hull` (optional)
+     keeps a boat on the water still. Use `sea` only where the lower part of the photo really is open water.
+   - **Where photographs come from, in this order.**
+     1. *Archive images of the real thing* (the actual place, object, document or person, public domain or CC0).
+        These are the most accurate and always come first when one exists and is 1400 px or more on the long side.
+        Hosts and method are below under "Archive hosts".
+     2. *Unsplash photographs*, through the Unsplash connector: `search_photos` (orientation portrait, `plus` "none",
+        `per_page` 3: each result is long, so search narrowly and at most 10 times an episode), then `download_asset`
+        with the photo's id (this records the download, which Unsplash asks for), then fetch the URL it returns with
+        `&w=3000` added, from `images.unsplash.com` (allowed since 2026-12-22). To choose between candidates, fetch
+        `https://images.unsplash.com/photo-<id part of the url>?w=400&q=70&fm=jpg` and look at them on one sheet.
+        The Unsplash License (unsplash.com/license, read 2026-12-22) allows free commercial use without attribution;
+        it does not allow building a competing image service, and it gives no releases for people, brands or artworks
+        that appear in a photo. So: free photos only (never Unsplash+); no identifiable people; no readable brand
+        names, logos, signs or licence plates; no photos of artworks; nothing plainly modern in a pre-modern story
+        (cars, power lines, plastic, wind turbines) unless a crop removes it. Prefer the real place when the story
+        names one (the Azores, Gibraltar) over a look-alike.
+     3. *AI illustrations* fill what is left: at most 3 new ones per episode, rules below.
+     If the Unsplash connector is not available in the session, do not fetch Unsplash any other way: use archive
+     images and AI illustrations, and say so in the report.
+   - **Honesty about what a photograph is.** A stock photograph stands in as atmosphere. Never caption, label or
+     describe one as a photograph of the event, the ship, the people or the original document; on-screen text states
+     facts from the script, not what the picture is. Lettering laid over a photo (the letters on the tree in episode
+     2) must be in the episode's own typeface so it reads as a reconstruction. Every description and caption carries
+     the line "Photographs are illustrative and do not show the actual events." (shorten to "Photos are illustrative."
+     on TikTok). Where a scene uses a real archive image of the thing itself, the description may say so.
+   - **Record every image** in `episodes/epNN_sources.md`: file, source (Unsplash id and photographer, or title,
+     creator, date, institution and file page URL), licence as stated, which scenes use it, and anything cropped
+     out or graded away. Save as `images/epNN/<name>.jpg` and commit.
+   - **Archive hosts.** Use an image only when its own file page states it is public domain or CC0, and it
      comes from the holding institution or Wikimedia Commons (hosts: `upload.wikimedia.org`,
      `commons.wikimedia.org`, `www.loc.gov`, `tile.loc.gov`), or the Met's open-access collection
      (search `collectionapi.metmuseum.org/public/collection/v1.1/search?q=...&hasImages=true&limit=10`, then
-     `/v1/objects/<id>`; search and records tested 2026-12-22). The image files redirect from
-     `images.metmuseum.org` to `images2.metmuseum.org` (follow redirects); a 2546x3599 public-domain file
-     downloaded fine on 2026-12-22 once Matt allowed that host. The search's public-domain filter
-     lets non-public-domain objects through: use an object only when its own record says `isPublicDomain: true`
-     (the Met releases those as CC0). Pause two seconds between requests; an empty answer means slow down. No "all rights reserved", no CC BY or BY-SA (credit
-     on video is not set up), no press, agency or stock photos, no film or TV stills, no photos of living people,
-     nothing taken from another creator's video. If the licence is unclear, do not use it. At least 1400 px on the
-     long side. Crop, never stretch. Save as `images/epNN/<name>.jpg` and record in `episodes/epNN_sources.md`:
-     title, creator, date, institution, file page URL, licence as stated.
-     State on 2026-12-22 (evening): Matt allowed the Wikimedia and loc.gov hosts. Wikimedia answers but rate-limits
-     this workspace's shared address (HTTP 429 "too many requests"): send a descriptive User-Agent
-     (`HystoriMistoryBot/1.0 (hystorimistory@gmail.com)`), one request at a time, wait out `Retry-After`, and give
-     up after three refusals. `www.loc.gov` shows a human-verification page to the shell: do not try to pass it;
-     find the item with WebSearch/WebFetch and download the file from `tile.loc.gov` only if that host is allowed.
-     If a download is refused, throttled or challenged, do not route around it: use illustrations and say so in
+     `/v1/objects/<id>`). The Met's image files redirect from `images.metmuseum.org` to `images2.metmuseum.org`
+     (follow redirects). The search's public-domain filter lets non-public-domain objects through: use an object only
+     when its own record says `isPublicDomain: true`. Pause two seconds between requests; an empty answer means slow
+     down. No "all rights reserved", no CC BY or BY-SA (credit on video is not set up), no press or agency photos,
+     no film or TV stills, no photos of living people, nothing taken from another creator's video. If the licence is
+     unclear, do not use it. Crop, never stretch. Wikimedia rate-limits this workspace's shared address (HTTP 429):
+     send a descriptive User-Agent (`HystoriMistoryBot/1.0 (hystorimistory@gmail.com)`), one request at a time, wait
+     out `Retry-After`, and give up after three refusals. `www.loc.gov` shows a human-verification page to the
+     shell: do not try to pass it; find the item with WebSearch/WebFetch and download the file from `tile.loc.gov`.
+     If a download is refused, throttled or challenged, do not route around it: use another source and say so in
      the report, naming the host and the response.
-   - **AI illustrations fill the gaps:** at most 3 new ones per episode. ElevenLabs `creative_generate_image`,
+   - **AI illustrations:** at most 3 new ones per episode. ElevenLabs `creative_generate_image`,
      model `gpt-image-2.5-sunburst`, `model_parameters` `{"aspect_ratio": "9:16", "resolution": "2K"}`, one
      generation each (2K costs about 138 credits while the launch discount lasts, 275 after). Style: a period
      engraving or etching that suits the case's era, in one ink colour that suits the episode theme, subject in the
@@ -80,14 +109,14 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
      as illustrations: never photo-realistic, never imitating a real photograph, document, map or named artwork,
      no recognisable faces of real people. Never label or caption one as an archival record. Look at each result;
      if it is wrong (garbled lettering, wrong era, anatomy errors), drop that scene back to the graphic style
-     instead of generating again.
-   - **Credit guard: narration comes first.** Before generating images call `account_get_usage`. Remaining =
-     `character_limit` - `character_count`. Reserve 900 credits for each weekday episode from today to the reset
-     date (today's included). Generate only the images the rest pays for, possibly none. Never buy credits or
-     change the plan; say in the report when the guard cut images.
-   - Captions and descriptions: when an episode uses AI illustrations the disclosure line reads "Narration, music
-     and illustrations are AI-generated." Platform AI labels stay on as before, and YouTube
-     `isAiGeneratedContent` is set true for these episodes (over-disclosing is the safe side).
+     instead of generating again. `images/ep03/lighthouse.jpg` (Flannan Isles) is already made and may be used.
+   - **Credit guard: narration comes first.** Photographs cost no credits. Before generating any illustration call
+     `account_get_usage`. Remaining = `character_limit` - `character_count`. Reserve 900 credits for each weekday
+     episode from today to the reset date (today's included). Generate only the illustrations the rest pays for,
+     possibly none. Never buy credits or change the plan; say in the report when the guard cut images.
+   - **Disclosure.** Every description carries "Narration and music are AI-generated." (add "and illustrations" when
+     the episode has any) and the photographs line above. Platform AI labels stay on for every episode because the
+     narration is AI: TikTok `isAigc`, Instagram `isAiGenerated`, YouTube `isAiGeneratedContent` all true.
 3b. **The ending: the question, then a follow prompt under it** (Matt, 2026-12-22: "Don't sacrifice that question
    to jump to like and follow"; he rejected a separate end card and a card that repeated the question). The closing
    scene stays on screen to the end. In it, make "What do you think happened?" its own element that appears as
@@ -106,16 +135,21 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    into following or liking).
 4. **Preview** before spending narration credits: `python3 engine.py stills episodes/epNN_slug.py work/stills` and look at
    the contact sheets for overlaps, clipped text and empty scenes, and on image scenes that the header and every
-   line of text stay readable over the picture (raise `img_dim` or move the text if not).
+   line of text stay readable over the picture (lower `gain`, or move the text) and that the picture is not lost in the
+   dark (raise `gain` or `img_dim`). Look at each photo at full size once for brand names, people and modern objects.
 5. **Narrate** with ElevenLabs: voice "Michael - Deep Documentary Narrator", voice_id `ZuYe1w4DF55rHtH80pN1`,
    model `eleven_v4`, one take (generations_count 1). The text is every `say` sentence joined in order. About 870
    credits per episode. Never repeat a generation call to retry. Save as `audio/epNN_voice.mp3`.
    The narration must run 120 to 180 seconds. Matt rejected Suno narration as choppy; do not use it.
 6. **Render**: `python3 engine.py render episodes/epNN_slug.py audio/epNN_voice.mp3 audio/bed_cello.mp3 "out/Title - Episode N.mp4"`.
-   Output: H.264, 30 fps, AAC 192k at **44.1 kHz** (a 48 kHz upload once played silent on TikTok).
+   It writes two files: the 2160x3840 master (`out/Title - Episode N.mp4`, bitrate capped so it stays under 90 MB)
+   and a 1080x1920 copy (`... Episode N.1080.mp4`). Both H.264, 30 fps, AAC 192k at **44.1 kHz** (a 48 kHz upload
+   once played silent on TikTok). A full episode takes 15 to 25 minutes on this workspace: run it in the background
+   and wait for "done"; do not start a second render beside it.
 7. **Check**: duration between 2:00 and 3:00; `ffmpeg -i OUT -af volumedetect -f null -` mean near -18 dB; pull a
-   dozen frames across the video and look at them.
-8. **Posting copy**: only if the posting route refuses the master. Two-pass x264 at 720x1280.
+   dozen frames across the master and look at them, including one at full size on a photo scene.
+8. **Which file goes where**: YouTube gets the 2160x3840 master. TikTok, Instagram and Facebook get the 1080x1920
+   copy (none of the three plays back above 1080p, and a 2160-wide upload risks being refused or badly recompressed).
 
 ## Platform access (overrides any task prompt that says otherwise)
 Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
@@ -134,15 +168,16 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   (TikTok video metrics are TKPO07 views, TKPO08 likes, TKPO09 comments, TKPO10 shares, TKPO13 completion rate).
   A newly connected account returns no rows until Metricool has synced.
 - **Public video links:** finished videos go in the public repo `FutureXRP/hystori-mistory-media` as
-  `epNN/hystori-mistory-epNN-slug.mp4` plus `epNN/hystori-mistory-epNN-cover.jpg`, pushed to `main`. The public URL
+  `epNN/hystori-mistory-epNN-slug.mp4` (the 1080x1920 copy), `epNN/hystori-mistory-epNN-slug-4k.mp4` (the master) and
+  `epNN/hystori-mistory-epNN-cover.jpg`, pushed to `main`. The public URL
   is `https://raw.githubusercontent.com/FutureXRP/hystori-mistory-media/main/epNN/<file>`; check it returns 200
   before scheduling. Only finished episodes and covers go there, nothing else.
   When a file is replaced, give Metricool the commit-pinned URL (`.../hystori-mistory-media/<commit sha>/epNN/<file>`):
   the `main` URL is cached for a few minutes and can serve the old file. Image episodes run about 60 MB; GitHub
   refuses files over 100 MB, so re-encode at a higher crf if a master passes 90 MB.
 - **Scheduling pattern** (worked for episode 2): three `createScheduledPost` calls for the row's post date at
-  18:00 America/Chicago: (1) tiktok, with `tiktokData.title` set (required) and `isAigc` true; (2) youtube;
-  (3) instagram + facebook together as REELs with `videoThumbnailUrl` set to the cover and Instagram
+  18:00 America/Chicago: (1) tiktok, 1080 copy, with `tiktokData.title` set (required) and `isAigc` true; (2) youtube,
+  the 4K master; (3) instagram + facebook together as REELs, 1080 copy, with `videoThumbnailUrl` set to the cover and Instagram
   `isAiGenerated` true. Metricool has no AI label field for Facebook: the caption carries the disclosure line.
   After scheduling, set the row to `Scheduled`; the next day's run sets rows whose date has passed to `Posted`
   after confirming with `getScheduledPosts` that nothing is still pending or failed.
@@ -151,8 +186,8 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
 - Comment replies: draft them for Matt; do not post them.
 
 ## Posting
-- Platforms: TikTok, YouTube, Instagram, Facebook. Upload the full 1080x1920 master if Metricool accepts it; only
-  make a smaller copy if it refuses the file.
+- Platforms: TikTok, YouTube, Instagram, Facebook. YouTube gets the 2160x3840 master; the others the 1080x1920 copy.
+  If Metricool refuses the master for YouTube, send YouTube the 1080 copy and say so in the report.
 - YouTube: public Short, not made for kids, title "The <Case>: <hook> (<year>)", description with hook,
   "New mysteries every weekday", AI disclosure line, hashtags.
 - Instagram: reel, 9:16, with a cover image. Facebook: reel on the Hystori Mistory Page.
@@ -173,9 +208,10 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   thumbnails, no reposting other people's footage, music or images, and no evading a limit or a block. If a
   platform shows a warning, restriction, strike or verification challenge, stop all activity on that platform and
   tell Matt.
-- Images: only what the Images step allows. Using someone else's photo or artwork without a clear public-domain
-  or CC0 statement is a rule break, the same as reposting footage.
-- Disclose AI narration, music and illustrations wherever a platform offers a label, and in descriptions.
+- Images: only what the Photographs step allows (public domain, CC0, the Unsplash License, or our own illustrations).
+  Using someone else's photo or artwork outside those is a rule break, the same as reposting footage.
+- Disclose AI narration and music (and illustrations, when used) wherever a platform offers a label, and in
+  descriptions. Say in every description that the photographs are illustrative.
 - Do not delete posts, change bios, banners or links, reply to comments, boost posts or spend money unless asked.
 - Workspace network access is limited to an allowlist. If a download is refused, say so; do not route around it.
 
@@ -188,10 +224,11 @@ date, what changed, which episodes it applies to, and what happened.
 Current settings (the starting point, 2026-12-22):
 - Voice: Michael - Deep Documentary Narrator (`ZuYe1w4DF55rHtH80pN1`).
 - Length: 2:05 to 2:20 including the 7-second ending. Hook: a one-sentence statement of the mystery.
-- Master 1080x1920, posted at full size through Metricool where it accepts it.
-- Visuals: image scenes (5 to 7 per episode), real public-domain images first, up to 3 AI illustrations at 2K.
-  Adopted 2026-12-22. Episode 1 is graphics only. Episode 2 was posted as the image version
-  (`episodes/samples/ep02_roanoke_images.py`); Matt approved the swap.
+- Master 2160x3840 to YouTube; 1080x1920 copy to TikTok, Instagram and Facebook.
+- Visuals: animated photographs (8 or more photo scenes per episode; archive images of the real thing first, then
+  Unsplash, then up to 3 AI illustrations), adopted 2026-12-22 from episode 1's re-post and episode 2 onward.
+  Episode 1 was first posted on 2026-12-22 as graphics only and re-posted that night in this format; the first
+  post was left up. Compare the two when their numbers are in.
 - Topics: in `queue.csv` order.
 - Ending: follow prompt under the closing question from episode 2 on (episode 1 has none).
 - Opening: case name and mystery in the first sentence and on the first frame, from episode 3 (step 3-open).

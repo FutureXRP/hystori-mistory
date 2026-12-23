@@ -50,3 +50,27 @@ Not adopted
 - Asking for shares, likes or comments: against the engagement-bait rules already in the runbook.
 - Trending sounds, a face on camera, loop tricks: do not fit the format or would cheapen it.
 - Episode 2 was not re-narrated for the new opening (its first line is a date); it posts as approved.
+
+## 2026-12-22 (night): format change to animated photographs, 4K master
+
+Decision (Matt, after watching the 30-second animated-stills test beside the AI-video test): "I think we may have
+found our sweet spot." Make every 2 to 3 minute episode this way from now on.
+
+- What changed: scenes sit on real photographs moved in software (camera push and drift, rippling water on sea
+  shots) instead of AI illustrations; the master is 2160x3840 with a 1080x1920 copy. Photographs cost no credits, so
+  an episode's only credit cost is its narration. Sources in order: archive images of the real thing, Unsplash
+  (Unsplash License), then at most 3 AI illustrations. Runbook steps 3a, 6, 7, 8 and the posting sections rewritten.
+- Engine: `back4` / `frame4` draw photo scenes at full size; `render` writes the master and the 1080 copy. New scene
+  keys `win`, `sat`, `gain`, `cold`, `sea`. A full episode renders in 15 to 25 minutes.
+- Episode 1 (The Mary Celeste) rebuilt with the original narration (`episodes/ep01_mary_celeste.py`, 11 photo scenes,
+  2 graphic) and posted again on 2026-12-22 at 22:25 Central on TikTok, YouTube (4K), Instagram and Facebook. The
+  graphics-only post from earlier that day was left up. This gives a like-for-like pair: same script and voice,
+  different visuals. Compare completion rate and average watch time once both have a few days of data, bearing in
+  mind the second post went out late at night.
+- Episode 2 (Roanoke) rebuilt the same way (`episodes/ep02_roanoke_photos.py`, 8 photo scenes, 3 graphic) for its
+  scheduled 2026-12-23 18:00 slot.
+- Every description now says the photographs are illustrative. Platform AI labels stay on (AI narration).
+- Open: Metricool's free plan allows 20 posts a month and the episode 1 re-post used 3 more. The count reaches the
+  limit around 2026-12-28 or 29; the Starter plan is Matt's decision.
+- Open: the Unsplash connector was added to the account after the daily task was created, and a task's connectors
+  are fixed when it is created.
