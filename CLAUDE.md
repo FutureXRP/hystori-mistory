@@ -48,8 +48,13 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
      nothing taken from another creator's video. If the licence is unclear, do not use it. At least 1400 px on the
      long side. Crop, never stretch. Save as `images/epNN/<name>.jpg` and record in `episodes/epNN_sources.md`:
      title, creator, date, institution, file page URL, licence as stated.
-     As of 2026-12-22 these hosts are blocked from the workspace (Matt has been asked to allow them). If a
-     download is refused, do not route around it: use illustrations and say so in the report.
+     State on 2026-12-22 (evening): Matt allowed the Wikimedia and loc.gov hosts. Wikimedia answers but rate-limits
+     this workspace's shared address (HTTP 429 "too many requests"): send a descriptive User-Agent
+     (`HystoriMistoryBot/1.0 (hystorimistory@gmail.com)`), one request at a time, wait out `Retry-After`, and give
+     up after three refusals. `www.loc.gov` shows a human-verification page to the shell: do not try to pass it;
+     find the item with WebSearch/WebFetch and download the file from `tile.loc.gov` only if that host is allowed.
+     If a download is refused, throttled or challenged, do not route around it: use illustrations and say so in
+     the report, naming the host and the response.
    - **AI illustrations fill the gaps:** at most 3 new ones per episode. ElevenLabs `creative_generate_image`,
      model `gpt-image-2.5-sunburst`, `model_parameters` `{"aspect_ratio": "9:16", "resolution": "2K"}`, one
      generation each (2K costs about 138 credits while the launch discount lasts, 275 after). Style: a period
