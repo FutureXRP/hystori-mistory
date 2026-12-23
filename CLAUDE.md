@@ -77,6 +77,13 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
    - Captions and descriptions: when an episode uses AI illustrations the disclosure line reads "Narration, music
      and illustrations are AI-generated." Platform AI labels stay on as before, and YouTube
      `isAiGeneratedContent` is set true for these episodes (over-disclosing is the safe side).
+3b. **Follow card** (Matt, 2026-12-22). The engine ends every episode with a short card after the last word: the
+   channel name, "A new mystery every weekday", and a follow button that pops in and is pressed. It is on by
+   default and takes the episode's theme; `follow=False` in `EP` turns it off. It adds about 1.4 seconds. Keep the
+   wording as it is: a reason to follow, nothing else. Do not add requests for likes, shares, tags or comments,
+   on screen, in narration or in captions (Meta's engagement-bait guideline covers explicit requests for those, and
+   TikTok makes content ineligible for the For You feed if it tries to trick or manipulate people into
+   following or liking). The closing question to the viewer stays as the only other prompt.
 4. **Preview** before spending narration credits: `python3 engine.py stills episodes/epNN_slug.py work/stills` and look at
    the contact sheets for overlaps, clipped text and empty scenes, and on image scenes that the header and every
    line of text stay readable over the picture (raise `img_dim` or move the text if not).
@@ -163,4 +170,5 @@ Current settings (the starting point, 2026-12-22):
   Adopted 2026-12-22. Episode 1 is graphics only. Episode 2 was posted as the image version
   (`episodes/samples/ep02_roanoke_images.py`); Matt approved the swap.
 - Topics: in `queue.csv` order.
+- End card: follow card on from episode 3 (episodes 1 and 2 have none).
 - Active experiments: none yet.

@@ -289,11 +289,31 @@ def make_scrim(bottom, dim, bright=0.96):
     m = np.clip(b * 255, 0, 255).astype(np.uint8)
     return cv2.merge([m, m, m])
 
+FOLLOW_TAIL = 3.8   # seconds after the last word when the follow card is on (2.4 without it)
+FOLLOW_LINE = "A new mystery every weekday"
+
+def pill(w, h, fill, edge, label, lab_color, fname, check=False):
+    """Rounded button sprite (RGBA), drawn at 3x and reduced."""
+    S = 3; im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((3 * S, 3 * S, w * S - 3 * S, h * S - 3 * S), radius=h * S // 2, fill=fill, outline=edge + (255,), width=3 * S)
+    f = font(fname, 40 * S); tw = f.getlength(label) + 7 * S * (len(label) - 1); cw = 58 * S if check else 0
+    x = (w * S - tw - cw) / 2; y = h * S / 2
+    if check:
+        d.line([(x, y + 2 * S), (x + 13 * S, y + 15 * S), (x + 38 * S, y - 15 * S)], fill=lab_color + (255,), width=6 * S, joint="curve"); x += cw
+    for c in label:
+        d.text((x, y), c, font=f, fill=lab_color + (255,), anchor="lm"); x += f.getlength(c) + 7 * S
+    return np.array(im.resize((w, h), Image.LANCZOS))
+
 class Episode:
     def __init__(self, ep, times, dur):
         self.ep = ep; self.th = dict(THEMES[ep["theme"]]); self.dur = dur
         self.bg = make_bg(self.th); self.root = os.path.dirname(os.path.abspath(__file__))
         self.th["carve"] = (52, 36, 24)
+        self.follow = ep.get("follow", True); self.card_t = times[-1][1] + 0.45
+        if self.follow:
+            th = self.th
+            self.pill_a = pill(440, 124, th["accent"] + (255,), th["accent"], "FOLLOW", th["bot"], th["mono_b"])
+            self.pill_b = pill(440, 124, th["bot"] + (255,), th["accent"], "FOLLOWING", th["accent"], th["mono_b"], check=True)
         self.scenes = []; i = 0
         for sc in ep["scenes"]:
             n = len(sc["say"]); tt = times[i:i + n]; i += n
@@ -405,6 +425,24 @@ class Episode:
         fr = cv2.warpAffine(s["img"], M, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
         return cv2.multiply(fr, s["scrim"], scale=1 / 255.0)
 
+    def card(self, t):
+        """End card: channel name, the reason to follow, and a button that pops in and is pressed."""
+        th = self.th; u = t - self.card_t - 0.3; fr = self.bg.copy()   # 0.3 s for the scene to clear first
+        k1 = ease(u / 0.5); name = T(self.ep.get("header", "HYSTORI MISTORY"), int(104 * th.get("dscale", 1.0)), th["ink"], th["display"], th.get("track", 0), 860)
+        blit(fr, name, CX - name.shape[1] / 2, 690 + 26 * (1 - k1), k1)
+        k2 = ease((u - 0.2) / 0.5); line(fr, (CX - 150 * k2, 858), (CX + 150 * k2, 858), th["accent"], 3, k2)
+        sub = T(FOLLOW_LINE, int(54 * th.get("iscale", 1.0)), th["dim"], th["italic"], 0, 860)
+        blit(fr, sub, CX - sub.shape[1] / 2, 888 + 20 * (1 - k2), k2)
+        k3 = clamp((u - 0.45) / 0.35)
+        if k3 > 0:
+            pressed = u >= 1.55; sp = self.pill_b if pressed else self.pill_a
+            pop = 1 + 0.10 * np.sin(np.pi * k3) if k3 < 1 else 1.0                      # overshoot on entry
+            dip = 1 - 0.07 * np.sin(np.pi * clamp((u - 1.40) / 0.30))                  # the press
+            z = (0.6 + 0.4 * ease(k3)) * pop * dip
+            im = cv2.resize(sp, (max(2, int(sp.shape[1] * z)), max(2, int(sp.shape[0] * z))), interpolation=cv2.INTER_AREA if z < 1 else cv2.INTER_LINEAR)
+            blit(fr, im, CX - im.shape[1] / 2, 1100 - im.shape[0] / 2, ease(k3))
+        return fr
+
     def frame(self, t):
         t = min(t, self.dur - 1e-3)
         for s in self.scenes:
@@ -414,6 +452,8 @@ class Episode:
                 if k < 1: fr = cv2.addWeighted(fr, k, self.bg, 1 - k, 0)
                 z = 1.0 + 0.035 * (t - s["a"]) / (s["b"] - s["a"])
                 fr = cv2.warpAffine(fr, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                if self.follow and t > self.card_t:
+                    kc = clamp((t - self.card_t) / 0.4); fr = cv2.addWeighted(fr, 1 - kc, self.card(t), kc, 0)
                 self.chrome(fr, t)
                 if t > self.dur - 0.7: fr = cv2.addWeighted(fr, clamp((self.dur - t) / 0.7), np.zeros_like(fr), 0, 0)
                 return fr
@@ -426,7 +466,7 @@ def estimate(ep):
     out = []; t = 0.0
     for sx in sentences(ep):
         d = max(0.8, len(sx) / 17.5); out.append((t, t + d)); t += d + 0.55
-    return out, t + 1.8
+    return out, t - 0.55 + (FOLLOW_TAIL if ep.get("follow", True) else 2.4)
 
 def silences(path):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "silencedetect=n=-40dB:d=0.16", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -474,7 +514,8 @@ if __name__ == "__main__":
     mode, epfile = sys.argv[1], sys.argv[2]; ep = load(epfile)
     if mode == "stills":
         out = sys.argv[3]; os.makedirs(out, exist_ok=True); times, dur = estimate(ep); E = Episode(ep, times, dur)
-        shots = [Image.fromarray(E.frame(s["b"] - 0.35)).resize((360, 640), Image.LANCZOS) for s in E.scenes]
+        shots = [Image.fromarray(E.frame((min(s["b"], E.card_t) if E.follow else s["b"]) - 0.35)).resize((360, 640), Image.LANCZOS) for s in E.scenes]
+        if E.follow: shots += [Image.fromarray(E.frame(E.card_t + u)).resize((360, 640), Image.LANCZOS) for u in (1.5, 2.4)]
         for n in range(0, len(shots), 6):
             g = shots[n:n + 6]; im = Image.new("RGB", (360 * len(g), 640))
             for i, f in enumerate(g): im.paste(f, (360 * i, 0))
@@ -483,7 +524,7 @@ if __name__ == "__main__":
         print("words:", sum(len(x.split()) for x in sentences(ep)))
     else:
         voice, music, out = sys.argv[3], sys.argv[4], sys.argv[5]
-        total = duration(voice); dur = round(total + 2.4, 2); times = align(sentences(ep), silences(voice), total)
+        total = duration(voice); dur = round(total + (FOLLOW_TAIL if ep.get("follow", True) else 2.4), 2); times = align(sentences(ep), silences(voice), total)
         for (a, b), sx in zip(times, sentences(ep)): print(f"{a:7.2f}-{b:7.2f} {len(sx) / (b - a):5.1f}c/s  {sx[:64]}")
         json.dump(dict(dur=dur, times=times), open(out.replace(".mp4", ".timing.json"), "w"))
         E = Episode(ep, times, dur); silent = out.replace(".mp4", ".silent.part.mp4")
