@@ -145,3 +145,14 @@ photographs by Talbot (1845), Hayes (about 1859 to 1861) and Peary (1890s)) and 
 all graded to the frost look. 20 shots, 14 on pictures, 6 graphic (one more graphic than the 3 to 5 aimed for, because
 no honest picture existed for the note's wording or the wreck finds). Narration 938 credits. First episode cut mostly
 from period artworks and archive photographs: compare its retention with episodes 2 and 3.
+
+## 2026-12-24: episode 4, drawn version not passed; photo version built (Matt)
+Matt on the drawn cut: "I didn't love this one, I think the idea is fine but this one might require the higher end pics.
+Go ahead and get it ready with the photo version". Photo version built in the chat session from the same narration
+(no new credits): 21 shots, 16 on pictures, 5 graphic. Unsplash did not connect (503), so every picture is a
+public-domain work from the Met's open-access collection: prints by Duerer (1514, 1518), Beham (1543 to 1546), Holbein,
+Hollar's views of Strasbourg, a 1617 engraving of the cathedral nave, a 1607 Brueghel road and a 14th-century
+stained-glass saint. First episode cut almost wholly from period prints. Three shots run under 4 seconds (3.0, 3.4, 3.9)
+because the narration was written for the drawn cut. Row 4 stays `Held` until Matt says to schedule it; the drawn
+script is kept as episodes/ep04_dancing_plague_drawn.py. The 2026-12-23 YouTube post of episode 2 failed on the upload
+quota again and was moved to 2026-12-25 09:00.

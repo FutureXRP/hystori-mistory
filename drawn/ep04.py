@@ -13,7 +13,7 @@ import kit04 as K
 from kit04 import B, W, H, FPS, TAU, new, blurred, clamp, ease, eout, lerp, mixc, INK, DIM, ACC, RED, BLACK, figure, shadow, dance_pose, STAND
 
 ROOT = K.ROOT
-_s = importlib.util.spec_from_file_location("ep04data", os.path.join(ROOT, "episodes", "ep04_dancing_plague.py")); D = importlib.util.module_from_spec(_s); _s.loader.exec_module(D)
+_s = importlib.util.spec_from_file_location("ep04data", os.path.join(ROOT, "episodes", "ep04_dancing_plague_drawn.py")); D = importlib.util.module_from_spec(_s); _s.loader.exec_module(D)
 TM = json.load(open(os.path.join(ROOT, "episodes", "ep04_timing.json"))); TIMES = TM["times"]; VOICE_DUR = TM["dur"]
 VOICE = os.path.join(ROOT, "audio", "ep04_voice.mp3"); MUSIC = os.path.join(ROOT, "audio", "bed_cello.mp3")
 TAIL = 7.3; DUR = round(VOICE_DUR + TAIL, 2); LAST = TIMES[-1][1]
