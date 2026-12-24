@@ -156,3 +156,5 @@ stained-glass saint. First episode cut almost wholly from period prints. Three s
 because the narration was written for the drawn cut. Row 4 stays `Held` until Matt says to schedule it; the drawn
 script is kept as episodes/ep04_dancing_plague_drawn.py. The 2026-12-23 YouTube post of episode 2 failed on the upload
 quota again and was moved to 2026-12-25 09:00.
+Matt, 16:04: "Yep this version is much better. Schedule it". Photo version scheduled for 2026-12-25 18:00 Central: TikTok
+484863604, YouTube 484863634, Instagram+Facebook 484863658 (media repo commit 803e43c). Row 4 set to Scheduled.
