@@ -123,3 +123,10 @@ Episode 2 is therefore the first episode cut this way; compare it with episode 1
 Just make it successful." Photo stays the default. Format test added to the playbook: one graphics-only episode a week
 from the week of 2026-12-28 (Wednesdays), decided after four. Existing comparison to read first: episode 1 graphics-only
 (posted 2026-12-22 afternoon) against its photo re-post the same night.
+
+## 2026-12-24: beta test, pictures drawn in code (Matt asked)
+"Can we try one video where you make all of the images as hi res as you can." beta/drawn_ep01/render.py: the same 28 s
+Mary Celeste cut as the two earlier tests, every picture vector-drawn and animated at 2160x3840 (cairo): a lit moving
+sea, the ship in silhouette, the hold, the log, the wheel. 0 credits, about 7 minutes to render. One fresh-eyes review
+of 22 frames led to a second pass (ship relit as a silhouette, rig corrected, davits removed because her boat was stowed
+on the main hatch, lantern removed, handwriting redrawn, cross-dissolves). Not in production; waiting on Matt's verdict.
