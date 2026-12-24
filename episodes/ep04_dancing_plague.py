@@ -20,12 +20,11 @@ SHOTS = [
     ("deaths", ["A later chronicle claims that as many as fifteen people died each day.", "The city's own records do not mention any deaths."]),
     ("wagon", ["At last the dancers were loaded onto wagons.", "They were taken to a shrine of Saint Vitus, in the hills near Saverne."]),
     ("shoes", ["There, priests gave them small crosses, and red shoes."]),
-    ("dawn", ["By early September, the dancing had faded away."]),
-    ("question", ["But what caused it?"]),
-    ("rye", ["Some blame ergot, a mold on rye that causes spasms and visions.",
-             "But ergot poisoning makes it hard to move at all, let alone dance for days."]),
-    ("window", ["Others point to fear.", "The city had suffered famine and disease, and it believed Saint Vitus could curse people to dance.",
-                "Perhaps belief was enough."]),
+    ("dawn", ["By early September, the dancing had faded away.", "But what caused it?"]),
+    ("rye", ["Some blame ergot, a mold on rye that causes spasms and visions."]),
+    ("ergot", ["But ergot poisoning makes it hard to move at all, let alone dance for days."]),
+    ("window", ["Others point to fear.", "The city had suffered famine and disease, and it believed Saint Vitus could curse people to dance."]),
+    ("belief", ["Perhaps belief was enough."]),
     ("close", ["Five hundred years later, there is still no certain answer.", "Was it poison, or panic, or something else?"]),
 ]
 SENTENCES = [x for _, ss in SHOTS for x in ss]

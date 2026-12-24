@@ -103,7 +103,8 @@ def house(c, x, base, w, wall, roof, col, r, frame=None, lit=None, jetty=0):
             for k in range(n):
                 if r.uniform() < 0.25: continue
                 xx = x + w * (k + 0.5) / n - ww / 2
-                on = lit[1] if r.uniform() < lit[2] else (0.0, 0.0, 0.0, 0.55)
+                if row == 1 and x + w * 0.4 - ww * 1.2 < xx < x + w * 0.6 + ww * 0.2: continue
+                on = lit[1] if (r.uniform() < lit[2] and not (lit[0] == "low" and row == 0)) else (0.0, 0.0, 0.0, 0.55)
                 c.set_source_rgba(*on); c.rectangle(xx, yy, ww, wh); c.fill()
                 c.set_source_rgba(*col, 1); c.set_line_width(max(2, ww * 0.08)); c.move_to(xx + ww / 2, yy); c.line_to(xx + ww / 2, yy + wh); c.move_to(xx, yy + wh / 2); c.line_to(xx + ww, yy + wh / 2); c.stroke()
         gw = w * 0.2; c.set_source_rgba(0, 0, 0, 0.5); c.move_to(x + w * 0.4, base); c.line_to(x + w * 0.4, base - wall * 0.2)
@@ -113,7 +114,7 @@ def cathedral(c, x, base, s, col, glow=None):
     """Strasbourg's west front in silhouette: the twin-tower block with its one spire on the north tower, the nave behind."""
     c.set_source_rgb(*col)
     c.rectangle(x + 330 * s, base - 520 * s, 900 * s, 524 * s); c.fill()                                         # nave
-    c.move_to(x + 330 * s, base - 520 * s); c.line_to(x + 780 * s, base - 700 * s); c.line_to(x + 1230 * s, base - 520 * s); c.fill()
+    c.move_to(x + 330 * s, base - 520 * s); c.line_to(x + 400 * s, base - 690 * s); c.line_to(x + 1230 * s, base - 690 * s); c.line_to(x + 1230 * s, base - 520 * s); c.fill()
     for k in range(8):                                                                                             # buttress pinnacles
         px = x + (420 + k * 100) * s; c.move_to(px - 12 * s, base - 520 * s); c.line_to(px, base - 610 * s); c.line_to(px + 12 * s, base - 520 * s); c.fill()
     c.rectangle(x, base - 860 * s, 420 * s, 864 * s); c.fill()                                                     # west block
@@ -131,14 +132,9 @@ def cathedral(c, x, base, s, col, glow=None):
     c.move_to(x + 82 * s, base - 1722 * s); c.line_to(x + 102 * s, base - 1900 * s); c.line_to(x + 122 * s, base - 1722 * s); c.fill()
     c.set_line_width(5 * s); c.move_to(x + 102 * s, base - 1900 * s); c.line_to(x + 102 * s, base - 1950 * s); c.move_to(x + 88 * s, base - 1930 * s); c.line_to(x + 116 * s, base - 1930 * s); c.stroke()
     if glow:
-        c.set_source_rgba(*glow); c.arc(x + 210 * s, base - 560 * s, 70 * s, 0, TAU); c.fill()                      # the rose
-        for k in range(3):
-            px = x + (70 + k * 140) * s; c.move_to(px - 34 * s, base); c.line_to(px - 34 * s, base - 150 * s); c.arc(px, base - 150 * s, 34 * s, math.pi, TAU); c.line_to(px + 34 * s, base); c.fill()
+        c.set_source_rgba(*glow)
         for k in range(4):
             px = x + 102 * s; yy = base - (960 + k * 100) * s; c.rectangle(px - 40 * s, yy, 18 * s, 70 * s); c.fill(); c.rectangle(px + 22 * s, yy, 18 * s, 70 * s); c.fill()
-        c.set_source_rgb(*col); c.set_line_width(7 * s)
-        for k in range(6):
-            a = k * math.pi / 6; c.move_to(x + 210 * s - math.cos(a) * 70 * s, base - 560 * s - math.sin(a) * 70 * s); c.line_to(x + 210 * s + math.cos(a) * 70 * s, base - 560 * s + math.sin(a) * 70 * s); c.stroke()
 
 def make_town(base, seed, col, wmin=170, wmax=330, hmin=260, hmax=520, frame=None, lit=None, width=None, gaps=0.0, jetty=0):
     """A row of houses as one wide surface (so it can drift for parallax). Returns (surface, width)."""
@@ -161,9 +157,9 @@ def cobbles(base, col_far, col_near, seed=4, line=(0, 0, 0, 0.28), light=None):
         c.move_to(0, y); c.line_to(W + 600, y); c.stroke()
         x = -r.uniform(0, cw) + (cw / 2 if i % 2 else 0)
         while x < W + 600:
-            c.move_to(x, y); c.line_to(x + (x - (W + 600) / 2) * 0.03 * 0, y + gap); c.stroke(); x += cw * r.uniform(0.85, 1.15)
+            c.move_to(x, y); c.line_to((W + 600) / 2 + (x - (W + 600) / 2) * (y + gap + 70) / (y + 70), y + gap); c.stroke(); x += cw * r.uniform(0.85, 1.15)
         if light:
-            c.set_source_rgba(*light[:3], light[3] * (1 - p) ** 1.5); c.set_line_width(1.2 + 3 * p); c.move_to(0, y + 3 + 4 * p); c.line_to(W + 600, y + 3 + 4 * p); c.stroke()
+            c.set_source_rgba(*light[:3], light[3] * 0.45 * (1 - p) ** 1.5); c.set_line_width(1.2 + 3 * p); c.move_to(0, y + 3 + 4 * p); c.line_to(W + 600, y + 3 + 4 * p); c.stroke()
         y += gap; i += 1
     return s
 
@@ -230,13 +226,12 @@ def figure(ctx, x, y, h, pose, woman=True, col=BLACK, hat=0, prop=None, t=0.0):
         _limb(ctx, ax0, ay0, ex, ey, 0.030 if woman else 0.028, 0.021); _limb(ctx, ex, ey, hx, hy_, 0.021, 0.014)
         fx, fy = pt(hx, hy_, sh + el + lean, 0.030); _limb(ctx, hx, hy_, fx, fy, 0.017, 0.012)
         hands.append((fx, fy))
-    cx, cy = pt(shx, shy, math.pi + lean + pose["head"] * 0.5, 0.098)
-    _limb(ctx, shx, shy + 0.012, cx, cy, 0.026, 0.022)
+    cx, cy = pt(shx, shy, math.pi + lean + pose["head"] * 0.5, 0.120)
+    _limb(ctx, shx, shy + 0.012, cx, cy, 0.023, 0.019)
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(-(lean + pose["head"]) * 0.7)
     ctx.save(); ctx.scale(0.050, 0.062); ctx.arc(0, 0, 1, 0, TAU); ctx.restore(); ctx.fill()
     if woman:                                                   # coif and veil
-        ctx.move_to(-0.054, 0.0); ctx.curve_to(-0.062, -0.082, 0.062, -0.082, 0.054, 0.0); ctx.curve_to(0.066, 0.05, 0.058, 0.095, 0.038, 0.105)
-        ctx.line_to(-0.040, 0.10); ctx.curve_to(-0.058, 0.09, -0.066, 0.045, -0.054, 0.0); ctx.fill()
+        ctx.save(); ctx.translate(-0.008, -0.026); ctx.rotate(-0.2); ctx.scale(0.064, 0.050); ctx.arc(0, 0, 1, 0, TAU); ctx.restore(); ctx.fill()
     elif hat == 1:                                              # flat cap with a brim
         ctx.save(); ctx.translate(0, -0.046); ctx.scale(0.082, 0.020); ctx.arc(0, 0, 1, 0, TAU); ctx.restore(); ctx.fill()
         ctx.save(); ctx.translate(-0.006, -0.062); ctx.scale(0.058, 0.028); ctx.arc(0, 0, 1, 0, TAU); ctx.restore(); ctx.fill()
@@ -246,7 +241,8 @@ def figure(ctx, x, y, h, pose, woman=True, col=BLACK, hat=0, prop=None, t=0.0):
         ctx.save(); ctx.translate(0, -0.012); ctx.scale(0.056, 0.058); ctx.arc(0, 0, 1, math.pi, TAU); ctx.restore(); ctx.fill()
     ctx.restore()
     if prop == "pipe":
-        ctx.set_line_width(0.014); ctx.move_to(cx + 0.04, cy + 0.03); ctx.line_to(cx + 0.20, cy + 0.17); ctx.stroke()
+        ctx.set_line_width(0.017); ctx.move_to(cx, cy + 0.05); ctx.line_to(cx + 0.012, cy + 0.30); ctx.stroke()
+        ctx.move_to(cx + 0.012, cy + 0.25); ctx.line_to(cx + 0.047, cy + 0.325); ctx.line_to(cx - 0.023, cy + 0.325); ctx.close_path(); ctx.fill()
     elif prop == "fiddle":
         fx, fy = sL[0] + 0.02, sL[1] + 0.0
         ctx.save(); ctx.translate(fx, fy); ctx.rotate(-1.15)
@@ -259,6 +255,17 @@ def figure(ctx, x, y, h, pose, woman=True, col=BLACK, hat=0, prop=None, t=0.0):
         ctx.restore(); ctx.set_line_width(0.011)
         for (hx, hy_) in hands: ctx.move_to(hx, hy_); ctx.line_to(hx * 0.3 + 0.02, hipy - 0.055); ctx.stroke()
     ctx.restore()
+
+def soft_shadows(ctx, items, alpha=0.4, length=1.5, sun_x=None, div=1400.0, q=8):
+    """Cast shadows for (x, y, h, pose, woman, hat) figures: drawn small, blurred, laid on the ground away from the sun."""
+    w, h = W // q, H // q
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(s); c.scale(1.0 / q, 1.0 / q)
+    for (x, y, hh, pose, woman, hat) in items:
+        sk = 0.0 if sun_x is None else -max(-0.9, min(0.9, (x - sun_x) / div))
+        c.save(); c.translate(x, y); c.transform(cairo.Matrix(1, 0, sk, -length, 0, 0)); c.translate(-x, -y)
+        figure(c, x, y, hh, dict(pose, bounce=0), woman, (0.03, 0.01, 0.01), hat); c.restore()
+    s.flush(); a = np.ndarray((h, w, 4), np.uint8, s.get_data()); cv2.GaussianBlur(a, (0, 0), 1.3, dst=a); s.mark_dirty()
+    ctx.save(); ctx.scale(q, q); ctx.set_source_surface(s, 0, 0); ctx.get_source().set_filter(cairo.FILTER_BILINEAR); ctx.paint_with_alpha(alpha); ctx.restore()
 
 def shadow(ctx, x, y, h, pose, woman, length=1.5, skew=0.0, alpha=0.38, hat=0):
     """The figure's shadow, thrown toward us by a low sun behind."""
@@ -275,17 +282,15 @@ class Crowd:
             self.f.append(dict(x=x, y=lerp(y_far, y_near, d ** 1.3), h=lerp(h_far, h_near, d ** 1.3) * r.uniform(0.9, 1.08), seed=int(r.integers(1, 10 ** 6)),
                                woman=r.uniform() < 0.55, hat=int(r.integers(0, 3)), col=mixc(col_far or col_near, col_near, d), en=energy * r.uniform(0.75, 1.15), born=i))
         self.f.sort(key=lambda a: a["y"])
-    def draw(self, ctx, t, shadows=True, count=None, pop=None, sh_alpha=0.34, sh_len=1.5, skew=0.0):
-        fs = self.f
+    def draw(self, ctx, t, shadows=True, count=None, pop=None, sh_alpha=0.34, sh_len=1.5, skew=0.0, sun_x=None, sun_div=1400.0):
         vis = []
-        for a in fs:
+        for a in self.f:
             k = 1.0
             if pop is not None:
                 k = clamp((t - pop(a["born"])) / 0.25)
                 if k <= 0: continue
-            vis.append((a, k))
-        if shadows:
-            for a, k in vis:
-                shadow(ctx, a["x"], a["y"], a["h"] * k, dance_pose(t, a["seed"], a["en"]), a["woman"], sh_len, skew, sh_alpha, a["hat"])
-        for a, k in vis:
-            figure(ctx, a["x"], a["y"], a["h"] * (0.6 + 0.4 * k), dance_pose(t, a["seed"], a["en"]), a["woman"], a["col"], a["hat"])
+            vis.append((a, k, dance_pose(t, a["seed"], a["en"])))
+        if shadows and sh_alpha > 0:
+            soft_shadows(ctx, [(a["x"], a["y"], a["h"] * k, p, a["woman"], a["hat"]) for a, k, p in vis], sh_alpha, sh_len, sun_x, sun_div)
+        for a, k, p in vis:
+            figure(ctx, a["x"], a["y"], a["h"] * (0.6 + 0.4 * k), p, a["woman"], a["col"], a["hat"])
