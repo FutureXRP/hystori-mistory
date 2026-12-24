@@ -130,3 +130,9 @@ Mary Celeste cut as the two earlier tests, every picture vector-drawn and animat
 sea, the ship in silhouette, the hold, the log, the wheel. 0 credits, about 7 minutes to render. One fresh-eyes review
 of 22 frames led to a second pass (ship relit as a silhouette, rig corrected, davits removed because her boat was stowed
 on the main hatch, lantern removed, handwriting redrawn, cross-dissolves). Not in production; waiting on Matt's verdict.
+
+## 2026-12-24: episode 4 held for a drawn-style build (Matt asked)
+"do the fourth video of the series full length in this style and let's see how it turns out." Row 4 is set to `Held` so
+the daily task skips it and builds episode 5 (2026-12-28). The chat session builds episode 4 drawn in code; Matt reviews
+it before it is scheduled. If it does not pass, the same session cuts a photo version from the same narration for the
+2026-12-25 18:00 slot. Daily task: do not build, schedule or change a `Held` row.
