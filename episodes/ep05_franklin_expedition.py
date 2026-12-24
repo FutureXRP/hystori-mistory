@@ -1,0 +1,153 @@
+"""Episode 5: The Franklin Expedition (1845). 20 shots, 14 on pictures, 6 graphic.
+Facts and image origins: episodes/ep05_sources.md. No picture here shows Franklin's ships or men. Ten are
+public-domain 19th-century paintings, prints and photographs of other Arctic voyages (and one 1845 photograph of an
+English harbour) from the Metropolitan Museum of Art's open-access collection; scenes 7, 8 and 13 are AI
+illustrations in an engraving style. Scene 20 returns to scene 1's painting, framed on the ship."""
+I = "images/ep05/"
+EP = dict(
+    number=5, theme="frost", header="HYSTORI MISTORY", title="The Franklin Expedition",
+    scenes=[
+        # 1 wide: a ship beyond the pack ice (painting)
+        dict(say=["In eighteen forty-five, the Franklin Expedition sailed into the Arctic and vanished.",
+                  "Not one of its men came home."],
+             img=I + "pack.jpg", win=((2270, 1236, 1380), (2330, 1246, 1260)), sat=0.3, cold=True, gain=0.9, img_dim=0.42,
+             els=[dict(k="label", t="1845: TWO SHIPS VANISH", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="FRANKLIN\nEXPEDITION", s=0, at=0.0, size=112),
+                  dict(k="italic", t="Not one man came home.", s=1, at=0.1)]),
+        # 2 medium: an English naval harbour, photographed in 1845
+        dict(say=["That May, two Royal Navy ships left England.",
+                  "Their names were Erebus and Terror."],
+             img=I + "harbour.jpg", img_move=(1.00, 1.10, 0.2, 0.3), sat=0.25, cold=True, gain=0.66, img_dim=0.42,
+             els=[dict(k="label", t="MAY 1845", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="EREBUS", s=1, at=0.35, size=120),
+                  dict(k="big", t="TERROR", s=1, at=0.7, size=120, c="accent")]),
+        # 3 graphic: the men
+        dict(say=["One hundred and twenty-nine men sailed on into the Arctic.",
+                  "Their commander was Sir John Franklin, aged fifty-nine."],
+             els=[dict(k="label", t="OFFICERS AND MEN", s=0, at=0.0),
+                  dict(k="count", a=0, b=129, s=0, at=0.05, dur=1.6, size=300),
+                  dict(k="gap", h=20),
+                  dict(k="label", t="COMMANDER", s=1, at=0.0),
+                  dict(k="big", t="SIR JOHN FRANKLIN", s=1, at=0.2, size=84, c="accent")]),
+        # 4 wide: icebergs on still water (photograph, 1890s)
+        dict(say=["Their goal was the Northwest Passage, a sea route through the Arctic.",
+                  "They carried food for three years."],
+             img=I + "icebergs.jpg", img_move=(1.10, 1.00, -0.2, 0.2), sat=0.2, cold=True, gain=0.95, img_dim=0.42,
+             els=[dict(k="label", t="THE GOAL", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="THE NORTHWEST\nPASSAGE", s=0, at=0.2, size=96),
+                  dict(k="italic", t="Food for three years.", s=1, at=0.1)]),
+        # 5 medium: a whaler among the ice off Greenland (painting)
+        dict(say=["That summer, whaling ships met them in Baffin Bay.",
+                  "It was their last meeting with Europeans."],
+             img=I + "whaler.jpg", img_move=(1.00, 1.10, 0.3, 0.3), sat=0.3, cold=True, gain=0.8, img_dim=0.42,
+             els=[dict(k="label", t="SUMMER 1845: BAFFIN BAY", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="LAST SEEN", s=1, at=0.1, size=140)]),
+        # 6 wide: two men on an Arctic ice-foot (photograph, 1861)
+        dict(say=["Years passed with no word.",
+                  "More than thirty expeditions went looking."],
+             img=I + "icefoot.jpg", img_move=(1.10, 1.00, 0.0, -0.3), sat=0.2, cold=True, gain=0.66, img_dim=0.44,
+             els=[dict(k="italic", t="Years passed with no word.", s=0, at=0.1),
+                  dict(k="gap", h=10),
+                  dict(k="label", t="SEARCH EXPEDITIONS", s=1, at=0.0, c="ink"),
+                  dict(k="big", t="MORE THAN 30", s=1, at=0.3, size=120, c="accent")]),
+        # 7 medium: three grave markers on a stony shore (AI illustration)
+        dict(say=["In eighteen fifty, searchers found the first winter camp, on Beechey Island.",
+                  "With it were three graves."],
+             img=I + "graves.jpg", win=((576, 1024, 1150), (576, 1090, 1040)), sat=0.7, gain=1.0, img_dim=0.5,
+             els=[dict(k="label", t="1850: BEECHEY ISLAND", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="THREE GRAVES", s=1, at=0.1, size=120)]),
+        # 8 close: a stone cairn (AI illustration)
+        dict(say=["Then, in eighteen fifty-nine, a note was found in a stone cairn."],
+             img=I + "cairn.jpg", win=((576, 1024, 1150), (576, 1060, 1060)), sat=0.7, gain=1.0, img_dim=0.5,
+             els=[dict(k="label", t="1859", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="A NOTE\nIN A CAIRN", s=0, at=0.35, size=104)]),
+        # 9 graphic: the first message
+        dict(say=["Its first message was written in May, eighteen forty-seven.",
+                  "It said: all well."],
+             els=[dict(k="label", t="THE FIRST MESSAGE", s=0, at=0.0),
+                  dict(k="italic", t="May 1847. It said:", s=0, at=0.35),
+                  dict(k="gap", h=40),
+                  dict(k="big", t="\u201cALL WELL\u201d", s=1, at=0.0, size=150, c="accent")]),
+        # 10 medium: a ship crushed in the ice (lithograph)
+        dict(say=["A second message, from the next April, was different.",
+                  "The ships had been trapped in ice since September, eighteen forty-six."],
+             img=I + "nipped.jpg", img_move=(1.00, 1.12, -0.2, 0.3), sat=0.2, cold=True, gain=0.8, img_dim=0.42,
+             els=[dict(k="label", t="THE SECOND MESSAGE", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="TRAPPED IN ICE", s=1, at=0.1, size=110),
+                  dict(k="italic", t="since September 1846", s=1, at=0.55)]),
+        # 11 graphic: the dead
+        dict(say=["Franklin had died in June, eighteen forty-seven.",
+                  "In all, twenty-four men were dead."],
+             els=[dict(k="label", t="THE NOTE", s=0, at=0.0),
+                  dict(k="gap", h=20),
+                  dict(k="item", t="JUNE 11, 1847", sub="SIR JOHN FRANKLIN DIES", s=0, at=0.2, mark="none", size=84),
+                  dict(k="gap", h=30),
+                  dict(k="count", a=0, b=24, s=1, at=0.1, dur=1.0, size=260),
+                  dict(k="big", t="MEN DEAD", s=1, at=0.6, size=84, c="accent")]),
+        # 12 close: the masts and hull of a schooner fast in the ice (photograph, about 1860)
+        dict(say=["In April, eighteen forty-eight, the crews abandoned both ships."],
+             img=I + "schooner.jpg", img_move=(1.12, 1.00, 0.0, 0.3), sat=0.15, cold=True, gain=0.85, img_dim=0.46,
+             els=[dict(k="label", t="APRIL 22, 1848", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="SHIPS\nABANDONED", s=0, at=0.4, size=120)]),
+        # 13 wide: men hauling a boat on a sledge (AI illustration)
+        dict(say=["One hundred and five survivors set out on foot, for a river to the south.",
+                  "None of them made it."],
+             img=I + "sledge.jpg", win=((576, 1024, 1150), (600, 1060, 1040)), sat=0.7, gain=0.95, img_dim=0.5,
+             els=[dict(k="label", t="ON FOOT, HEADING SOUTH", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="105 SURVIVORS", s=0, at=0.15, size=112),
+                  dict(k="italic", t="None of them made it.", s=1, at=0.1)]),
+        # 14 graphic: what the Inuit said
+        dict(say=["Inuit witnesses later described starving men, and said some had eaten the dead.",
+                  "Cut marks found on the bones support their account."],
+             els=[dict(k="label", t="INUIT WITNESSES", s=0, at=0.0),
+                  dict(k="gap", h=20),
+                  dict(k="item", t="STARVING MEN", sub="DESCRIBED TO JOHN RAE, 1854", s=0, at=0.25, mark="none", size=84),
+                  dict(k="item", t="CANNIBALISM", sub="DOUBTED IN BRITAIN AT THE TIME", s=0, at=0.65, mark="none", size=84),
+                  dict(k="gap", h=30),
+                  dict(k="big", t="THE BONES\nAGREE", s=1, at=0.3, size=110, c="accent")]),
+        # 15 medium: men and boats on the ice under a ship (painting)
+        dict(say=["But one question remains.",
+                  "With food for three years, why were so many dead in less than three?"],
+             img=I + "whaling.jpg", img_move=(1.00, 1.12, 0.0, 0.5), sat=0.25, cold=True, gain=0.75, img_dim=0.44,
+             els=[dict(k="big", t="ONE QUESTION", s=0, at=0.2, size=130, c="accent"),
+                  dict(k="italic", t="Food for three years.\nSo why so many dead?", s=1, at=0.05)]),
+        # 16 graphic: the lead theory
+        dict(say=["For years, the leading theory was lead poisoning.",
+                  "A twenty eighteen study found it was not a major cause."],
+             els=[dict(k="label", t="THE LEADING THEORY", s=0, at=0.0),
+                  dict(k="big", t="LEAD POISONING", s=0, at=0.4, size=104),
+                  dict(k="gap", h=40),
+                  dict(k="label", t="A 2018 STUDY", s=1, at=0.0),
+                  dict(k="big", t="NOT A MAJOR\nCAUSE", s=1, at=0.4, size=110, c="accent")]),
+        # 17 wide: a ship half lost in a white storm (painting, about 1845)
+        dict(say=["Scurvy, starvation and cold may all have played a part.",
+                  "No one knows for certain."],
+             img=I + "storm.jpg", img_move=(1.00, 1.10, 0.2, 0.2), sat=0.2, cold=True, gain=0.7, img_dim=0.44,
+             els=[dict(k="label", t="POSSIBLE CAUSES", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="SCURVY", s=0, at=0.05, size=96),
+                  dict(k="big", t="STARVATION", s=0, at=0.3, size=96),
+                  dict(k="big", t="COLD", s=0, at=0.55, size=96)]),
+        # 18 graphic: the wrecks
+        dict(say=["The wreck of Erebus was found in twenty fourteen.",
+                  "Terror was found two years later.",
+                  "Inuit knowledge led searchers to both."],
+             els=[dict(k="label", t="THE WRECKS", s=0, at=0.0),
+                  dict(k="gap", h=20),
+                  dict(k="item", t="2014", sub="EREBUS FOUND", s=0, at=0.3, mark="check", size=96),
+                  dict(k="item", t="2016", sub="TERROR FOUND", s=1, at=0.2, mark="check", size=96),
+                  dict(k="gap", h=24),
+                  dict(k="italic", t="Inuit knowledge led\nsearchers to both.", s=2, at=0.1)]),
+        # 19 close: the masts of a ship lost in fog (photograph, 1890s)
+        dict(say=["But no written record of the final march has ever been found."],
+             img=I + "masts.jpg", img_move=(1.00, 1.10, -0.3, 0.0), sat=0.1, cold=True, gain=0.6, img_dim=0.5,
+             els=[dict(k="label", t="THE FINAL MARCH", s=0, at=0.0, c="ink"),
+                  dict(k="big", t="NO WRITTEN\nRECORD", s=0, at=0.3, size=120)]),
+        # 20 the ending: back to the first painting, framed on the ship; the question, then the follow prompt
+        dict(say=["Two ships.", "One hundred and twenty-nine men.",
+                  "What really happened out on the ice?"],
+             img=I + "pack.jpg", win=((2740, 1220, 960), (2740, 1250, 860)), sat=0.25, cold=True, gain=0.75, img_dim=0.44,
+             els=[dict(k="big", t="TWO SHIPS.", s=0, at=0.1, size=120),
+                  dict(k="italic", t="One hundred and twenty-nine men.", s=1, at=0.1),
+                  dict(k="gap", h=44),
+                  dict(k="italic", t="What do you think\nhappened?", s=2, at=1.04, c="ink", size=72)]),
+    ])

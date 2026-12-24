@@ -136,3 +136,12 @@ on the main hatch, lantern removed, handwriting redrawn, cross-dissolves). Not i
 the daily task skips it and builds episode 5 (2026-12-28). The chat session builds episode 4 drawn in code; Matt reviews
 it before it is scheduled. If it does not pass, the same session cuts a photo version from the same narration for the
 2026-12-25 18:00 slot. Daily task: do not build, schedule or change a `Held` row.
+
+## 2026-12-24: episode 5 built without Unsplash (daily task)
+The Unsplash connector did not connect (HTTP 503 on every attempt), Wikimedia Commons refused three requests (429) and
+the Library of Congress item pages could not be read. Episode 5 (Franklin Expedition, 2026-12-28) therefore uses ten
+public-domain images from the Met's open-access collection (Bradford and Turner paintings, a Currier & Ives print,
+photographs by Talbot (1845), Hayes (about 1859 to 1861) and Peary (1890s)) and three AI illustrations (413 credits),
+all graded to the frost look. 20 shots, 14 on pictures, 6 graphic (one more graphic than the 3 to 5 aimed for, because
+no honest picture existed for the note's wording or the wreck finds). Narration 938 credits. First episode cut mostly
+from period artworks and archive photographs: compare its retention with episodes 2 and 3.
