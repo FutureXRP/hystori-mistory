@@ -158,3 +158,15 @@ script is kept as episodes/ep04_dancing_plague_drawn.py. The 2026-12-23 YouTube 
 quota again and was moved to 2026-12-25 09:00.
 Matt, 16:04: "Yep this version is much better. Schedule it". Photo version scheduled for 2026-12-25 18:00 Central: TikTok
 484863604, YouTube 484863634, Instagram+Facebook 484863658 (media repo commit 803e43c). Row 4 set to Scheduled.
+
+## 2026-12-25: episode 6 built without Unsplash (daily task)
+The Unsplash connector did not connect again (HTTP 503). Episode 6 (The Princes in the Tower, 2026-12-29, sepia) uses
+fifteen public-domain works from the Met's open-access collection (Hollar's etchings of the Tower, Westminster and London,
+a gold coin and a genealogical roll from Edward IV's reign, a Tudor stained-glass badge, an 1845 photograph of the Abbey
+and others) and three AI illustrations (825 credits: the launch discount on images has run out, so 275 each). 23 shots,
+19 on pictures, 4 graphic. Narration 959 credits, 128.8 s; the voice read faster than in episode 5 (about 17 characters
+a second against 14), so two shots run under 4 seconds (17 at 3.4 s and 20 at 3.6 s, cut to cut). New this episode:
+every picture is toned to one sepia in tools/prep_ep06.py before the engine grades it, and the narration was checked
+word for word against the script with ElevenLabs transcription (0 credits). Housekeeping: episodes 2 and 3 confirmed
+published on every platform and set to Posted; the Mary Celeste YouTube post of 2026-12-23 09:00 is still a draft in
+Metricool and was left alone.
