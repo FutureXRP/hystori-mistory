@@ -170,3 +170,7 @@ every picture is toned to one sepia in tools/prep_ep06.py before the engine grad
 word for word against the script with ElevenLabs transcription (0 credits). Housekeeping: episodes 2 and 3 confirmed
 published on every platform and set to Posted; the Mary Celeste YouTube post of 2026-12-23 09:00 is still a draft in
 Metricool and was left alone.
+Episode 6 scheduled for 2026-12-29 18:00 Central: TikTok 485959173, YouTube 485959195, Instagram+Facebook 485959303
+(media repo commit 4e6ad11). Metricool now holds 18 posts dated December 2026; the free plan allows 20 a month, so
+the episodes for 2026-12-30 and 2026-12-31 (three posts each) will not all fit unless Matt changes the plan or the
+count resets differently than expected.
