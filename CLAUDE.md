@@ -284,6 +284,7 @@ Current settings (the starting point, 2026-12-22):
 - Topics: in `queue.csv` order.
 - Ending: follow prompt under the closing question from episode 2 on (episode 1 has none).
 - Opening: case name and mystery in the first sentence and on the first frame, from episode 3 (step 3-open).
+  Tuesday and Thursday episodes from episode 8 use the evidence-first opening (active experiment 2).
 - What to watch each week, by platform (what each one says it ranks on): TikTok completion rate and average watch
   time; YouTube Shorts "viewed vs swiped away" and average percentage viewed (Matt can read these in YouTube
   Studio if Metricool does not return them); Instagram and Facebook average watch time and sends per reach.
@@ -293,8 +294,35 @@ Current settings (the starting point, 2026-12-22):
   it."). The photo format stays the default; the weekly review may schedule graphics-only episodes as a test and may
   change the default on the numbers, without asking him. The craft rules apply to both formats.
 - Active experiments:
-  1. Format test, planned from the week of 2026-12-28: one graphics-only episode a week (the Wednesday episode), the
-     rest photo. Not before then, so that episodes 2 to 4 give a clean read of the craft rules on their own. A
-     graphics-only episode still has 18 to 24 shots and follows every other rule; it skips step 3a. Compare TikTok
-     completion rate and average watch time, and YouTube viewed-vs-swiped, against the photo episodes either side.
-     Decide after four test episodes. Record each one in `growth/log.md`.
+  1. Format test, from the week of 2026-12-28: one graphics-only episode a week (the Wednesday episode: 7, 12, 17,
+     22), the rest photo. A graphics-only episode still has 18 to 24 shots and follows every other rule; it skips
+     step 3a and keeps the standard opening (step 3-open). Compare it with the Monday and Friday photo episodes of
+     the same week on the numbers Metricool actually returns (see "What Metricool returns" below). Decide after four
+     test episodes. Record each one in `growth/log.md`.
+  2. Evidence-first opening, from episode 8 (2026-12-31), added by the weekly review of 2026-12-27. Why: on Facebook
+     the average reel watch time for episodes 1 to 4 was 3 to 22 seconds of about 128, and on Instagram about half
+     of viewers skipped at the start, so the first 15 seconds are where viewers are lost.
+     - Applies to the **Tuesday and Thursday** episodes only. Monday and Friday episodes keep the standard opening
+       and are the comparison; the Wednesday graphics episode keeps the standard opening too, so no episode differs
+       from the standard in more than one way.
+     - What changes: sentence 1 is unchanged (states the mystery, names the case, 14 words or fewer). Sentences 2
+       and 3 are the two strangest verified physical details of the case, what was found rather than background,
+       each 12 words or fewer ("The clock had stopped. One man's coat still hung inside."). Scene-setting (date,
+       place, who they were) starts at sentence 4. Sentences 1, 2 and 3 are each their own shot, 3 to 5 seconds, on
+       three different pictures (wide, object, detail).
+     - What does not change: every detail is in two sources and true as written; no exaggeration; the mid-video
+       line that re-opens the question stays and uses a different detail; length, voice, ending, captions.
+     - Read: Instagram reel view rate and skip rate (IGRE28, IGRE30) and average watch time (IGRE24), Facebook reel
+       average watch time (FBRE13), TikTok views. Decide after four weeks (eight episodes each way).
+     - In each episode's report and in `growth/log.md`, write which opening the episode used.
+- What Metricool returns (checked 2026-12-27), so the daily and weekly runs ask for the right things: TikTok per video
+  gives views, likes, comments, shares (TKPO07 to TKPO10) but nothing for completion rate, watch time or reach on this
+  personal account; YouTube gives daily channel views and subscribers (YTEV02, YTEV01) but no per-video numbers yet;
+  Instagram reels give views, reach, average watch time, view rate and skip rate (IGRE23, IGRE11, IGRE24, IGRE28,
+  IGRE30); Facebook reels give views and average watch time (FBRE10, FBRE13) and no reach.
+- If Metricool refuses a post because the plan's monthly post limit is reached (free plan: 20 a month; 18 were used in
+  December by 2026-12-25): do not retry, do not look for another way to post, and never upgrade. Schedule what fits
+  in this order: TikTok first (most views and followers so far), then YouTube, then Instagram + Facebook. Finish the
+  episode anyway, push the video and cover to the media repo, and give Matt the public URLs and the captions for the
+  platforms that did not fit so he can post them himself. Set the row to `Scheduled` only if at least one platform
+  was scheduled, name the missing platforms in the report and in `growth/log.md`, and notify Matt.

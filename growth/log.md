@@ -174,3 +174,121 @@ Episode 6 scheduled for 2026-12-29 18:00 Central: TikTok 485959173, YouTube 4859
 (media repo commit 4e6ad11). Metricool now holds 18 posts dated December 2026; the free plan allows 20 a month, so
 the episodes for 2026-12-30 and 2026-12-31 (three posts each) will not all fit unless Matt changes the plan or the
 count resets differently than expected.
+
+## 2026-12-27: weekly growth review (first one; this is the baseline)
+
+Numbers, from Metricool only, read 2026-12-27 about 16:50 Central. Five days of posting, 4 episodes out (episode 1 twice).
+Post times in Metricool's analytics are UTC.
+
+| Video (posted, Central) | TikTok views / likes / comments / shares | Instagram views / reach / likes / saves / avg watch s / view rate / skip rate | Facebook views / likes / avg watch s | YouTube |
+|---|---|---|---|---|
+| Ep 1 Mary Celeste, graphics only (12-22 afternoon) | 242 / 13 / 1 / 0 | not posted | 205 / 4 / 22 | listed, no per-video numbers |
+| Ep 1 Mary Celeste, photo re-post (12-22 22:25) | 68 / 2 / 0 / 0 | 44 / 39 / 0 / 0 / 23.2 / 47.4% / 52.6% | 196 / 1 / 14 | listed ("The Mary Celeste   Episode 1", 12-23 08:16), no numbers |
+| Ep 2 Roanoke (12-23 18:00) | 98 / 1 / 1 / 0 | 135 / 107 / 6 / 2 / 268.6 (not believable, see below) / 57.0% / 43.0% | 192 / 1 / 13 | published 12-25 09:00 per the planner; not in the analytics list |
+| Ep 3 Flannan Isles (12-24 18:00) | 200 / 14 / 1 / 0 | 5 / 2 / 0 / 0 / 1.6 / 0% / 100% | 69 / 1 / 13 | listed, no numbers |
+| Ep 4 Dancing Plague (12-25 18:00) | 325 / 23 / 0 / 1 | 146 / 124 / 4 / 0 / 28.2 / 44.4% / 55.6% | 99 / 1 / 3 | published per the planner; not in the analytics list |
+| Total | 933 views, 53 likes | 330 views | 761 views | 202 channel views recorded (25, 10, 167 on 12-22 to 12-24; nothing later yet) |
+
+Followers: TikTok 11 (4 on 12-22), YouTube 5 subscribers (0 on 12-24), Instagram 4 (3 on 12-23), Facebook 3 (2 on 12-23).
+Change since the previous run: none to compare; this is the first weekly section.
+
+What Metricool did not return: TikTok completion rate, watch time, reach and traffic source (all empty; the account is a
+personal one, which Creator Rewards requires, so this stays empty); YouTube per-video views, watch time and likes (empty
+for every video, and two published Shorts are missing from the list); Facebook reel reach (0 for all). YouTube's
+"viewed vs swiped away" is only in YouTube Studio. Instagram's average watch time for episode 2 (268.6 s on a 130 s
+video) cannot be right as an average per view; treated as unreliable.
+
+Findings (sample: 5 posts, 1 to 5 days old, tens to hundreds of views each; none of this is conclusive)
+1. Viewers leave in the first seconds. Facebook average watch time is 13 to 22 s of about 128 s on the four reels with
+   more than a day of data; Instagram reels are skipped by 43 to 56% of viewers and watched 23 to 28 s on average. The
+   ending, the follow prompt and the middle of the script are seen by very few people. The first 15 seconds are the lever.
+2. On TikTok the two episodes with the step 3-open opening (3 and 4: 200 and 325 views, 14 and 23 likes) beat episode 2
+   (98 views, 1 like), and episode 4 is the best video on TikTok and Instagram. Two data points; consistent with the
+   opening rules helping, not proof.
+3. Episode 1 graphics-only against its photo re-post: TikTok 242 against 68 views, Facebook 22 s against 14 s average
+   watch. The re-post was a duplicate of the account's first video, went out at 22:25, and platforms may hold back
+   duplicates, so this does not show graphics beat photos. It is reason enough to run the format test as planned.
+4. Instagram gave episode 3 almost no distribution (5 views, reach 2) between two reels with 135 and 146. Nothing in
+   the post's settings differs except the caption line naming AI illustrations. One case; watch whether episode 5
+   (also three AI illustrations, same line) repeats it before reading anything into it.
+5. Topics, posting time, hashtags, voice, covers, length: no basis to say anything yet. Every episode posted at 18:00
+   with the same voice and the same hashtag pattern, so there is no variation to read.
+6. growth/comments.md holds no viewer requests yet (6 comments in total across platforms; their text is not available
+   through Metricool).
+
+Research this week (what is working for history and mystery short-form)
+- Mostly vendor blogs with no data behind them; listed so the next review does not re-read them. Shortsfast's hook
+  article is an editing example and says no version was tested with viewers
+  (https://shortsfast.com/blog/faceless-shorts-hooks-retention-2026/). Fluxnote's history Shorts guide recommends a new
+  image every 3 to 5 s and Shorts under 60 s, unsourced, and contradicts itself on revenue
+  (https://fluxnote.io/guides/history-facts-shorts-guide). OverseerOS rates historical mysteries "medium-high" with a
+  "risk of sensationalism" and advises 20 to 30 test videos before judging a format, opinion
+  (https://www.overseeros.com/blog/faceless-ai-history-channels).
+- Metricool's newsletter cites its own 2025 study for an average TikTok watch time of 3.75 s
+  (https://newsletter.metricool.com/p/8-ideas-for-your-short-videos-and-a-100-meter-world-record). Vendor data, but it
+  puts this channel's 13 to 28 s on Meta in context: early exits are the norm, and the opening is where to work.
+- Nothing found that justifies changing titles, hashtags, cadence or length this week. The one consistent point across
+  sources and our own numbers is the opening, which is what the new experiment tests.
+- YouTube's policy matters more than any tip: see Monetization below on "inauthentic content".
+
+Changes made to the process (this commit)
+- Growth playbook, active experiment 2: evidence-first opening on Tuesday and Thursday episodes from episode 8
+  (2026-12-31); Monday and Friday keep the standard opening as the comparison; Wednesday stays the graphics-only format
+  test with the standard opening. Expectation: higher Instagram view rate (now 44 to 57%) and Facebook average watch
+  time (now about 13 s) on the Tuesday and Thursday episodes. Decide after four weeks.
+- Growth playbook: experiment 1 (format test) now names its episodes (7, 12, 17, 22) and its comparison episodes.
+- Growth playbook: a list of what Metricool actually returns, and what the daily task does when Metricool's monthly
+  post limit refuses a post (TikTok, then YouTube, then Instagram + Facebook; hand the rest to Matt; no workaround).
+- Not changed, on purpose: queue order (no topic signal yet), voice, length, posting time, hashtags, engine.py, covers.
+  One variable at a time, and two experiments now cover the two questions the data raises.
+
+Experiments running
+1. Format test: graphics-only on Wednesdays, first one episode 7 (D. B. Cooper, 2026-12-30). No result yet.
+2. Evidence-first opening: Tuesday and Thursday from episode 8 (The Voynich Manuscript, 2026-12-31). No result yet.
+Earlier comparisons still to read when numbers exist: craft rules (episode 2 onward against episode 1), period artworks
+(episodes 4 to 6) against stock photographs (episodes 2 and 3).
+
+Holding the channel back (recommendations; nothing bought or changed)
+- Metricool's free plan: 18 of 20 December posts are used. Episode 7 (12-30) needs three and episode 8 (12-31) three
+  more. January has 21 weekdays, 63 posts at three per episode. A daily schedule on four platforms does not fit the free
+  plan in any month. Matt's decision: a paid plan, or fewer platforms, or posting some by hand.
+- The Unsplash connector has failed to connect (HTTP 503) in every session since 2026-12-24, including this one.
+  Episodes 4 to 6 were cut from the Met's open-access collection instead. Matt may need to reconnect it.
+- A stale draft sits in Metricool (YouTube, The Mary Celeste, dated 2026-12-23 09:00, id 482467875). It may count
+  against the monthly limit. Left alone; Matt can delete it.
+
+Recommended edits to published posts (Matt's to make; Metricool cannot edit published posts)
+- YouTube, "The Mary Celeste   Episode 1" (published 2026-12-23): new title
+  "The Mary Celeste: Found Adrift With No One Aboard (1872)". Check its description carries: "Narration and music are
+  AI-generated. Photographs are illustrative and do not show the actual events."
+- TikTok, first Mary Celeste post (2026-12-22), if TikTok still offers "Edit post" on it: new caption
+  "The Mary Celeste: a ship found sailing in 1872 with no one aboard. Narration and music are AI-generated.
+  #maryceleste #history #unsolvedmysteries"
+- Facebook, first Mary Celeste reel (2026-12-22): new caption "The Mary Celeste: in 1872 a ship was found sailing the
+  Atlantic with no one aboard. The cargo was there. The food was there. Ten people were not. What do you think
+  happened? Narration and music are AI-generated. #maryceleste #history #unsolvedmysteries"
+- YouTube Studio: confirm the Roanoke Short (2026-12-25 09:00) and the Dancing Plague Short (2026-12-25 18:00) are
+  public; Metricool's planner says published but its analytics does not list them yet.
+
+## Monetization
+Kept current by the weekly review. Official requirements last checked 2026-12-27; re-check monthly (next: late January
+2027). Channel numbers are from the 2026-12-27 table. No program's requirements are met.
+
+| Platform, program | Official requirements (source, date read) | AI-narrated content | Channel now |
+|---|---|---|---|
+| YouTube Partner Program, expanded tier (fan funding, Shopping) | 500 subscribers, 3 public uploads in the last 90 days, and 3,000 watch hours in 12 months or 3 million Shorts views in 90 days; 2-Step Verification; an AdSense for YouTube account; available country; follow the monetization policies (https://support.google.com/youtube/answer/13429240, read 2026-12-27) | See below | 5 subscribers; 5 uploads; about 200 views recorded |
+| YouTube Partner Program, ad revenue | 1,000 subscribers and 4,000 watch hours in 12 months or 10 million Shorts views in 90 days; 18 or older (same page and https://support.google.com/youtube/answer/72857) | See below | 5 subscribers |
+| TikTok Creator Rewards Program | 18 or older, 10,000 followers, 100,000 views in the last 30 days, a personal account in good standing, original videos over one minute (https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program, dated 2024-03-18, read 2026-12-27). TikTok's current help page and program terms refuse automated reading, so today's wording is unverified: Matt can read it in the app under Creator tools. | Nothing on the page read | 11 followers; 933 views in 30 days; videos are 2 minutes; personal account (keep it personal: a Business account is not eligible) |
+| Facebook Content Monetization | Invite-only, no thresholds published; pays on reels, photos, text posts and stories; interest can be registered in the Page's Professional dashboard, Monetization tab, "Content Monetization" (https://creators.facebook.com/tools/facebook-content-monetization, read 2026-12-27) | Nothing on the page read | 3 followers; 761 reel views; no invitation |
+| Facebook Creator Fast Track | 20,000 or more followers on Instagram, TikTok or YouTube, 18 or older, US, Canada, UK or Australia, original content, and the Page must not have posted 6 reels in the past 180 days (https://creators.facebook.com/creator-fast-track, read 2026-12-27) | Nothing on the page read | Not eligible (followers; and the Page passes 6 reels this week) |
+| Instagram (Subscriptions, Gifts, bonuses) | Could not be verified: Instagram's help pages returned only stubs or refused automated reading (help.instagram.com/427415519366046, help.instagram.com/738469380549477, tried 2026-12-27). Requirements unknown from official text. | Unknown | 4 followers |
+
+How YouTube treats AI-assisted content (https://support.google.com/youtube/answer/1311392, read 2026-12-27): the
+"inauthentic content" policy excludes "AI-generated content made with generic or unoriginal templates giving the
+impression of mass production", and the reused-content policy excludes readings of material the channel did not
+create. Using AI for parts of an original video is allowed. The page has no rule against AI narration as such. What
+this means here: a daily series made to one template is the kind of channel that policy is aimed at unless each
+episode is plainly original work, so the things that protect a future application are the ones already in the
+runbook (researched original scripts, sources per episode, a different look each day, real archive images). Worth
+keeping in mind before any change that makes episodes more alike. YouTube also says updated Partner Program terms
+apply from 2027-02-01 (https://support.google.com/youtube/answer/72857); re-read at the next monthly check.
