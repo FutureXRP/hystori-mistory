@@ -69,7 +69,9 @@ time for its slot, report it and let the slot slip rather than post a weak one.
    18 to 24 scenes of one to three sentences each (craft rule 1). First sentence is the hook. Last scene asks the viewer what they think happened.
    `EP = dict(number=N, theme="...", title="...", header="HYSTORI MISTORY", scenes=[dict(say=[...], els=[...]), ...])`.
    Element kinds: label, big, italic, rule, gap, item, count, dots, motif. Motifs: ship, pines, palisade, tree,
-   houses, cross, paths. Add a new motif function to `MOTIFS` in `engine.py` when a case needs its own picture.
+   houses, cross, paths, and (from episode 7) jet, storm, chutes, ticket, glass, note, case, tie, river, route.
+   Add a new motif function to `MOTIFS` in `engine.py` when a case needs its own picture. A graphics-only episode sets
+   `center=True` in `EP` so each scene's stack sits in the middle of the safe area (`ep07_db_cooper.py` is the example).
    `header` is optional; without it the header reads "UNSOLVED".
 3-open. **The opening** (from the 2026-12-22 research in `growth/log.md`: every platform decides in the first seconds
    whether to keep showing a video, and TikTok search reads spoken words, on-screen text and the caption).

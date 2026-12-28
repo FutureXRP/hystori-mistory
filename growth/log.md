@@ -301,3 +301,14 @@ description, AI-label reminder) in its session and sets the row to `Delivered`; 
 Episodes 5 and 6 stay scheduled in Metricool (12-28 and 12-29, 18:00). Analytics still come from Metricool.
 For the weekly review: posting time now varies with when Matt posts, so read each video's real post time from
 Metricool before comparing episodes, and the AI labels depend on him switching them on at upload.
+
+## 2026-12-28: episode 7 built, first graphics-only episode of the format test (daily task)
+D. B. Cooper, for 2026-12-30 18:00 Central. Graphics-only (active experiment 1), standard opening. 24 shots, none on
+photographs; every picture is drawn by the engine (ten new motifs: jet, ticket, glass, note, case, chutes, route, storm,
+tie, river; `center=True` centres each stack). Narration 965 credits, 130.6 s, checked word for word against the script
+with ElevenLabs transcription (0 credits); video 137.9 s, 53 MB. Longest hold 8.4 s; three shots run under 4 s (10 at
+3.7 s, 14 at 3.0 s, 19 at 3.8 s) because their sentences are short. No CRAFT warnings. Scene 1 is a drawn scene, not an
+image scene, because the format has no images; the case name and the mystery are still on the first frame.
+Delivered to Matt to post by hand (media repo commit dc0c376); row 7 is `Delivered`. Compare with episode 5 (Monday,
+photo) and episode 9 (Friday, photo). Housekeeping: episode 4 confirmed published on all four platforms, set to Posted;
+episode 5 is still pending in Metricool for 18:00 today.

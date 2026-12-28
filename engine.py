@@ -6,7 +6,7 @@
 
 Episode file defines EP = dict(number=2, theme="timber", title="...", scenes=[ dict(say=[...], els=[...]), ... ])
 Each element: dict(k=kind, s=sentence index in the scene, at=0..1 position inside that sentence, ...).
-Kinds: label, big, italic, rule, gap, item, count, dots, motif.
+Kinds: label, big, italic, rule, gap, item, count (pre="$", comma=True for money), dots, motif.
 """
 import sys, os, json, math, subprocess, importlib.util
 import numpy as np, cv2
@@ -248,7 +248,251 @@ def m_paths(fr, t, y, h, env):
     lab = T(env["opts"].get("origin", ""), 30, th["dim"], th["mono_b"], 4)
     blit(fr, lab, cx + 34, cy - lab.shape[0] / 2, k)
 
-MOTIFS = dict(ship=m_ship, pines=m_pines, palisade=m_palisade, tree=m_tree, houses=m_houses, cross=m_cross, paths=m_paths)
+# ------------------------------------------------------------------ motifs added for episode 7 (D. B. Cooper)
+_spr = {}
+def sprite(key, w, h, fn, S=3):
+    """An RGBA sprite drawn once at S times its size with PIL and reduced, so edges are clean."""
+    if key not in _spr:
+        im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0)); fn(ImageDraw.Draw(im), S, im)
+        _spr[key] = np.array(im.resize((w, h), Image.LANCZOS))
+    return _spr[key]
+
+def spin(img, ang, z=1.0, pivot=None):
+    h, w = img.shape[:2]; c = pivot or (w / 2, h / 2)
+    return cv2.warpAffine(img, cv2.getRotationMatrix2D(c, ang, z), (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+
+def streaks(fr, t, y, h, th, n=12, speed=1.0, seed=5, op=1.0):
+    """Thin cloud lines sliding left, so a still silhouette reads as flying."""
+    rng = np.random.default_rng(seed); col = mix(th["bot"], th["line"], 0.62)
+    for i in range(n):
+        L = rng.uniform(70, 260); v = rng.uniform(150, 420) * speed; yy = y + rng.uniform(0.04, 0.96) * h; x0 = rng.uniform(0, W + 500)
+        x = (x0 - v * t) % (W + 500) - 250
+        line(fr, (x, yy), (x + L, yy), col, 2, op * (0.45 + 0.5 * rng.uniform()))
+
+def jet_sprite(th, stairs=0):
+    ink = th["ink"] + (255,); dim = mix(th["bot"], th["ink"], 0.58) + (255,); hole = mix(th["top"], th["bot"], 0.4) + (255,)
+    def fn(d, S, im):
+        P = lambda pts: [(x * S, y * S) for x, y in pts]
+        if stairs:   # the aft airstair under the tail, lowered in ten steps
+            k = stairs / 10.0; ex, ey = 250 - 86 * k, 232 + 104 * k
+            d.line(P([(252, 228), (ex, ey)]), fill=dim, width=9 * S); d.line(P([(238, 214), (ex - 12, ey - 16)]), fill=dim, width=3 * S)
+        d.polygon(P([(610, 228), (470, 228), (318, 300), (372, 302)]), fill=dim)                     # near wing, swept
+        d.rounded_rectangle((180 * S, 172 * S, 846 * S, 238 * S), radius=33 * S, fill=ink)          # fuselage
+        d.polygon(P([(820, 172), (880, 178), (926, 196), (942, 210), (918, 226), (826, 238)]), fill=ink)   # nose
+        d.polygon(P([(214, 172), (96, 184), (66, 196), (96, 206), (214, 234)]), fill=ink)            # tail cone
+        d.polygon(P([(176, 178), (310, 178), (180, 54), (112, 54)]), fill=ink)                       # fin
+        d.polygon(P([(58, 46), (200, 46), (224, 62), (94, 62)]), fill=ink)                           # T-tail
+        d.polygon(P([(262, 176), (340, 176), (314, 150), (256, 146)]), fill=ink)                     # centre intake
+        d.rounded_rectangle((196 * S, 164 * S, 336 * S, 202 * S), radius=18 * S, fill=dim)          # side engine
+        d.ellipse((322 * S, 166 * S, 340 * S, 200 * S), fill=hole)
+        for x in range(376, 800, 22): d.rounded_rectangle((x * S, 192 * S, (x + 9) * S, 204 * S), radius=4 * S, fill=hole)
+        d.polygon(P([(872, 188), (900, 194), (916, 206), (876, 204)]), fill=hole)                    # flight deck
+    return sprite(("jet", th["ink"], stairs), 1000, 400, fn)
+
+def m_jet(fr, t, y, h, env):
+    """A three-engine T-tail airliner in profile. opts: now (already there on the first frame), scale, x, yoff, drift (px/s), climb (degrees), flip, stairs (lowered at ev[0])."""
+    th = env["th"]; o = env["opts"]; u = t - env["on"]; k = 1.0 if o.get("now") else ease(u / 0.9)
+    streaks(fr, t, y, h, th, o.get("lines", 12), o.get("speed", 1.0), o.get("seed", 5), k)
+    st = 0
+    if o.get("stairs"):
+        ev = env["ev"][0] if env["ev"] else env["on"]; st = int(round(10 * ease((t - ev) / 1.6)))
+    img = jet_sprite(th, st); z = o.get("scale", 0.9)
+    ang = o.get("climb", 0.0) + 0.7 * math.sin(t * 0.9)
+    img = spin(img, ang, z)
+    if o.get("flip"): img = np.ascontiguousarray(img[:, ::-1])
+    x = CX - img.shape[1] / 2 + o.get("x", 0) + o.get("drift", 14) * (u - 2.5) + (1 - k) * (-160 if not o.get("flip") else 160)
+    yy = y + h / 2 - img.shape[0] / 2 + o.get("yoff", 0) + 6 * math.sin(t * 0.8) - o.get("rise", 0) * u
+    blit(fr, img, x, yy, k * o.get("op", 1.0))
+
+def m_storm(fr, t, y, h, env):
+    """Night and rain; the jet leaves at the top and, from ev[0], a small figure falls away from it."""
+    th = env["th"]; o = env["opts"]; u = t - env["on"]; k = ease(u / 0.8)
+    rng = np.random.default_rng(int(t * 30)); rc = mix(th["bot"], th["ink"], 0.30)
+    for _ in range(80):
+        x = rng.integers(-100, W + 100); yy = rng.integers(y, y + h - 70)
+        line(fr, (x, yy), (x - 24, yy + 64), rc, 2, 0.6 * k)
+    img = spin(jet_sprite(th, 10), 0.6 * math.sin(t), 0.46)
+    blit(fr, img, CX - 330 + 46 * u, y - 60, k * clamp(1.25 - u / 7.0))
+    ev = env["ev"][0] if env["ev"] else env["on"]; f = t - ev
+    if f > 0:
+        def fig(d, S, im):
+            c = th["ink"] + (255,)
+            d.ellipse((30 * S, 4 * S, 46 * S, 20 * S), fill=c)
+            d.polygon([(p * S, q * S) for p, q in [(28, 22), (48, 22), (52, 58), (24, 58)]], fill=c)
+            d.line([(28 * S, 26 * S), (8 * S, 6 * S)], fill=c, width=7 * S); d.line([(48 * S, 26 * S), (68 * S, 8 * S)], fill=c, width=7 * S)
+            d.line([(30 * S, 56 * S), (20 * S, 92 * S)], fill=c, width=8 * S); d.line([(46 * S, 56 * S), (58 * S, 90 * S)], fill=c, width=8 * S)
+            d.rounded_rectangle((26 * S, 60 * S, 50 * S, 80 * S), radius=5 * S, fill=th["accent"] + (255,))   # the money bag, tied at his waist
+        g = spin(sprite(("faller", th["ink"]), 76, 100, fig), 14 * math.sin(f * 2.1) - 8); g = cv2.resize(g, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_LINEAR)
+        fy = y + 150 + (h - 330) * (1 - math.exp(-f / 2.6)); fx = CX - 150 - 70 * (1 - math.exp(-f / 2.0))
+        blit(fr, g, fx, fy, ease(f / 0.3))
+
+def m_chutes(fr, t, y, h, env):
+    """n parachutes in a row, opening one after another."""
+    th = env["th"]; o = env["opts"]; n = o.get("n", 4); bg = mix(th["top"], th["bot"], 0.4) + (255,)
+    def fn(d, S, im):
+        c = th["ink"] + (255,); dimc = mix(th["bot"], th["ink"], 0.6) + (255,)
+        for xx in (14, 58, 100, 142, 186): d.line([(xx * S, 96 * S), (100 * S, 226 * S)], fill=dimc, width=2 * S)
+        d.pieslice((10 * S, 10 * S, 190 * S, 190 * S), 180, 360, fill=c)
+        for i in range(4): d.ellipse(((10 + i * 45 + 3) * S, 84 * S, (10 + (i + 1) * 45 - 3) * S, 116 * S), fill=(0, 0, 0, 0))
+        for xx in (55, 100, 145): d.arc(((xx - 90) * S, 10 * S, (xx + 90) * S, 190 * S), 250 if xx < 100 else 270, 270 if xx <= 100 else 290, fill=dimc, width=2 * S)
+        d.rounded_rectangle((88 * S, 224 * S, 112 * S, 254 * S), radius=4 * S, fill=th["accent"] + (255,))
+    sp = sprite(("chute", th["ink"]), 200, 262, fn); pitch = (W - 200) / n
+    for i in range(n):
+        k = ease((t - env["on"] - i * 0.22) / 0.5)
+        if k <= 0: continue
+        z = (0.55 + 0.45 * k) * o.get("scale", 0.92); img = spin(sp, 3.5 * math.sin(t * 1.1 + i * 1.3), z, (100, 20))
+        blit(fr, img, 100 + pitch * (i + 0.5) - 100, y + (h - 262) / 2 + 6 * math.sin(t * 0.9 + i), k)
+
+def m_ticket(fr, t, y, h, env):
+    """A plain airline ticket in the episode's own typefaces (a reconstruction, not a copy of the original)."""
+    th = env["th"]; o = env["opts"]; paper = mix(th["bot"], th["ink"], 0.90); dark = mix(th["bot"], th["top"], 0.6)
+    def fn(d, S, im):
+        d.rounded_rectangle((6 * S, 6 * S, 814 * S, 334 * S), radius=18 * S, fill=paper + (255,))
+        for yy in range(16, 330, 18): d.line([(606 * S, yy * S), (606 * S, (yy + 9) * S)], fill=dark + (255,), width=2 * S)
+        for cy in (6, 334): d.ellipse(((606 - 16) * S, (cy - 16) * S, (606 + 16) * S, (cy + 16) * S), fill=(0, 0, 0, 0))
+        mono = font(th["mono_b"], 22 * S); disp = font(th["display"], 50 * S); small = font(th["mono"], 20 * S)
+        d.text((40 * S, 34 * S), o.get("head", "PASSENGER TICKET"), font=mono, fill=dark + (255,))
+        d.line([(40 * S, 74 * S), (570 * S, 74 * S)], fill=dark + (255,), width=2 * S)
+        d.text((40 * S, 92 * S), "FROM", font=small, fill=dark + (255,)); d.text((40 * S, 116 * S), o.get("a", "PORTLAND"), font=disp, fill=dark + (255,))
+        d.text((40 * S, 198 * S), "TO", font=small, fill=dark + (255,)); d.text((40 * S, 222 * S), o.get("b", "SEATTLE"), font=disp, fill=dark + (255,))
+        d.text((636 * S, 60 * S), "FLIGHT", font=small, fill=dark + (255,)); d.text((636 * S, 84 * S), o.get("flight", "305"), font=disp, fill=dark + (255,))
+        d.text((636 * S, 196 * S), "DATE", font=small, fill=dark + (255,)); d.text((636 * S, 224 * S), o.get("date", "NOV 24"), font=font(th["mono_b"], 30 * S), fill=dark + (255,))
+        tag = o.get("tag", "ONE WAY"); f2 = font(th["mono_b"], 30 * S); tw = f2.getlength(tag)
+        d.rounded_rectangle((570 * S - tw - 40 * S, 226 * S, 570 * S, 286 * S), radius=8 * S, outline=th["accent"] + (255,), width=4 * S)
+        d.text((570 * S - tw - 20 * S, 238 * S), tag, font=f2, fill=th["accent"] + (255,))
+    sp = sprite(("ticket", th["ink"], tuple(sorted((a, str(b)) for a, b in o.items() if a in ("a", "b", "flight", "date", "tag", "head")))), 820, 340, fn)
+    k = ease((t - env["on"]) / 0.7); img = spin(sp, -3.0 + 0.5 * math.sin(t * 0.7) + (1 - k) * 5, 1.0)
+    blit(fr, img, CX - 410 + (1 - k) * 140, y + (h - 340) / 2, k)
+
+def m_glass(fr, t, y, h, env):
+    th = env["th"]
+    def fn(d, S, im):
+        c = th["ink"] + (255,); liq = mix(th["bot"], th["accent"], 0.55) + (255,); ice = mix(th["bot"], th["ink"], 0.75) + (255,)
+        P = lambda pts: [(x * S, y * S) for x, y in pts]
+        d.polygon(P([(52, 150), (208, 150), (196, 272), (64, 272)]), fill=liq)
+        for (cx, cy, a) in [(104, 176, 12), (156, 190, -16), (128, 226, 6)]:
+            r = 26; pts = [(cx + r * math.cos(math.radians(a + q)), cy + r * math.sin(math.radians(a + q))) for q in (45, 135, 225, 315)]
+            d.line(P(pts + pts[:1]), fill=ice, width=4 * S, joint="curve")
+        d.line(P([(40, 30), (62, 282), (198, 282), (220, 30)]), fill=c, width=7 * S, joint="curve")
+        d.line(P([(60, 290), (200, 290)]), fill=c, width=7 * S)
+    k = ease((t - env["on"]) / 0.6); sp = sprite(("glass", th["ink"]), 260, 310, fn)
+    blit(fr, sp, CX - 130, y + (h - 310) / 2 + (1 - k) * 24, k)
+
+def m_note(fr, t, y, h, env):
+    """A folded slip of paper; the handwriting is drawn as strokes, not words, because the note's wording was not kept."""
+    th = env["th"]; paper = mix(th["bot"], th["ink"], 0.90); dark = mix(th["bot"], th["top"], 0.6); u = t - env["on"]; k = ease(u / 0.6)
+    q = min(20, int(clamp(u / 1.8) * 20))
+    def fn(d, S, im):
+        d.polygon([(p * S, r * S) for p, r in [(10, 10), (600, 10), (600, 330), (10, 330)]], fill=paper + (255,))
+        d.line([(305 * S, 10 * S), (305 * S, 330 * S)], fill=mix(paper, dark, 0.22) + (255,), width=3 * S)
+        rng = np.random.default_rng(3); done = 0
+        for row in range(4):
+            x = 56
+            for wd in range(5):
+                if done >= q: return
+                L = rng.uniform(50, 110)
+                if row == 3 and wd > 2: break
+                pts = [((x + i) * S, (78 + row * 62 + 9 * math.sin(i / 5.0 + wd) * (0.6 + 0.4 * math.sin(i / 2.3))) * S) for i in range(0, int(L), 3)]
+                d.line(pts, fill=dark + (255,), width=4 * S, joint="curve"); x += L + 26; done += 1
+    sp = sprite(("note", th["ink"], q), 610, 340, fn)
+    blit(fr, spin(sp, 3.5 + (1 - k) * 6), CX - 305, y + (h - 340) / 2 + (1 - k) * 30, k)
+
+def m_case(fr, t, y, h, env):
+    """An open briefcase: red sticks appear one by one from ev[0], then the wires."""
+    th = env["th"]; u = t - env["on"]; k = ease(u / 0.7); ev = env["ev"][0] if env["ev"] else env["on"] + 0.6
+    n = int(clamp((t - ev) / 1.0) * 8); wires = t - ev > 1.1
+    def fn(d, S, im):
+        c = th["ink"] + (255,); body = mix(th["bot"], th["ink"], 0.20) + (255,); lid = mix(th["bot"], th["ink"], 0.12) + (255,); dimc = mix(th["bot"], th["ink"], 0.55) + (255,)
+        P = lambda pts: [(x * S, y * S) for x, y in pts]
+        d.polygon(P([(70, 30), (610, 30), (640, 210), (40, 210)]), fill=lid, outline=c); d.line(P([(70, 30), (610, 30), (640, 210), (40, 210), (70, 30)]), fill=c, width=5 * S, joint="curve")
+        d.rounded_rectangle((40 * S, 210 * S, 640 * S, 440 * S), radius=14 * S, fill=body, outline=c, width=5 * S)
+        d.rounded_rectangle((290 * S, 440 * S, 390 * S, 466 * S), radius=10 * S, outline=c, width=5 * S)
+        d.rounded_rectangle((500 * S, 262 * S, 600 * S, 390 * S), radius=8 * S, fill=dimc)                    # battery
+        d.rectangle((520 * S, 250 * S, 536 * S, 262 * S), fill=c); d.rectangle((564 * S, 250 * S, 580 * S, 262 * S), fill=c)
+        for i in range(n):
+            x = 78 + i * 50
+            d.rounded_rectangle((x * S, 250 * S, (x + 36) * S, 410 * S), radius=10 * S, fill=th["accent"] + (255,))
+            d.line([((x + 18) * S, 250 * S), ((x + 18) * S, 236 * S)], fill=c, width=3 * S)
+        if n >= 8:
+            d.rectangle((70 * S, 318 * S, 472 * S, 334 * S), fill=mix(th["bot"], th["ink"], 0.8) + (255,))
+        if wires:
+            for i, tx in ((1, 528), (6, 572)):
+                x0 = 96 + i * 50; pts = [((x0 + (tx - x0) * s) * S, (236 - 60 * math.sin(math.pi * s) * (1.0 if i == 1 else 0.6) + 14 * s) * S) for s in np.linspace(0, 1, 30)]
+                d.line(pts, fill=c, width=4 * S, joint="curve")
+    sp = sprite(("case", th["ink"], n, wires), 680, 480, fn)
+    blit(fr, sp, CX - 340, y + (h - 480) / 2 + (1 - k) * 30, k)
+
+def m_tie(fr, t, y, h, env):
+    th = env["th"]
+    def fn(d, S, im):
+        c = th["ink"] + (255,); fill = mix(th["bot"], th["ink"], 0.16) + (255,); P = lambda pts: [(x * S, y * S) for x, y in pts]
+        d.line(P([(96, 26), (96, 8), (144, 8), (144, 26)]), fill=mix(th["bot"], th["ink"], 0.7) + (255,), width=6 * S, joint="curve")   # the clip
+        blade = [(98, 92), (142, 92), (178, 470), (120, 560), (62, 470)]; knot = [(78, 24), (162, 24), (142, 92), (98, 92)]
+        d.polygon(P(blade), fill=fill); d.polygon(P(knot), fill=fill)
+        for i in range(-2, 16):
+            y0 = 110 + i * 34; d.line(P([(40, y0 + 60), (200, y0)]), fill=mix(th["bot"], th["ink"], 0.26) + (255,), width=5 * S)
+        mask = Image.new("L", im.size, 0); md = ImageDraw.Draw(mask); md.polygon(P(blade), fill=255); md.polygon(P(knot), fill=255); md.line(P([(96, 26), (96, 8), (144, 8), (144, 26)]), fill=255, width=8 * S)
+        im.putalpha(Image.composite(im.getchannel("A"), Image.new("L", im.size, 0), mask))
+        d2 = ImageDraw.Draw(im); d2.line(P(blade + blade[:1]), fill=c, width=5 * S, joint="curve"); d2.line(P(knot + knot[:1]), fill=c, width=5 * S, joint="curve")
+    k = ease((t - env["on"]) / 0.7); sp = sprite(("tie", th["ink"]), 240, 580, fn); z = env["opts"].get("scale", 1.0)
+    img = spin(sp, 2.2 * math.sin(t * 0.9) + (1 - k) * 8, z, (120, 10))
+    blit(fr, img, CX - 120, y + (h - 580) / 2, k)
+
+def bill_sprite(th):
+    def fn(d, S, im):
+        paper = mix(th["bot"], th["ink"], 0.62) + (255,); dark = mix(th["bot"], th["top"], 0.6) + (255,)
+        d.rounded_rectangle((4 * S, 4 * S, 296 * S, 136 * S), radius=6 * S, fill=paper)
+        d.rectangle((16 * S, 16 * S, 284 * S, 124 * S), outline=dark, width=3 * S)
+        d.ellipse((112 * S, 30 * S, 188 * S, 110 * S), outline=dark, width=3 * S)
+        f = font(th["display"], 30 * S)
+        for xy in ((28, 22), (232, 22), (28, 82), (232, 82)): d.text((xy[0] * S, xy[1] * S), "20", font=f, fill=dark)
+    return sprite(("bill", th["ink"]), 300, 140, fn)
+
+def m_river(fr, t, y, h, env):
+    """A river and its sandy bank; from ev[0] three bundles of twenties show half-buried in the bank."""
+    th = env["th"]; u = t - env["on"]; k = ease(u / 0.8); ev = env["ev"][0] if env["ev"] else env["on"] + 0.8
+    waves(fr, t * 0.7, y + 20, 5, 44, 8, mix(th["bot"], th["line"], 0.8 * k))
+    gy = y + h - 120; sand = mix(th["bot"], th["ink"], 0.34)
+    sp = bill_sprite(th)
+    for i, (cx, ang, dy) in enumerate([(300, -24, 0), (560, 12, -6), (800, -8, 4)]):
+        kk = ease((t - ev - i * 0.3) / 0.6)
+        if kk <= 0: continue
+        pad = np.zeros((340, 340, 4), np.uint8); pad[100:240, 20:320] = sp; img = spin(pad, ang)
+        cut = int(170 + 62 - 54 * kk + dy); img = img.copy(); img[cut:] = 0
+        blit(fr, img, cx - 170, gy - cut, 1.0)
+    rng = np.random.default_rng(9); xs = np.arange(-20, W + 40, 30); ys = gy + 5 * np.sin(xs / 140.0) + rng.uniform(-2, 2, len(xs))
+    cv2.polylines(fr, [np.stack([xs, ys], 1).astype(np.int32).reshape(-1, 1, 2)], False, sand, 4, cv2.LINE_AA)
+    for _ in range(46):
+        x = rng.uniform(30, W - 30); yy = gy + rng.uniform(16, 110)
+        line(fr, (x, yy), (x + rng.uniform(8, 26), yy), mix(th["bot"], th["ink"], 0.22), 2, k)
+
+def m_route(fr, t, y, h, env):
+    """A flight path drawn to rough scale: opts stops=[(label, frac_down, frac_right, note)], the line grows from ev[0]."""
+    th = env["th"]; o = env["opts"]; u = t - env["on"]; k = ease(u / 0.6); ev = env["ev"][0] if env["ev"] else env["on"] + 0.4
+    stops = o["stops"]; x0 = CX - o.get("w", 380) / 2 + o.get("x", 0); pts = [(x0 + fx * o.get("w", 380), y + 30 + fy * (h - 90)) for _, fy, fx, _ in stops]
+    g = ease((t - ev) / o.get("dur", 2.4)); total = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])); need = g * total
+    for a, b in zip(pts, pts[1:]):
+        L = math.dist(a, b)
+        if need <= 0: break
+        f = min(1.0, need / L); e = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f); dashed(fr, a, e, th["accent"], 5, 1.0, 26); need -= L
+        if f >= 1.0 and b is pts[-1]:
+            ang = math.atan2(b[1] - a[1], b[0] - a[0])
+            for da in (2.6, -2.6): line(fr, b, (b[0] + math.cos(ang + da) * 34, b[1] + math.sin(ang + da) * 34), th["accent"], 5)
+    acc = 0.0
+    for i, ((label, fy, fx, note), p) in enumerate(zip(stops, pts)):
+        if i: acc += math.dist(pts[i - 1], p)
+        kk = k if i == 0 else ease((g * total - acc + 30) / 60.0)
+        if kk <= 0: continue
+        if i < len(pts) - 1: cv2.circle(fr, (int(p[0]), int(p[1])), int(15 * kk), th["ink"], -1, cv2.LINE_AA)
+        lab = T(label, 36, th["ink"], th["mono_b"], 4); side = o.get("side", "right")
+        lx = p[0] + 40 if side == "right" else p[0] - 40 - lab.shape[1]
+        blit(fr, lab, lx, p[1] - lab.shape[0] / 2 - (14 if note else 0), kk)
+        if note:
+            nb = T(note, 26, th["dim"], th["mono"], 3); blit(fr, nb, p[0] + 40 if side == "right" else p[0] - 40 - nb.shape[1], p[1] + 8, kk)
+
+MOTIFS = dict(ship=m_ship, pines=m_pines, palisade=m_palisade, tree=m_tree, houses=m_houses, cross=m_cross, paths=m_paths,
+              jet=m_jet, storm=m_storm, chutes=m_chutes, ticket=m_ticket, glass=m_glass, note=m_note, case=m_case, tie=m_tie,
+              river=m_river, route=m_route)
 
 # ------------------------------------------------------------------ layout + drawing
 X0 = 116  # left margin for left-aligned themes
@@ -360,6 +604,10 @@ class Episode:
             s["a"] = 0.0 if j == 0 else (self.scenes[j - 1]["times"][-1][1] + s["times"][0][0]) / 2
             s["b"] = dur if j == len(self.scenes) - 1 else (s["times"][-1][1] + self.scenes[j + 1]["times"][0][0]) / 2
             y = s["spec"].get("top", 380)
+            if ep.get("center") and "top" not in s["spec"]:   # graphics-only episodes: centre each stack in the safe area
+                tot = sum(el_height(e, self.th) for e in s["spec"]["els"]); y = int(max(330, 900 - tot / 2))
+                if j == len(self.scenes) - 1: y = int(max(330, min(y, 1380 - tot)))
+                s["spec"]["top"] = y
             for e in s["spec"]["els"]:
                 e["_y"] = y; y += el_height(e, self.th)
                 e["_t"] = self.when(s, e.get("s", 0), e.get("at", 0.0))
@@ -441,12 +689,12 @@ class Episode:
                     if b > 0: line(fr, (mx + 54, my), (mx + 54 - 54 * b, my + 54 * b), th["accent"], 7)
             elif kind == "count":
                 p = ease((t - e["_t"]) / e.get("dur", 1.2)); v = int(round(e["a"] + (e["b"] - e["a"]) * p))
-                self.place(fr, T(str(v), int(e.get("size", 300) * ds), col(e), th["display"], 4), y, k, rise)
+                self.place(fr, T(e.get("pre", "") + (f"{v:,}" if e.get("comma") else str(v)), int(e.get("size", 300) * ds), col(e), th["display"], 4), y, k, rise)
             elif kind == "dots":
                 cols = e.get("cols", 23); pitch = e.get("pitch", 38); r = e.get("r", 11); n = e["n"]
                 x0 = X0 + r if left else CX - (cols - 1) * pitch / 2
                 for i in range(n):
-                    kd = clamp((t - e["_t"] - i * 0.008) / 0.25)
+                    kd = clamp((t - e["_t"] - i * e.get("step", 0.008)) / 0.25)
                     if kd <= 0: continue
                     out = clamp((t - e.get("_out", 1e9) - i * e.get("out_step", 0.018)) / 0.3)
                     c = mix(th["ink"], mix(th["bot"], th["ink"], 0.14), out)
