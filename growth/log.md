@@ -292,3 +292,12 @@ episode is plainly original work, so the things that protect a future applicatio
 runbook (researched original scripts, sources per episode, a different look each day, real archive images). Worth
 keeping in mind before any change that makes episodes more alike. YouTube also says updated Partner Program terms
 apply from 2027-02-01 (https://support.google.com/youtube/answer/72857); re-read at the next monthly check.
+
+## 2026-12-28: Matt posts by hand from episode 7
+Matt, replying to the weekly review's note that the free Metricool plan cannot hold a daily schedule: "Okay, I can post
+to all channels. Just create the videos and post text here and I'll post them". Read as: all four platforms, every
+episode from 7 on. The daily task now delivers the video, cover and a posting sheet (captions, YouTube title and
+description, AI-label reminder) in its session and sets the row to `Delivered`; it no longer schedules in Metricool.
+Episodes 5 and 6 stay scheduled in Metricool (12-28 and 12-29, 18:00). Analytics still come from Metricool.
+For the weekly review: posting time now varies with when Matt posts, so read each video's real post time from
+Metricool before comparing episodes, and the AI labels depend on him switching them on at upload.

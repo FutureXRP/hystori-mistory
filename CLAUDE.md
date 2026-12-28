@@ -11,7 +11,7 @@ Handle on every platform: **hystorimistory**. Schedule: one episode every weekda
 - `episodes/epNN_slug.py`: one file per episode. `ep01_mary_celeste.py` is the template to copy
   (photo scenes, a sea scene, two graphic scenes, the ending). `ep02_roanoke_photos.py` is episode 2 as posted.
 - `queue.csv`: the 100-topic queue (through 2027-05-10) (no, post date, mystery, year, status, look, hook). Update `status` as episodes move
-  Queued -> Ready -> Scheduled -> Posted. Mirror of the Sheet at https://claude.ai/artifact/5tQchSMDmUCxFgSVDCubRp.
+  Queued -> Ready -> Delivered (handed to Matt to post; Scheduled for episodes 1 to 6) -> Posted. Mirror of the Sheet at https://claude.ai/artifact/5tQchSMDmUCxFgSVDCubRp.
 - `audio/bed_cello.mp3`: the approved music bed (Matt: "perfect"). Use it for every episode unless he says otherwise.
 - `audio/epNN_voice.mp3`: narration takes. Commit each one, since regenerating costs credits.
 - `images/epNN/`: the images an episode uses (photographs, public-domain archive images, AI illustrations). Commit them.
@@ -222,7 +222,8 @@ Decided 2026-12-22 after checking platform rules (see `growth/comments.md`):
   When a file is replaced, give Metricool the commit-pinned URL (`.../hystori-mistory-media/<commit sha>/epNN/<file>`):
   the `main` URL is cached for a few minutes and can serve the old file. Image episodes run about 60 MB; GitHub
   refuses files over 100 MB, so re-encode at a higher crf if a master passes 90 MB.
-- **Scheduling pattern** (worked for episode 2): three `createScheduledPost` calls for the row's post date at
+- **Scheduling pattern** (worked for episodes 2 to 6; not in use from episode 7, when Matt began posting by hand:
+  see the Growth playbook, "Matt posts by hand"): three `createScheduledPost` calls for the row's post date at
   18:00 America/Chicago: (1) tiktok, with `tiktokData.title` set (required) and `isAigc` true; (2) youtube;
   (3) instagram + facebook together as REELs, with `videoThumbnailUrl` set to the cover and Instagram
   `isAiGenerated` true. Metricool has no AI label field for Facebook: the caption carries the disclosure line.
@@ -320,9 +321,25 @@ Current settings (the starting point, 2026-12-22):
   personal account; YouTube gives daily channel views and subscribers (YTEV02, YTEV01) but no per-video numbers yet;
   Instagram reels give views, reach, average watch time, view rate and skip rate (IGRE23, IGRE11, IGRE24, IGRE28,
   IGRE30); Facebook reels give views and average watch time (FBRE10, FBRE13) and no reach.
-- If Metricool refuses a post because the plan's monthly post limit is reached (free plan: 20 a month; 18 were used in
-  December by 2026-12-25): do not retry, do not look for another way to post, and never upgrade. Schedule what fits
-  in this order: TikTok first (most views and followers so far), then YouTube, then Instagram + Facebook. Finish the
-  episode anyway, push the video and cover to the media repo, and give Matt the public URLs and the captions for the
-  platforms that did not fit so he can post them himself. Set the row to `Scheduled` only if at least one platform
-  was scheduled, name the missing platforms in the report and in `growth/log.md`, and notify Matt.
+- **Matt posts by hand from episode 7 (Matt, 2026-12-28: "I can post to all channels. Just create the videos and post
+  text here and I'll post them").** This replaces the scheduling pattern in "Platform access" and the Metricool post
+  limit no longer matters. The daily task builds the episode as before and then, instead of calling
+  `createScheduledPost`:
+  1. Pushes the video and cover to the media repo and checks both public URLs return 200.
+  2. Sends the video file and the cover to Matt in the session (SendUserFile), and gives the two public URLs as well
+     so he can download on any device.
+  3. Writes a posting sheet in its reply, ready to copy, one block per platform: **TikTok** caption (under 150
+     characters); **YouTube** title, description and tags, with "Short, public, not made for kids, category
+     Education"; **Instagram** reel caption, with "use the cover image"; **Facebook** reel caption. Captions follow
+     the "Posting" section unchanged (case name first, disclosure lines, 3 to 5 hashtags). Under the blocks, one
+     line reminding him to turn on each platform's AI label when he uploads (TikTok "AI-generated content", YouTube
+     "altered or synthetic content", Instagram "AI label"), since no connector sets them now, and the intended time
+     (the row's post date, 18:00 Central).
+  4. Sets the row to `Delivered` in `queue.csv` and notifies Matt that the episode is ready to post. "Pick" (step 1
+     of Making an episode) still takes only `Queued` or `Ready` rows, so a `Delivered` row is never rebuilt.
+  5. The next run sets a `Delivered` row to `Posted` once Metricool's analytics lists the video on at least one
+     platform (TikTok TKPO05, Instagram IGRE03, Facebook FBRE05 hold the caption); otherwise it leaves the row and
+     says so in one line. It does not chase.
+  Do not schedule, edit or delete anything in Metricool's planner. Episodes 5 and 6 were already scheduled there
+  (2026-12-28 and 2026-12-29, 18:00) and stay as they are. Metricool is still the only route for analytics. If Matt
+  later asks for automatic posting again, restore the scheduling pattern and delete this item.
