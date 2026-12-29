@@ -312,3 +312,24 @@ image scene, because the format has no images; the case name and the mystery are
 Delivered to Matt to post by hand (media repo commit dc0c376); row 7 is `Delivered`. Compare with episode 5 (Monday,
 photo) and episode 9 (Friday, photo). Housekeeping: episode 4 confirmed published on all four platforms, set to Posted;
 episode 5 is still pending in Metricool for 18:00 today.
+
+## 2026-12-29: episode 8 built, first evidence-first opening (daily task)
+The Voynich Manuscript, for 2026-12-31 18:00 Central. Photo format, **evidence-first opening** (active experiment 2,
+Thursday): sentence 1 names the case, sentences 2 and 3 are two physical details (a script found nowhere else; the
+letter and its 600 ducats), each its own shot of 3.0 to 3.7 s on three pictures (wide, object, detail); scene-setting
+starts at sentence 4. 23 shots, 18 on pictures, 5 graphic. Narration 904 credits, 122.0 s, checked word for word with
+ElevenLabs transcription (0 credits); video 129.3 s, 56 MB. No CRAFT warnings. Two shots run under 3 s (7 at 2.4 s,
+8 at 2.3 s: one short sentence each, a quick run through the book's sections).
+Pictures: **none shows the manuscript itself.** Wikimedia Commons refused the workspace three times (HTTP 429) and
+Yale's own host is not on the allowlist (403 from the proxy); Unsplash did not connect (503, every run since 12-24).
+All seventeen pictures are from the Met's open-access collection, period- and place-correct (a 1485 herbal, a jar of
+1400 to 1450, an astrolabe of 1462, the Villa Mondragone, Prague, Rudolf II). No AI illustrations. If Matt allows
+`collections.library.yale.edu` or Commons answers on a later day, scenes 2, 5, 6, 7, 8, 13 and 17 can be recut on the
+real pages with the same narration.
+Delivered to Matt to post by hand (media repo commit 67d3760); row 8 is `Delivered`. Compare with the Monday and
+Friday standard-opening episodes on IGRE28, IGRE30, IGRE24, FBRE13 and TikTok views.
+Housekeeping: episode 5 (2026-12-28) published on TikTok, Instagram and Facebook; its **YouTube Short failed** in
+Metricool with Google's "Video Uploads per day" quota error. The runbook's fix (move it to 09:00 the next morning) was
+already past when this run started, and the planner is not to be edited since 12-28, so nothing was changed: Matt can
+upload episode 5 to YouTube by hand. Row 5 stays `Scheduled`. Episode 6 is pending for 18:00 today. Episode 7 is not
+in Metricool's analytics yet (its date is 12-30); row 7 stays `Delivered`.
