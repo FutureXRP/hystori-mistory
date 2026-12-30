@@ -333,3 +333,25 @@ Metricool with Google's "Video Uploads per day" quota error. The runbook's fix (
 already past when this run started, and the planner is not to be edited since 12-28, so nothing was changed: Matt can
 upload episode 5 to YouTube by hand. Row 5 stays `Scheduled`. Episode 6 is pending for 18:00 today. Episode 7 is not
 in Metricool's analytics yet (its date is 12-30); row 7 stays `Delivered`.
+
+## 2026-12-30: episode 9 built, standard opening (daily task)
+Amelia Earhart, for 2027-01-01 18:00 Central. Photo format, **standard opening** (Friday; the comparison for the
+Thursday evidence-first episode 8 and the Wednesday graphics-only episode 7). 23 shots, 17 on pictures, 6 graphic.
+Narration 966 credits, 125.4 s, checked word for word with ElevenLabs transcription (0 credits); video 132.7 s, 53 MB,
+mean volume -17.8 dB. No CRAFT warnings. Longest hold 8.2 s; one shot runs 2.1 s (shot 2, one short sentence) and
+three run 3.4 to 3.8 s.
+Pictures: **none shows Earhart, her aeroplane, the Itasca, Howland or Nikumaroro.** Wikimedia Commons refused the
+workspace three times (HTTP 429, "search too busy", HTTP 429); the Library of Congress item pages could not be opened
+to read their rights statements (the fetch asked for an approval nobody was there to give), so nothing from loc.gov
+was used; Unsplash did not connect (503, every run since 12-24). Thirteen pictures are from the Met's open-access
+collection, used as atmosphere (Le Gray's seas and skies, Homer, Sargent and La Farge watercolours, a globe of 1828),
+graded to one cold blue-grey; three are AI illustrations in an etching style (aeroplane, cutter, radio room), 275
+credits each (no discounted image slots were left). 17 photo scenes is the format's 14 or more, but this is the second
+episode in a row with no picture of the real thing: if Matt can allow loc.gov item pages, or Unsplash is reconnected,
+later episodes can use real photographs again.
+Delivered to Matt to post by hand (media repo commit d3ea0a8); row 9 is `Delivered`.
+Housekeeping: episode 6 (2026-12-29) published on TikTok, Instagram and Facebook; its **YouTube Short failed** with
+the same Google "Video Uploads per day" quota error as episode 5. Both YouTube posts still show ERROR in Metricool;
+the planner is not to be edited, so nothing was changed and rows 5 and 6 stay `Scheduled`: Matt can upload both to
+YouTube by hand. Metricool's analytics returned no rows for TikTok, Instagram or Facebook for 12-27 to 12-30, so rows 7
+and 8 stay `Delivered` (episode 7 is due at 18:00 today).
