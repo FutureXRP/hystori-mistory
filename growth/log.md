@@ -362,3 +362,6 @@ automated, over posting four by hand: the daily task now schedules TikTok only t
 the free plan) and hands him the file when the plan refuses. YouTube, Instagram and Facebook are paused. Episode 9 was
 uploaded to Higgsfield and staged for TikTok; publishing there needs Matt to submit Higgsfield's form, so it is not
 confirmed posted. Runbook: Growth playbook, "TikTok only".
+Later that night: Metricool's planner shows episodes 1 to 6 published on TikTok; 7, 8 and 9 had never gone through it.
+Scheduled 7, 8 and 9 to TikTok for 2027-01-01, 01-02 and 01-03 at 18:00 (planner accepted all three). Building resumes
+with episode 10 for Monday 2027-01-04.

@@ -344,10 +344,13 @@ Current settings (the starting point, 2026-12-22):
   and do not post any other way: send Matt the video and the TikTok caption in the session (SendUserFile, plus the
   public URL), set the row to `Delivered`, and notify him that this one is his to post. Whether the quota resets on the
   first of the month is not confirmed: the first run of January reports what happened.
-  Rows already `Delivered` (episodes 7, 8 and 9) are Matt's: never schedule them unless he asks, because he may have
-  posted them himself (episode 9 was staged for him in Higgsfield on 2026-12-30) and a second copy would be a
-  duplicate post. A `Delivered` row becomes `Posted` when Metricool's TikTok analytics (TKPO05) lists the video;
-  otherwise leave it and say so in one line.
+  Catch-up (Matt, 2026-12-30: "get the ones not posted on the schedule"): episodes 7, 8 and 9 were never posted
+  through Metricool, so they were scheduled to TikTok that night for 2027-01-01, 01-02 and 01-03 at 18:00 (a weekend
+  is used once, so episode 10 keeps its Monday 01-04 slot). Their rows are `Scheduled` with those dates. Metricool
+  accepted January-dated posts on 12-30, so the monthly count appears to follow the publication date. January then
+  needs 23 posts against 20: expect the last three weekdays of January to be refused and handed to Matt.
+  TikTok status on 2026-12-30: episodes 1 to 6 published (planner shows PUBLISHED with video links). Metricool's TikTok
+  analytics lags by more than two days, and TikTok's own pages cannot be read from here, so the planner is the record.
   Other routes checked 2026-12-30, for the record: Higgsfield's TikTok connection is free and official but every post
   needs Matt to submit a form and it cannot schedule, so it cannot run unattended; Buffer's three free channels are in
   use by other pages; browser control stays prohibited ("Platform access").

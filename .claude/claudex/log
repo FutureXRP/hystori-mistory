@@ -52,3 +52,5 @@
 [2026-12-30T20:10:28Z] ERR trap at line 67; failing open
 [2026-12-31T04:02:16Z] Hook fired. Input bytes: 1755
 [2026-12-31T04:02:16Z] ERR trap at line 67; failing open
+[2026-12-31T04:02:22Z] Hook fired. Input bytes: 878
+[2026-12-31T04:02:22Z] ERR trap at line 67; failing open
