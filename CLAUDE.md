@@ -360,3 +360,8 @@ Current settings (the starting point, 2026-12-22):
   While only TikTok is live, read both experiments on TikTok numbers alone (views, likes, comments, shares: TKPO07 to
   TKPO10); the Instagram and Facebook metrics named in experiment 2 stop at episode 6.
   If Matt asks for the other platforms again, restore the scheduling pattern for them and edit this item.
+- **TikTok growth and monetization research** (Matt, 2026-12-30) lives in `growth/tiktok_playbook.md`: what TikTok says
+  decides reach, our numbers, the Creator Rewards thresholds, the plan by stage (10k, 100k, 1M) and a research backlog.
+  The daily numbers check (a separate reminder in Matt's chat; its prompt is kept in `growth/daily_check_prompt.txt`)
+  answers one backlog question a day. The weekly review reads that file, copies in the daily findings, and decides
+  which suggestions become rules here.
