@@ -355,3 +355,10 @@ the same Google "Video Uploads per day" quota error as episode 5. Both YouTube p
 the planner is not to be edited, so nothing was changed and rows 5 and 6 stay `Scheduled`: Matt can upload both to
 YouTube by hand. Metricool's analytics returned no rows for TikTok, Instagram or Facebook for 12-27 to 12-30, so rows 7
 and 8 stay `Delivered` (episode 7 is due at 18:00 today).
+
+## 2026-12-30 (evening): TikTok only, automated through Metricool, from episode 10 (Matt)
+Matt had no Metricool posts left for December and does not want to pay yet. He chose one channel, free and
+automated, over posting four by hand: the daily task now schedules TikTok only through Metricool (20 posts a month on
+the free plan) and hands him the file when the plan refuses. YouTube, Instagram and Facebook are paused. Episode 9 was
+uploaded to Higgsfield and staged for TikTok; publishing there needs Matt to submit Higgsfield's form, so it is not
+confirmed posted. Runbook: Growth playbook, "TikTok only".

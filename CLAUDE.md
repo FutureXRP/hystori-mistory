@@ -323,25 +323,34 @@ Current settings (the starting point, 2026-12-22):
   personal account; YouTube gives daily channel views and subscribers (YTEV02, YTEV01) but no per-video numbers yet;
   Instagram reels give views, reach, average watch time, view rate and skip rate (IGRE23, IGRE11, IGRE24, IGRE28,
   IGRE30); Facebook reels give views and average watch time (FBRE10, FBRE13) and no reach.
-- **Matt posts by hand from episode 7 (Matt, 2026-12-28: "I can post to all channels. Just create the videos and post
-  text here and I'll post them").** This replaces the scheduling pattern in "Platform access" and the Metricool post
-  limit no longer matters. The daily task builds the episode as before and then, instead of calling
-  `createScheduledPost`:
-  1. Pushes the video and cover to the media repo and checks both public URLs return 200.
-  2. Sends the video file and the cover to Matt in the session (SendUserFile), and gives the two public URLs as well
-     so he can download on any device.
-  3. Writes a posting sheet in its reply, ready to copy, one block per platform: **TikTok** caption (under 150
-     characters); **YouTube** title, description and tags, with "Short, public, not made for kids, category
-     Education"; **Instagram** reel caption, with "use the cover image"; **Facebook** reel caption. Captions follow
-     the "Posting" section unchanged (case name first, disclosure lines, 3 to 5 hashtags). Under the blocks, one
-     line reminding him to turn on each platform's AI label when he uploads (TikTok "AI-generated content", YouTube
-     "altered or synthetic content", Instagram "AI label"), since no connector sets them now, and the intended time
-     (the row's post date, 18:00 Central).
-  4. Sets the row to `Delivered` in `queue.csv` and notifies Matt that the episode is ready to post. "Pick" (step 1
-     of Making an episode) still takes only `Queued` or `Ready` rows, so a `Delivered` row is never rebuilt.
-  5. The next run sets a `Delivered` row to `Posted` once Metricool's analytics lists the video on at least one
-     platform (TikTok TKPO05, Instagram IGRE03, Facebook FBRE05 hold the caption); otherwise it leaves the row and
-     says so in one line. It does not chase.
-  Do not schedule, edit or delete anything in Metricool's planner. Episodes 5 and 6 were already scheduled there
-  (2026-12-28 and 2026-12-29, 18:00) and stay as they are. Metricool is still the only route for analytics. If Matt
-  later asks for automatic posting again, restore the scheduling pattern and delete this item.
+- **TikTok only, scheduled through Metricool, from episode 10 (Matt, 2026-12-30: "let's switch to just tiktok for now and
+  wait until metricool resets then post 20 per month"; "I'd rather be successful free and automated right now on one
+  channel than tie up my time posting on the others manually").** This replaces "Matt posts by hand" (episodes 7 to 9)
+  and the three-post scheduling pattern in "Platform access". YouTube, Instagram and Facebook are paused: do not
+  schedule them, do not write their captions, and do not ask Matt to post them. The daily task builds the episode as
+  before and then:
+  1. Pushes the video and cover to the media repo and checks both public URLs return 200 (the archive is kept so the
+     other platforms can be filled in later).
+  2. Calls `getScheduledPosts` for the row's post date; if a TikTok post for this episode is already there, it does not
+     create another.
+  3. Makes ONE `createScheduledPost` call: provider tiktok, the public video URL, the row's post date at 18:00
+     America/Chicago, `tiktokData.title` set, `isAigc` true, privacy public. Caption as in "Posting" (case name first,
+     under 150 characters, "Photos are illustrative.", 3 to 5 hashtags).
+  4. Sets the row to `Scheduled`, commits, and reports the planner link. It notifies Matt only if something needs him.
+  5. The next run sets a `Scheduled` row whose date has passed to `Posted` when `getScheduledPosts` shows the TikTok
+     post published, and reports a failed one with its error.
+  **The free plan allows 20 posts a month and a month has 21 to 23 weekdays.** If Metricool refuses a post for the
+  plan limit or quota (seen 2026-12-30: Matt was out of posts for December), do not retry, upgrade or buy anything
+  and do not post any other way: send Matt the video and the TikTok caption in the session (SendUserFile, plus the
+  public URL), set the row to `Delivered`, and notify him that this one is his to post. Whether the quota resets on the
+  first of the month is not confirmed: the first run of January reports what happened.
+  Rows already `Delivered` (episodes 7, 8 and 9) are Matt's: never schedule them unless he asks, because he may have
+  posted them himself (episode 9 was staged for him in Higgsfield on 2026-12-30) and a second copy would be a
+  duplicate post. A `Delivered` row becomes `Posted` when Metricool's TikTok analytics (TKPO05) lists the video;
+  otherwise leave it and say so in one line.
+  Other routes checked 2026-12-30, for the record: Higgsfield's TikTok connection is free and official but every post
+  needs Matt to submit a form and it cannot schedule, so it cannot run unattended; Buffer's three free channels are in
+  use by other pages; browser control stays prohibited ("Platform access").
+  While only TikTok is live, read both experiments on TikTok numbers alone (views, likes, comments, shares: TKPO07 to
+  TKPO10); the Instagram and Facebook metrics named in experiment 2 stop at episode 6.
+  If Matt asks for the other platforms again, restore the scheduling pattern for them and edit this item.
