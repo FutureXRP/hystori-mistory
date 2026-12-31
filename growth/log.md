@@ -365,3 +365,23 @@ confirmed posted. Runbook: Growth playbook, "TikTok only".
 Later that night: Metricool's planner shows episodes 1 to 6 published on TikTok; 7, 8 and 9 had never gone through it.
 Scheduled 7, 8 and 9 to TikTok for 2027-01-01, 01-02 and 01-03 at 18:00 (planner accepted all three). Building resumes
 with episode 10 for Monday 2027-01-04.
+
+## 2026-12-31: episode 10 built and scheduled to TikTok, standard opening (daily task)
+The Dyatlov Pass, for Monday 2027-01-04 18:00 Central. Photo format, **standard opening** (Monday; the comparison for
+the Tuesday and Thursday evidence-first episodes and the Wednesday graphics-only one). 24 shots, 18 on pictures,
+6 graphic. Narration 1,014 credits, 142.8 s (the longest take so far: 355 words, about 25 more than usual), checked word
+for word with ElevenLabs transcription (0 credits); video 150.0 s, 56 MB, mean volume -18.0 dB. That is 10 s over the
+playbook's 2:05 to 2:20 target and inside the 2 to 3 minute rule: keep the next scripts to 330 words. Longest hold
+8.4 s (shot 16); the preview's estimate printed a CRAFT warning of "about 9 s" for it, which the real narration timing
+does not reach, so it stands. Two shots run 3.8 s (9 and 23, one short sentence each).
+Pictures: **none shows the hikers, their tent or the pass.** The group's own photographs carry no clear public-domain
+statement; Unsplash did not connect (502); Commons was not tried again. Fourteen pictures are from the Met's
+open-access collection (Bourne's Manirung Pass, Bisson's Mont Blanc ascent, Sargent snow studies, a moonlit snowfield,
+pines in snow, a Pyrenean gorge), graded to one cold blue-grey; three are AI illustrations in an etching style (the
+tent, the footprints, the cedar and the dead fire), 275 credits each. The Met's old `/v1/search` endpoint now answers
+410; `/v1.1/search` works and is slow (about 3 s an object), so the picture search took most of the run.
+TikTok only, as the playbook says: one Metricool post, id 496783404, pending for 2027-01-04 18:00 (media repo commit
+e78310f). January's count before it: 3 TikTok posts (episodes 7, 8, 9, pending for 01-01 to 01-03); this is the 4th.
+Housekeeping: episodes 5 and 6 show PUBLISHED on TikTok (and on Instagram and Facebook); rows 5 and 6 set to Posted.
+Their YouTube Shorts still show the Google "Video Uploads per day" error from 12-28 and 12-29; YouTube is paused, so
+nothing was changed.
