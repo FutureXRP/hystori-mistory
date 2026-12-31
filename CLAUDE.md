@@ -339,16 +339,19 @@ Current settings (the starting point, 2026-12-22):
   4. Sets the row to `Scheduled`, commits, and reports the planner link. It notifies Matt only if something needs him.
   5. The next run sets a `Scheduled` row whose date has passed to `Posted` when `getScheduledPosts` shows the TikTok
      post published, and reports a failed one with its error.
-  **The free plan allows 20 posts a month and a month has 21 to 23 weekdays.** If Metricool refuses a post for the
-  plan limit or quota (seen 2026-12-30: Matt was out of posts for December), do not retry, upgrade or buy anything
-  and do not post any other way: send Matt the video and the TikTok caption in the session (SendUserFile, plus the
-  public URL), set the row to `Delivered`, and notify him that this one is his to post. Whether the quota resets on the
-  first of the month is not confirmed: the first run of January reports what happened.
+  **The free plan publishes 20 posts a calendar month and a month has 21 to 23 weekdays.** Metricool's help page
+  (read 2026-12-30): the count resets on the 1st, it counts posts when they are published (not when scheduled), one
+  post to several networks counts once per network, and "You can schedule more than 20 posts, but only 20 will be
+  published during that month". So Metricool does NOT refuse the 21st post when it is scheduled: it would simply not go
+  out. Before scheduling, count the TikTok posts in `getScheduledPosts` for the post date's calendar month (published
+  and pending). If there are already 20, do not schedule: send Matt the video and the TikTok caption in the session
+  (SendUserFile, plus the public URL), set the row to `Delivered`, and notify him that this one is his to post. Do the
+  same if Metricool refuses a post outright. Never retry, upgrade or buy anything, and never post any other way.
   Catch-up (Matt, 2026-12-30: "get the ones not posted on the schedule"): episodes 7, 8 and 9 were never posted
   through Metricool, so they were scheduled to TikTok that night for 2027-01-01, 01-02 and 01-03 at 18:00 (a weekend
   is used once, so episode 10 keeps its Monday 01-04 slot). Their rows are `Scheduled` with those dates. Metricool
-  accepted January-dated posts on 12-30, so the monthly count appears to follow the publication date. January then
-  needs 23 posts against 20: expect the last three weekdays of January to be refused and handed to Matt.
+  accepted January-dated posts on 12-30 because the count follows the publication date. January then needs 23 posts
+  against 20: episodes due 2027-01-27, 01-28 and 01-29 are over the limit and go to Matt by hand.
   TikTok status on 2026-12-30: episodes 1 to 6 published (planner shows PUBLISHED with video links). Metricool's TikTok
   analytics lags by more than two days, and TikTok's own pages cannot be read from here, so the planner is the record.
   Other routes checked 2026-12-30, for the record: Higgsfield's TikTok connection is free and official but every post
