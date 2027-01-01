@@ -385,3 +385,25 @@ e78310f). January's count before it: 3 TikTok posts (episodes 7, 8, 9, pending f
 Housekeeping: episodes 5 and 6 show PUBLISHED on TikTok (and on Instagram and Facebook); rows 5 and 6 set to Posted.
 Their YouTube Shorts still show the Google "Video Uploads per day" error from 12-28 and 12-29; YouTube is paused, so
 nothing was changed.
+
+## 2027-01-01: episode 11 built and scheduled to TikTok, evidence-first opening (daily task)
+The Green Children of Woolpit, for Tuesday 2027-01-05 18:00 Central. Photo format, **evidence-first opening** (active
+experiment 2, Tuesday): sentence 1 names the case, sentences 2 and 3 are two physical details (the unknown cloth; no
+food for days, then only raw beans), each its own shot of 4.0 to 5.4 s on three pictures (wide, object, medium);
+scene-setting starts at sentence 4. 24 shots, 21 on pictures, 3 graphic. Narration 121.9 s, 324 words, checked word for
+word with ElevenLabs transcription (0 credits); video 129.2 s, 56.5 MB, mean volume -17.9 dB. No CRAFT warnings.
+Longest hold 8.8 s (shot 19); two shots run under 4 s (7 at 3.9 s, 10 at 3.4 s, short sentences).
+**Narration cost 1,854 credits, not the 870 to 1,000 of earlier episodes** (the tool priced this take at one credit a
+character; episode 10's 355 words cost 1,014). With the three illustrations (275 each) the episode used 2,679. Left on
+2027-01-01: 19,994 credits until the reset on 2027-01-24. At this price the 15 weekday episodes still to build before
+the reset need about 27,800 for narration alone, so the credits run out around the tenth of them (about 2027-01-15)
+even with no illustrations. Matt's decision: the runbook forbids buying credits or changing the plan. Until he says
+otherwise, the daily task should generate no illustrations (the credit guard's 900 a day no longer covers a narration).
+Pictures: two show a real place in the story (1850s photographs of the abbey gate and the ruined abbey church at Bury
+St Edmunds, Met 265803 and 270827). None shows Woolpit or the children: Woolpit photographs on Commons are all
+CC BY-SA (Commons answered one search, then HTTP 429; not tried again). Unsplash did not connect (502, two tries).
+Fifteen more Met open-access pictures (five of them objects of the 1100s and 1200s) and three AI illustrations in a
+woodcut style; every picture printed in one dark green ink (tools/prep_ep11.py).
+TikTok only: one Metricool post, id 498284295, pending for 2027-01-05 18:00 (media repo commit a27bd53). January's
+count before it: 4 TikTok posts pending (episodes 7 to 10, 01-01 to 01-04); this is the 5th.
+Housekeeping: no Scheduled row's date had passed when this ran (episode 7 goes out at 18:00 today).
